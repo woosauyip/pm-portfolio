@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>供需预测大屏 — 睿住智能天工平台</title>
+<style>
+  :root{--bg:#0b1120;--panel:#111827;--border2:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--accent:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--radius:8px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5;color:var(--text);background:var(--bg);overflow:hidden}
+  .screen{display:grid;grid-template-rows:auto 1fr;height:100vh;padding:16px;gap:16px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+  .topbar h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .topbar .clock{font-size:20px;font-weight:600;color:var(--accent);font-family:"Cascadia Code","Consolas",monospace}
+  .topbar .stat-mini{display:flex;gap:24px;font-size:12px;color:var(--text2)}
+  .stat-mini strong{color:var(--text);font-size:16px}
+
+  .grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto 1fr 1fr;gap:16px;height:100%}
+
+  .panel{background:var(--panel);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .panel-header{padding:12px 16px;border-bottom:1px solid var(--border2);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+  .panel-body{flex:1;overflow-y:auto;padding:12px 16px}
+
+  /* Heatmap */
+  .heatmap-wrap{display:flex;flex-direction:column;gap:6px}
+  .heatmap-row{display:flex;gap:6px;align-items:center}
+  .heatmap-label{width:80px;font-size:11px;color:var(--text2);text-align:right}
+  .heatmap-cell{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid transparent}
+  .heatmap-cell:hover{border-color:#fff;transform:scale(1.1)}
+  .heatmap-cell.green{background:#065f46;color:#6ee7b7}
+  .heatmap-cell.yellow{background:#78350f;color:#fcd34d}
+  .heatmap-cell.red{background:#7f1d1d;color:#fca5a5}
+
+  /* Real-time stats */
+  .rt-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rt-item{text-align:center;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:6px}
+  .rt-item .val{font-size:24px;font-weight:800}
+  .rt-item .lbl{font-size:11px;color:var(--text2);margin-top:2px}
+
+  /* Gap alerts */
+  .alert-item{padding:10px 12px;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;gap:10px;font-size:12px}
+  .alert-item.red-alert{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)}
+  .alert-item.yellow-alert{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3)}
+  .alert-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .alert-dot.red-dot{background:var(--red);box-shadow:0 0 6px var(--red)}
+  .alert-dot.yellow-dot{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+  .alert-info{flex:1;min-width:0}
+  .alert-info .title{font-weight:600}
+  .alert-info .sub{font-size:11px;color:var(--text2)}
+  .alert-gap{font-size:18px;font-weight:800}
+
+  /* Trend */
+  .trend-svg{width:100%;height:100%}
+
+  /* Suggestion queue */
+  .sug-item{padding:10px 12px;border:1px solid var(--border2);border-radius:6px;margin-bottom:8px}
+  .sug-item .sug-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .sug-item .sug-body{font-size:12px;color:var(--text2);margin-bottom:8px}
+  .sug-actions{display:flex;gap:8px;justify-content:flex-end}
+
+  .btn{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:5px;border:1px solid var(--border2);background:transparent;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .btn:hover{background:rgba(255,255,255,.05)}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{background:#2563eb}
+  .btn-confirm{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn-ignore{background:transparent;color:var(--text2)}
+  .btn-ignore:hover{color:var(--red)}
+
+  .badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600}
+  .badge-red{background:rgba(239,68,68,.2);color:#fca5a5}
+  .badge-yellow{background:rgba(245,158,11,.2);color:#fcd34d}
+  .badge-green{background:rgba(16,185,129,.2);color:#6ee7b7}
+
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .pulse{animation:pulse 2s infinite}
+</style>
+</head>
+<body>
+<div class="screen">
+  <!-- Top bar -->
+  <div class="topbar">
+    <h1>🏠 睿住智能天工平台 · 智能调度大屏</h1>
+    <div class="clock" id="clock">2026-05-17 15:30:00</div>
+    <div class="stat-mini">
+      <div>在途工单 <strong>156</strong></div>
+      <div>在线服务商 <strong>89</strong></div>
+      <div>今日派单 <strong>433</strong></div>
+      <div>自动率 <strong style="color:var(--green);">82.3%</strong></div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="grid">
+    <!-- Heatmap (spans 2 rows on left) -->
+    <div class="panel" style="grid-row:1/3;">
+      <div class="panel-header">
+        未来 24h 供需热力图
+        <span style="font-size:11px;color:var(--text2);">3km×3km 网格 | 1h 粒度 | 点击网格查看详情</span>
+      </div>
+      <div class="panel-body">
+        <div class="heatmap-wrap" id="heatmap"></div>
+        <div style="display:flex;gap:16px;align-items:center;margin-top:12px;font-size:11px;color:var(--text2);">
+          <span>🟢 缺口 < 20%</span><span>🟡 缺口 20-40%</span><span>🔴 缺口 > 40%</span>
+          <span style="margin-left:auto;">最后更新：15:30:00</span>
+        </div>
+        <div id="gridDetail" style="margin-top:8px;padding:8px;background:rgba(255,255,255,.03);border-radius:4px;font-size:12px;display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Real-time stats -->
+    <div class="panel">
+      <div class="panel-header">实时统计</div>
+      <div class="panel-body">
+        <div class="rt-stats">
+          <div class="rt-item"><div class="val" style="color:var(--amber);">156</div><div class="lbl">在途工单</div></div>
+          <div class="rt-item"><div class="val" style="color:var(--green);">89</div><div class="lbl">在线服务商</div></div>
+          <div class="rt-item"><div class="val">42<span style="font-size:12px;">人</span></div><div class="lbl">天河区在线</div></div>
+          <div class="rt-item"><div class="val">28<span style="font-size:12px;">人</span></div><div class="lbl">海珠区在线</div></div>
+          <div class="rt-item"><div class="val">19<span style="font-size:12px;">人</span></div><div class="lbl">白云区在线</div></div>
+          <div class="rt-item"><div class="val">12<span style="font-size:12px;">人</span></div><div class="lbl">番禺区在线</div></div>
+        </div>
+        <div style="margin-top:16px;font-size:12px;color:var(--text2);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>供需比 (全城)</span><strong style="color:var(--amber);">0.72</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>今日预测峰值</span><span>16:00-18:00 <strong style="color:var(--red);">85 单</strong></span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>预测准确率 (昨日)</span><strong style="color:var(--green);">MAE 2.4</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gap alerts -->
+    <div class="panel">
+      <div class="panel-header">
+        缺口告警
+        <span class="badge badge-red pulse">3 严重</span>
+      </div>
+      <div class="panel-body" id="alertList"></div>
+    </div>
+
+    <!-- Trend chart -->
+    <div class="panel" style="grid-column:1;">
+      <div class="panel-header">预测 vs 实际趋势 <span style="font-size:11px;color:var(--text2);">天河区 · 空调维修 · 过去48h + 未来24h</span></div>
+      <div class="panel-body">
+        <svg viewBox="0 0 700 180" style="width:100%;height:100%;" id="forecastChart"></svg>
+      </div>
+    </div>
+
+    <!-- Suggestion queue -->
+    <div class="panel">
+      <div class="panel-header">
+        调度建议队列
+        <button class="btn btn-primary" style="font-size:11px;padding:4px 10px;" onclick="confirmAll()">全部确认</button>
+      </div>
+      <div class="panel-body" id="suggestionList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Clock
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleString('zh-CN',{hour12:false});}
+tick();setInterval(tick,1000);
+
+// Heatmap data: [region][skillType] = gapRatio
+const regions=['天河体育中心','天河珠江新城','海珠赤岗','白云同和','番禺华南','越秀东风中','荔湾中山八'];
+const skills=['空调维修','水管维修','电路检修','智能锁安装','木工','新风安装'];
+const heatData=[
+  [0.43,0.12,0.08,0.32,0.05,0.15],
+  [0.22,0.18,0.35,0.08,0.10,0.20],
+  [0.08,0.28,0.15,0.05,0.22,0.38],
+  [0.15,0.05,0.10,0.42,0.08,0.12],
+  [0.10,0.22,0.08,0.18,0.35,0.05],
+  [0.05,0.10,0.15,0.08,0.12,0.20],
+  [0.20,0.35,0.08,0.10,0.05,0.15],
+];
+
+function gapColor(v){return v>=0.4?'red':(v>=0.2?'yellow':'green');}
+function renderHeatmap(){
+  let html='<div class="heatmap-row"><div class="heatmap-label"></div>'+skills.map(s=>`<div style="width:36px;text-align:center;font-size:9px;color:var(--text2);">${s.slice(0,2)}</div>`).join('')+'</div>';
+  regions.forEach((r,i)=>{
+    html+='<div class="heatmap-row"><div class="heatmap-label">'+r+'</div>'+heatData[i].map((v,j)=>`<div class="heatmap-cell ${gapColor(v)}" onclick="showGrid('${r}','${skills[j]}',${(v*100).toFixed(0)})" title="${r}·${skills[j]}: 缺口 ${(v*100).toFixed(0)}%">${(v*100).toFixed(0)}</div>`).join('')+'</div>';
+  });
+  document.getElementById('heatmap').innerHTML=html;
+}
+renderHeatmap();
+
+function showGrid(region,skill,gap){
+  const d=document.getElementById('gridDetail');
+  d.style.display='block';
+  const color=gap>=40?'#fca5a5':(gap>=20?'#fcd34d':'#6ee7b7');
+  const level=gap>=40?'🔴 严重缺口':(gap>=20?'🟡 预警缺口':'🟢 正常');
+  const demand=Math.floor(20+Math.random()*40);
+  const cap=Math.floor(demand*(1-gap/100));
+  d.innerHTML=`<strong>${region}</strong> · ${skill} | ${level} | 预测需求: ${demand} 单 | 当前运力: ${cap} 人 | 缺口: ${gap}%`;
+}
+
+// Alerts
+const alerts=[
+  {level:'red',region:'天河体育中心',skill:'空调维修',gap:43,demand:28,capacity:16,grid:'GZ-TH-032'},
+  {level:'red',region:'白云同和',skill:'智能锁安装',gap:42,demand:18,capacity:10,grid:'GZ-BY-018'},
+  {level:'red',region:'海珠赤岗',skill:'新风安装',gap:38,demand:22,capacity:14,grid:'GZ-HZ-044'},
+  {level:'yellow',region:'天河珠江新城',skill:'电路检修',gap:35,demand:15,capacity:10,grid:'GZ-TH-051'},
+  {level:'yellow',region:'番禺华南',skill:'木工',gap:35,demand:12,capacity:8,grid:'GZ-PY-022'},
+  {level:'yellow',region:'荔湾中山八',skill:'水管维修',gap:35,demand:20,capacity:13,grid:'GZ-LW-007'},
+];
+function renderAlerts(){
+  document.getElementById('alertList').innerHTML=alerts.map(a=>`
+    <div class="alert-item ${a.level==='red'?'red-alert':'yellow-alert'}">
+      <div class="alert-dot ${a.level==='red'?'red-dot':'yellow-dot'} ${a.level==='red'?'pulse':''}"></div>
+      <div class="alert-info">
+        <div class="title">${a.level==='red'?'🔴':'🟡'} ${a.region} · ${a.skill}</div>
+        <div class="sub">需求 ${a.demand} 单 / 运力 ${a.capacity} 人 | 网格 ${a.grid}</div>
+      </div>
+      <div class="alert-gap" style="color:${a.level==='red'?'var(--red)':'var(--amber)'};">${a.gap}%</div>
+    </div>
+  `).join("");
+}
+renderAlerts();
+
+// Forecast trend chart (SVG)
+(function(){
+  const w=700,h=180,pad=45,pw=w-2*pad,ph=h-2*pad;
+  const maxVal=55;
+  // Past 48h + future 24h, 1 point per 4h = 18 points
+  const labels=['-48h','-40h','-32h','-24h','-16h','-8h','现在','+8h','+16h','+24h'];
+  const actual=[22,28,35,40,38,42,45,null,null,null];
+  const forecast=[null,null,null,null,null,null,45,48,38,25];
+
+  let svg='';
+  // Grid lines
+  for(let v=0;v<=maxVal;v+=10){
+    const y=pad+ph-(v/maxVal*ph);
+    svg+=`<line x1="${pad}" y1="${y}" x2="${w-pad}" y2="${y}" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>`;
+    svg+=`<text x="${pad-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#475569">${v}</text>`;
+  }
+  // X labels
+  labels.forEach((l,i)=>{
+    const x=pad+(i/(labels.length-1))*pw;
+    svg+=`<text x="${x}" y="${h-pad+14}" text-anchor="middle" font-size="10" fill="#475569">${l}</text>`;
+  });
+
+  // "Now" line
+  const nowX=pad+(6/9)*pw;
+  svg+=`<line x1="${nowX}" y1="${pad}" x2="${nowX}" y2="${h-pad}" stroke="#475569" stroke-width="1" stroke-dasharray="3,5"/>`;
+  svg+=`<text x="${nowX}" y="${pad-6}" text-anchor="middle" font-size="10" fill="#94a3b8">现在</text>`;
+
+  // Actual line (solid)
+  let actPts='';actual.forEach((v,i)=>{if(v===null)return;const x=pad+(i/(labels.length-1))*pw;const y=pad+ph-(v/maxVal*ph);actPts+=(actPts?'L':'M')+x.toFixed(1)+','+y.toFixed(1)+' ';});
+  svg+=`<path d="${actPts}" fill="none" stroke="#e2e8f0" stroke-width="2"/>`;
+  actual.forEach((v,i)=>{if(v===null)return;const x=pad+(i/(labels.length-1))*pw;const y=pad+ph-(v/maxVal*ph);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#e2e8f0"/>`;});
+
+  // Forecast line (dashed, starting from "now")
+  let fctPts='';forecast.forEach((v,i)=>{if(v===null)return;const x=pad+(i/(labels.length-1))*pw;const y=pad+ph-(v/maxVal*ph);fctPts+=(fctPts?'L':'M')+x.toFixed(1)+','+y.toFixed(1)+' ';});
+  svg+=`<path d="${fctPts}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>`;
+  forecast.forEach((v,i)=>{if(v===null)return;const x=pad+(i/(labels.length-1))*pw;const y=pad+ph-(v/maxVal*ph);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#3b82f6" stroke="#3b82f6"/>`;});
+
+  // Legend
+  svg+=`<line x1="${w-140}" y1="12" x2="${w-120}" y2="12" stroke="#e2e8f0" stroke-width="2"/><text x="${w-116}" y="15" font-size="11" fill="#94a3b8">实际</text>`;
+  svg+=`<line x1="${w-80}" y1="12" x2="${w-60}" y2="12" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,2"/><text x="${w-56}" y="15" font-size="11" fill="#94a3b8">预测</text>`;
+
+  document.getElementById('forecastChart').innerHTML=svg;
+})();
+
+// Suggestions
+const suggestions=[
+  {id:'ALT-0517-001',level:'red',region:'天河体育中心',skill:'空调维修',gap:43,action:'从白云同和网格调度 3 名空调维修工',dist:8.5,providers:'李师傅(ID:1005)、赵师傅(ID:1023)、钱师傅(ID:1088)',risk:'同和网格自身缺口将升至 15%，仍在可控范围'},
+  {id:'ALT-0517-002',level:'red',region:'白云同和',skill:'智能锁安装',gap:42,action:'从番禺华南网格调度 2 名智能锁安装工',dist:12.3,providers:'孙师傅(ID:1045)、周师傅(ID:1067)',risk:'跨区距离较远，响应时间增加约 15min'},
+  {id:'ALT-0517-003',level:'yellow',region:'海珠赤岗',skill:'新风安装',gap:28,action:'延长现有 5 名新风安装工服务半径至 8km',dist:0,providers:'现有服务商',risk:'延长半径可能导致响应时间 +5min'},
+  {id:'ALT-0517-004',level:'yellow',region:'天河珠江新城',skill:'电路检修',gap:35,action:'通知天河区现有 8 名电路检修工预留产能',dist:0,providers:'现有服务商',risk:'无'},
+];
+function renderSuggestions(){
+  document.getElementById('suggestionList').innerHTML=suggestions.map(s=>`
+    <div class="sug-item" id="sug-${s.id}">
+      <div class="sug-header">
+        <span class="badge ${s.level==='red'?'badge-red':'badge-yellow'}">${s.level==='red'?'🔴 严重':'🟡 预警'}</span>
+        <strong>${s.id}</strong>
+        <span style="color:var(--text2);">${s.region} · ${s.skill} | 缺口 ${s.gap}%</span>
+      </div>
+      <div class="sug-body">
+        → ${s.action} | 距离 ${s.dist}km | ${s.providers}
+        <br><span style="font-size:11px;color:${s.risk.includes('无')?'var(--green)':'var(--amber)'};">⚠ ${s.risk}</span>
+      </div>
+      <div class="sug-actions">
+        <button class="btn btn-confirm" onclick="confirmSug('${s.id}')">✅ 确认</button>
+        <button class="btn btn-ignore" onclick="ignoreSug('${s.id}')">忽略</button>
+      </div>
+    </div>
+  `).join("");
+}
+renderSuggestions();
+
+function confirmSug(id){document.getElementById('sug-'+id).style.opacity='.4';document.getElementById('sug-'+id).querySelector('.sug-actions').innerHTML='<span style="color:var(--green);font-size:12px;">✅ 已确认执行</span>';}
+function ignoreSug(id){document.getElementById('sug-'+id).style.display='none';}
+function confirmAll(){suggestions.forEach(s=>confirmSug(s.id));}
+</script>
+</body>
+</html>

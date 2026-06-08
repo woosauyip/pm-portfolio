@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>派单数据看板 — 睿住智能天工平台</title>
+<style>
+  :root{--bg:#f1f5f9;--card:#fff;--text:#1e293b;--text2:#64748b;--border:#e2e8f0;--accent:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--purple:#8b5cf6;--radius:10px;--shadow:0 1px 3px rgba(0,0,0,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg)}
+  .topbar{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+  .topbar .logo{font-size:18px;font-weight:700}
+  .topbar .user{font-size:13px;opacity:.75}
+  .layout{display:flex;height:calc(100vh - 56px)}
+  .sidebar{width:220px;background:#fff;border-right:1px solid var(--border);padding:16px 0;flex-shrink:0}
+  .sidebar a{display:block;padding:10px 24px;color:var(--text2);text-decoration:none;font-size:13px;transition:all .15s}
+  .sidebar a:hover,.sidebar a.active{color:var(--accent);background:#eff6ff;font-weight:600}
+  .sidebar .divider{margin:8px 24px;border-top:1px solid var(--border)}
+  .main{flex:1;overflow-y:auto;padding:24px}
+
+  /* KPI Cards */
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+  .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .kpi-card .kpi-label{font-size:12px;color:var(--text2);margin-bottom:6px}
+  .kpi-card .kpi-value{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .kpi-card .kpi-change{font-size:12px;margin-top:4px}
+  .kpi-card .kpi-change.up{color:var(--green)}
+  .kpi-card .kpi-change.down{color:var(--red)}
+
+  /* Panels */
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px}
+  .panel-header{padding:16px 20px;border-bottom:1px solid var(--border);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .panel-body{padding:20px}
+
+  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+
+  /* Bar chart */
+  .bar-chart{display:flex;align-items:flex-end;gap:20px;height:200px;padding-top:8px}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar{width:100%;max-width:60px;border-radius:6px 6px 0 0;transition:all .3s;min-height:4px;position:relative}
+  .bar:hover{filter:brightness(.85)}
+  .bar-label{font-size:11px;color:var(--text2);text-align:center}
+  .bar-value{font-size:12px;font-weight:600}
+
+  /* Donut */
+  .donut-wrap{display:flex;align-items:center;justify-content:center;gap:40px}
+  .donut-legend{display:flex;flex-direction:column;gap:10px;font-size:13px}
+  .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+  /* Trend line (simple SVG) */
+  .trend-svg{width:100%;height:200px}
+  .grid-line{stroke:#e2e8f0;stroke-width:1}
+  .data-line{fill:none;stroke-width:2.5}
+  .data-dot{fill:#fff;stroke-width:2.5}
+
+  /* Score distribution bars */
+  .dist-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .dist-label{width:80px;font-size:12px;color:var(--text2);text-align:right}
+  .dist-bar-wrap{flex:1;height:24px;background:#f1f5f9;border-radius:4px;overflow:hidden}
+  .dist-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+  .dist-count{width:48px;font-size:13px;font-weight:600;text-align:right}
+
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+  .badge-green{background:#ecfdf5;color:#059669}
+
+  select{font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">🏠 睿住智能天工平台</div>
+  <div class="user">运营主管：王姐 · 2026-05-17</div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <a href="#">人工调度池</a>
+    <a href="#">派单记录查询</a>
+    <div class="divider"></div>
+    <a href="#">派单策略配置</a>
+    <a href="#" class="active">派单数据看板</a>
+    <a href="#">供需预测大屏</a>
+  </nav>
+
+  <div class="main">
+    <!-- KPI Row -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">自动派单覆盖率</div>
+        <div class="kpi-value" style="color:var(--accent);">82.3<span style="font-size:14px;">%</span></div>
+        <div class="kpi-change up">↑ 8.5% vs 上周</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">首次完单率</div>
+        <div class="kpi-value" style="color:var(--green);">91.2<span style="font-size:14px;">%</span></div>
+        <div class="kpi-change up">↑ 3.1% vs 上周</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">平均派单耗时</div>
+        <div class="kpi-value" style="color:var(--purple);">4.8<span style="font-size:14px;">s</span></div>
+        <div class="kpi-change up" style="color:var(--green);">↓ 62% vs 人工</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">转单率</div>
+        <div class="kpi-value" style="color:var(--amber);">3.7<span style="font-size:14px;">%</span></div>
+        <div class="kpi-change down">↑ 0.5% vs 上周</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">技能匹配率</div>
+        <div class="kpi-value" style="color:var(--green);">97.8<span style="font-size:14px;">%</span></div>
+        <div class="kpi-change up">↑ 1.2% vs 上周</div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row">
+      <!-- Score Distribution -->
+      <div class="panel">
+        <div class="panel-header">评分分布 <span class="badge badge-green">本周</span></div>
+        <div class="panel-body">
+          <div id="scoreDist"></div>
+        </div>
+      </div>
+
+      <!-- Dispatch Mode -->
+      <div class="panel">
+        <div class="panel-header">派单方式占比</div>
+        <div class="panel-body">
+          <div class="donut-wrap">
+            <svg width="180" height="180" viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="70" fill="none" stroke="#e2e8f0" stroke-width="24"/>
+              <circle cx="90" cy="90" r="70" fill="none" stroke="#3b82f6" stroke-width="24"
+                stroke-dasharray="362 440" stroke-dashoffset="0" transform="rotate(-90 90 90)" style="transition:all 1s;"/>
+              <circle cx="90" cy="90" r="70" fill="none" stroke="#f59e0b" stroke-width="24"
+                stroke-dasharray="78 440" stroke-dashoffset="-362" transform="rotate(-90 90 90)" style="transition:all 1s;"/>
+              <text x="90" y="86" text-anchor="middle" font-size="28" font-weight="800" fill="#1e293b">82.3%</text>
+              <text x="90" y="106" text-anchor="middle" font-size="12" fill="#64748b">自动派单</text>
+            </svg>
+            <div class="donut-legend">
+              <div><span class="legend-dot" style="background:#3b82f6;"></span>自动派单 <strong>82.3%</strong> (356单)</div>
+              <div><span class="legend-dot" style="background:#f59e0b;"></span>人工派单 <strong>17.7%</strong> (77单)</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:4px;">本周共计 <strong>433</strong> 次派单</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row">
+      <!-- Daily Trend -->
+      <div class="panel">
+        <div class="panel-header">
+          近7天派单趋势
+          <select><option>全部</option><option>自动派单</option><option>人工派单</option></select>
+        </div>
+        <div class="panel-body">
+          <svg class="trend-svg" viewBox="0 0 600 200" id="trendChart"></svg>
+        </div>
+      </div>
+
+      <!-- Provider Load -->
+      <div class="panel">
+        <div class="panel-header">服务商负载分布 (Top 10)</div>
+        <div class="panel-body">
+          <div id="providerLoad"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Metrics (Phase 3+) -->
+    <div class="panel">
+      <div class="panel-header">AI 增强效果追踪 <span class="badge badge-green">Phase 3 上线</span></div>
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:var(--accent);">+4.7<span style="font-size:14px;">%</span></div>
+            <div style="font-size:12px;color:var(--text2);">AI修正后完单率提升</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:var(--green);">73.5<span style="font-size:14px;">%</span></div>
+            <div style="font-size:12px;color:var(--text2);">AI修正推荐采纳率</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:var(--purple);">89.2<span style="font-size:14px;">%</span></div>
+            <div style="font-size:12px;color:var(--text2);">置信度 ≥ 0.85 占比</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:var(--amber);">1,247</div>
+            <div style="font-size:12px;color:var(--text2);">累计AI修正次数</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Score distribution
+(function(){
+  const dist=[{range:"90-100",count:142,color:"#10b981"},{range:"80-89",count:168,color:"#34d399"},{range:"70-79",count:78,color:"#fbbf24"},{range:"60-69",count:31,color:"#f59e0b"},{range:"< 60",count:14,color:"#ef4444"}];
+  const max=Math.max(...dist.map(d=>d.count));
+  document.getElementById('scoreDist').innerHTML=dist.map(d=>`
+    <div class="dist-row">
+      <div class="dist-label">${d.range}</div>
+      <div class="dist-bar-wrap"><div class="dist-bar-fill" style="width:${(d.count/max*100).toFixed(0)}%;background:${d.color};"></div></div>
+      <div class="dist-count">${d.count} 单</div>
+    </div>
+  `).join("");
+})();
+
+// Trend chart (polyline SVG)
+(function(){
+  const days=['5/11','5/12','5/13','5/14','5/15','5/16','5/17'];
+  const auto=[48,52,55,50,58,62,65];
+  const manual=[14,11,12,15,10,8,9];
+  const maxVal=80;
+  const w=600,h=200,pad=40,pw=w-2*pad,ph=h-2*pad;
+
+  let svg='<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'" class="grid-line"/>';
+  svg+='<line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" class="grid-line"/>';
+
+  // Y grid lines
+  for(let v=0;v<=maxVal;v+=20){
+    const y=pad+ph-(v/maxVal*ph);
+    svg+='<line x1="'+pad+'" y1="'+y+'" x2="'+(w-pad)+'" y2="'+y+'" class="grid-line" stroke-dasharray="4,4"/>';
+    svg+='<text x="'+(pad-5)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+v+'</text>';
+  }
+
+  // X labels
+  days.forEach((d,i)=>{
+    const x=pad+(i/(days.length-1))*pw;
+    svg+='<text x="'+x+'" y="'+(h-pad+16)+'" text-anchor="middle" font-size="11" fill="#94a3b8">'+d+'</text>';
+  });
+
+  // Auto line
+  let autoPts='';auto.forEach((v,i)=>{const x=pad+(i/(auto.length-1))*pw;const y=pad+ph-(v/maxVal*ph);autoPts+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)+' ';});
+  svg+='<path d="'+autoPts+'" class="data-line" stroke="#3b82f6"/>';
+  auto.forEach((v,i)=>{const x=pad+(i/(auto.length-1))*pw;const y=pad+ph-(v/maxVal*ph);svg+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" class="data-dot" stroke="#3b82f6"/>';});
+
+  // Manual line
+  let manPts='';manual.forEach((v,i)=>{const x=pad+(i/(manual.length-1))*pw;const y=pad+ph-(v/maxVal*ph);manPts+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)+' ';});
+  svg+='<path d="'+manPts+'" class="data-line" stroke="#f59e0b" stroke-dasharray="6,3"/>';
+  manual.forEach((v,i)=>{const x=pad+(i/(manual.length-1))*pw;const y=pad+ph-(v/maxVal*ph);svg+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="#f59e0b" stroke="#f59e0b"/>';});
+
+  // Legend inside SVG
+  svg+='<rect x="410" y="12" width="10" height="10" rx="2" fill="#3b82f6"/><text x="424" y="21" font-size="11" fill="#64748b">自动派单</text>';
+  svg+='<line x1="480" y1="17" x2="495" y2="17" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2"/><text x="499" y="21" font-size="11" fill="#64748b">人工派单</text>';
+
+  document.getElementById('trendChart').innerHTML=svg;
+})();
+
+// Provider load
+(function(){
+  const providers=[
+    {name:"张师傅",count:47,max:50,color:"#3b82f6"},
+    {name:"李师傅",count:42,max:50,color:"#3b82f6"},
+    {name:"赵师傅",count:38,max:50,color:"#3b82f6"},
+    {name:"钱师傅",count:35,max:50,color:"#8b5cf6"},
+    {name:"周师傅",count:31,max:50,color:"#8b5cf6"},
+    {name:"孙师傅",count:28,max:50,color:"#8b5cf6"},
+    {name:"吴师傅",count:25,max:50,color:"#10b981"},
+    {name:"郑师傅",count:22,max:50,color:"#10b981"},
+    {name:"王师傅",count:18,max:50,color:"#10b981"},
+    {name:"冯师傅",count:15,max:50,color:"#10b981"},
+  ];
+  document.getElementById('providerLoad').innerHTML=providers.map((p,i)=>`
+    <div class="dist-row">
+      <div class="dist-label" style="width:64px;">${p.name}</div>
+      <div class="dist-bar-wrap" style="height:20px;"><div class="dist-bar-fill" style="width:${(p.count/p.max*100).toFixed(0)}%;background:${p.color};"></div></div>
+      <div class="dist-count" style="width:64px;">${p.count} 单</div>
+    </div>
+    <div style="font-size:11px;color:var(--text2);text-align:right;margin-bottom:4px;">平均评分 ${(4.5+Math.random()*0.5).toFixed(1)} · 在途 ${Math.floor(Math.random()*4)} 单</div>
+  `).join("");
+})();
+</script>
+</body>
+</html>

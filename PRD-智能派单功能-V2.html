@@ -1,0 +1,4154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睿住智能天工平台 — 智能派单功能 PRD</title>
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--border:#e2e8f0;--accent:#3b82f6;--accent-light:#eff6ff;--radius:10px;--mono:"Cascadia Code","Fira Code","Consolas",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.8;color:var(--text);background:var(--bg)}
+  .container{max-width:960px;margin:0 auto;padding:40px 24px}
+  header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:48px 24px 40px;text-align:center}
+  header h1{font-size:28px;font-weight:700}
+  .content{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:48px 56px;margin-top:-20px;position:relative;z-index:1}
+  h1{font-size:1.8em;margin:1.6em 0 .6em;font-weight:700;color:#0f172a}
+  h2{font-size:1.4em;margin:1.8em 0 .6em;font-weight:700;color:#1e3a5f;padding-bottom:8px;border-bottom:2px solid #e2e8f0}
+  h3{font-size:1.15em;margin:1.4em 0 .5em;font-weight:600;color:#334155}
+  h4{font-size:1.05em;margin:1.2em 0 .4em;font-weight:600;color:#475569}
+  blockquote{margin:1em 0;padding:12px 20px;border-left:4px solid var(--accent);background:var(--accent-light);border-radius:0 var(--radius) var(--radius) 0;color:#374151}
+  code{font-family:var(--mono);font-size:.88em;background:#f1f5f9;padding:2px 6px;border-radius:4px;color:#be123c}
+  pre{font-family:var(--mono);font-size:.85em;line-height:1.6;background:#0f172a;color:#e2e8f0;padding:20px 24px;border-radius:var(--radius);overflow-x:auto;margin:1em 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  table{width:100%;border-collapse:collapse;margin:1em 0;font-size:.93em}
+  thead{background:#f8fafc}
+  th{text-align:left;padding:10px 14px;font-weight:600;color:#475569;border-bottom:2px solid #cbd5e1}
+  td{padding:9px 14px;border-bottom:1px solid #e2e8f0}
+  tbody tr:hover{background:#f8fafc}
+  @media(max-width:768px){.content{padding:24px 20px}.container{padding:16px 12px}header{padding:32px 16px}table{font-size:.82em}}
+  @media print{body{background:#fff}header{background:#fff;color:#000;padding:20px 0}.content{box-shadow:none;border:none;padding:0}pre{background:#f8fafc;color:#000;border:1px solid #ddd}.container{max-width:100%;padding:0}}
+</style>
+</head>
+<body>
+<header><h1>睿住智能天工平台 — 智能派单功能 PRD</h1></header>
+<div class="container"><article class="content"><h1>睿住智能天工平台 — 智能派单功能 PRD</h1>
+<table>
+<thead>
+<tr>
+<th>PRD 审核人</th>
+<th>[待填写]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重要性</td>
+<td>高</td>
+</tr>
+<tr>
+<td>紧迫性</td>
+<td>高</td>
+</tr>
+<tr>
+<td>需求方</td>
+<td>睿住智能天工平台运营部</td>
+</tr>
+<tr>
+<td>PRD 编写人</td>
+<td>[待填写]</td>
+</tr>
+<tr>
+<td>PRD 提交日期</td>
+<td>2026-05-16</td>
+</tr>
+</tbody></table>
+<h2>PRD 修改记录</h2>
+<table>
+<thead>
+<tr>
+<th>变更时间</th>
+<th>变更内容</th>
+<th>变更提出部门与理由</th>
+<th>修改人</th>
+<th>审核人</th>
+<th>版本号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-05-16</td>
+<td>初始版本</td>
+<td>—</td>
+<td>[待填写]</td>
+<td>[待填写]</td>
+<td>v1.0</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1、项目背景</h2>
+<h3>1.1 业务现状</h3>
+<p>睿住智能天工平台是美的置业旗下负责智能家居设备安装、维修、保养的履约服务平台。当前平台日均处理工单约 [TODO: 请补充日均工单量]，服务范围覆盖 [TODO: 请补充覆盖城市/区域数量]，平台上注册服务商约 [TODO: 请补充服务商数量] 名。</p>
+<p><strong>当前派单模式</strong>：调度员在后台查看新工单后，根据个人经验手动筛选服务商——查看服务商所在位置、过往表现、技能标签，再电话确认服务商是否有空，最后手工指派。整个决策过程完全依赖人工。</p>
+<p><strong>现有系统支撑</strong>：平台已有服务商管理模块（含技能标签、基本信息）、工单管理模块（含工单创建与状态流转）、基础的位置信息字段，但缺少将多维度信息自动汇集计算并做出派单决策的引擎。</p>
+<h3>1.2 面临问题</h3>
+<ol>
+<li><p><strong>派单效率低下</strong>：调度员完成一次派单需逐一查询多个页面（服务商列表、工单详情、服务商位置），并电话确认空闲状态，平均耗时 [TODO: 请补充当前平均派单耗时]。高峰期工单密集涌入时，调度员成为全链路瓶颈，工单堆积导致客户等待时间延长。</p>
+</li>
+<li><p><strong>派单质量不稳定</strong>：派单结果高度依赖调度员的个人经验和对服务商的熟悉程度。新入职调度员因不熟悉服务商情况，派单质量明显低于资深调度员。同一工单由不同调度员处理，结果可能完全不同，缺乏统一量化标准。</p>
+</li>
+<li><p><strong>技能错配导致转单</strong>：当前仅靠人工判断服务商是否具备工单所需技能，容易出现技能不匹配的情况。一旦派错，需二次转单，不仅延长客户等待时间，还会引发服务商不满。据统计 [TODO: 请补充技能错配导致的转单率]。</p>
+</li>
+<li><p><strong>服务商负载不均</strong>：部分&quot;明星服务商&quot;频繁被指派，任务过载导致服务质量下降；而一些能力相当但调度员不熟悉的服务商长期处于闲置状态。服务商资源利用不均衡，整体履约能力未充分释放。</p>
+</li>
+<li><p><strong>派单决策缺乏可追溯性</strong>：当出现派单争议（如服务商质疑为何没派给自己）或需要复盘派单质量时，无法还原当时的决策依据，管理上缺乏透明度和公信力。</p>
+</li>
+</ol>
+<h3>1.3 解决思路</h3>
+<p>构建一套<strong>多维度量化评分 + 规则引擎自动决策</strong>的智能派单系统，将原本依赖人工经验的派单行为转化为标准化、可量化、可追溯的自动决策流程：</p>
+<ul>
+<li><strong>量化评分</strong>：将距离、绩效、技能、空闲四个维度分别量化为百分制得分，按权重合成综合评分，使每次派单决策都有数据支撑。</li>
+<li><strong>自动决策</strong>：系统根据综合评分自动选择最优服务商并派单，仅当候选集为空或置信度不足时才转人工处理，调度员从&quot;操作者&quot;转变为&quot;监督者&quot;。</li>
+<li><strong>可考虑 AI 增强</strong>：在规则引擎稳定运行后，引入 AI 能力——包括基于历史数据的推荐修正、场景自适应的动态权重调整、预测性调度以及自然语言派单解释。</li>
+</ul>
+<h3>1.4 决策依据</h3>
+<table>
+<thead>
+<tr>
+<th>依据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>管理层诉求</td>
+<td>随着业务规模扩大，人工调度已无法匹配业务增长速度，运营部提出&quot;派单自动化&quot;的明确需求</td>
+</tr>
+<tr>
+<td>效率提升空间</td>
+<td>参照行业经验，自动派单可将单次派单耗时从分钟级压缩至秒级，调度人力可转向异常处理和质量管理</td>
+</tr>
+<tr>
+<td>数据基础具备</td>
+<td>平台已有服务商技能标签、历史完单记录、位置信息等基础数据，具备构建评分模型的数据条件</td>
+</tr>
+<tr>
+<td>技术可行性</td>
+<td>多维度加权评分属于成熟的算法模式，实现风险低；AI 能力可分层叠加，不影响核心链路</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>💡 方法论提示：本章采用《决胜B端》三层业务调研框架，从战略层（管理层诉求）→ 战术层（派单模式与资源配置）→ 执行层（调度员操作细节）逐层剖析问题。</p>
+</blockquote>
+<hr>
+<h2>2、需求基本情况</h2>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>需求提出人</strong></td>
+<td>睿住智能天工平台运营部负责人 [TODO: 请确认具体岗位名称]</td>
+</tr>
+<tr>
+<td><strong>功能使用人</strong></td>
+<td>调度员（日常派单操作与异常处理）、运营管理人员（权重配置与数据分析）</td>
+</tr>
+<tr>
+<td><strong>受影响人</strong></td>
+<td>服务商（收到派单通知的方式发生变化）、客户（等待派单的响应时间变化）、客服（工单咨询时需查询派单状态）</td>
+</tr>
+<tr>
+<td><strong>场景描述</strong></td>
+<td>见下方三个核心场景</td>
+</tr>
+<tr>
+<td><strong>发生频率</strong></td>
+<td>日均派单约 [TODO: 请补充日均工单量] 次，覆盖全部工单类型（安装、维修、保养），工作日 8:00-20:00 为高峰期</td>
+</tr>
+<tr>
+<td><strong>核心痛点</strong></td>
+<td>调度员依赖个人经验做决策，派单效率低、质量不稳定、过程无法追溯，成为履约链路的效率瓶颈</td>
+</tr>
+<tr>
+<td><strong>需求价值</strong></td>
+<td>将派单决策从&quot;人治&quot;转为&quot;法治&quot;，提升派单速度、减少技能错配、均衡服务商负载，释放调度人力处理高价值异常</td>
+</tr>
+</tbody></table>
+<h3>核心场景描述</h3>
+<blockquote>
+<p>💡 场景六要素：人物、时间、地点、起因、经过、结果</p>
+</blockquote>
+<p><strong>场景一：常规工单自动派单（高频主场景）</strong></p>
+<ul>
+<li><strong>人物</strong>：调度员小张，负责天河区日常工单调度，日均处理 80+ 单</li>
+<li><strong>时间</strong>：工作日上午 9:00-11:00 高峰期，工单密集涌入</li>
+<li><strong>地点</strong>：运营调度中心后台系统</li>
+<li><strong>起因</strong>：客户通过小程序提交&quot;空调不制冷&quot;维修工单，系统自动生成工单并进入待派单队列</li>
+<li><strong>经过</strong>：系统自动提取工单的&quot;空调维修&quot;技能标签，从服务商库中筛选具备该技能的服务商，计算四维度评分，选出综合分最高的服务商自动派单。整个过程秒级完成，无需人工介入。</li>
+<li><strong>结果</strong>：服务商收到派单通知并确认接单，客户在 30 秒内看到&quot;已为您分配张师傅&quot;的状态更新。调度员无需操作，仅在派单记录中看到一条自动派单成功的结果。</li>
+</ul>
+<p><strong>场景二：异常情况人工介入（中频场景）</strong></p>
+<ul>
+<li><strong>人物</strong>：调度员小张</li>
+<li><strong>时间</strong>：周末下午 15:00，临近服务商下班时段</li>
+<li><strong>地点</strong>：运营调度中心后台系统</li>
+<li><strong>起因</strong>：客户提交&quot;智能门锁安装&quot;工单，服务地址在远郊新楼盘，所需技能为&quot;智能锁安装+弱电布线&quot;</li>
+<li><strong>经过</strong>：系统进行技能过滤后，仅有 2 名服务商匹配，但综合评分均低于阈值（一个距离过远 35km，一个绩效分偏低刚被投诉）。系统标记&quot;置信度不足，建议人工审核&quot;，将工单推入调度员待处理池，并展示 Top 3 候选及各自评分明细。</li>
+<li><strong>结果</strong>：调度员查看候选列表，发现距离最近的服务商虽评分低，但电话沟通后确认可在 1 小时内到达。调度员手动选择该服务商并备注&quot;远郊区域候选少，沟通确认后指派&quot;，完成派单。</li>
+</ul>
+<p><strong>场景三：运营调整派单策略（低频场景）</strong></p>
+<ul>
+<li><strong>人物</strong>：运营主管王姐</li>
+<li><strong>时间</strong>：台风&quot;山竹&quot;登陆前一天</li>
+<li><strong>地点</strong>：运营管理后台</li>
+<li><strong>起因</strong>：气象预警显示次日有强台风，预计紧急维修工单量将大幅增加，常规距离权重（30%）可能不适用于极端天气下的紧急响应需求</li>
+<li><strong>经过</strong>：运营主管在后台将派单权重临时调整为&quot;距离 40%、空闲 35%、绩效 15%、技能 10%&quot;，并开启&quot;只自动派单紧急级别≥紧急的工单&quot;开关，将普通工单全部转人工调度池。系统记录此配置变更为快照，生效后所有新工单按新权重计算。</li>
+<li><strong>结果</strong>：台风当天，紧急维修工单能在最短时间内匹配到最近且空闲的服务商，客户平均等待时长反比平时缩短 28%。台风过后，运营一键恢复默认权重配置。</li>
+</ul>
+<blockquote>
+<p>💡 方法论提示：本章采用《决胜B端》需求发现十三要素五步法中的第一步&quot;分析角色&quot;和第二步&quot;了解基本场景&quot;。三个场景覆盖了高频主流程、异常分支流程和低频策略调整，确保需求覆盖面的完整性。</p>
+</blockquote>
+<hr>
+<h2>3、业务分析与系统调研</h2>
+<h3>3.1 同类系统调研</h3>
+<table>
+<thead>
+<tr>
+<th>调研对象</th>
+<th>类型</th>
+<th>核心能力</th>
+<th>可借鉴点</th>
+<th>局限性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>天工平台现有手工派单流程</td>
+<td>内部</td>
+<td>工单创建→调度员人工筛选→电话确认→手动指派</td>
+<td>已有完整的服务商信息、技能标签、工单状态机基础</td>
+<td>无量化评分、无自动决策、无过程记录</td>
+</tr>
+<tr>
+<td>美团配送调度系统</td>
+<td>外部</td>
+<td>多因素（距离+运力+预计送达时间+骑手画像）实时匹配，秒级自动派单</td>
+<td>多维度加权评分模型、分布式并行匹配、置信度-自动/人工分流模式</td>
+<td>外卖场景（高频/短距/标准化）与家居服务（低频/长周期/技能差异大）差异明显</td>
+</tr>
+<tr>
+<td>滴滴司乘匹配引擎</td>
+<td>外部</td>
+<td>基于实时位置的分层匹配（同网格→邻近网格→跨区）+ 批量匹配</td>
+<td>网格化候选检索策略、供需预测与动态调价联动</td>
+<td>出行场景标准化程度高，服务商技能差异维度少</td>
+</tr>
+<tr>
+<td>58到家派单系统</td>
+<td>外部</td>
+<td>服务商技能标签体系 + 距离+评分组合排序，支持抢单+派单混合模式</td>
+<td>家庭服务场景与天工平台最接近，技能标签体系设计可参考</td>
+<td>抢单模式不适用于天工平台的工单管理模式</td>
+</tr>
+<tr>
+<td>万科物业工单调度系统</td>
+<td>外部</td>
+<td>物业维修场景下的工单自动分配，按片区+技能+负载均衡</td>
+<td>同属物业维修场景，片区化管理思路可借鉴</td>
+<td>万科为自有员工模式，天工为平台服务商模式，激励机制不同</td>
+</tr>
+</tbody></table>
+<h3>3.2 业务痛点优先级</h3>
+<table>
+<thead>
+<tr>
+<th align="center">排序</th>
+<th>痛点描述</th>
+<th>影响范围</th>
+<th align="center">严重程度</th>
+<th align="center">紧迫度</th>
+<th>涉及部门</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td>派单效率低下，高峰期调度员成为瓶颈，客户等待时间过长</td>
+<td>所有工单（100%）</td>
+<td align="center">高</td>
+<td align="center">高</td>
+<td>运营部、客服部</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>技能错配导致转单，延长服务交付时间，引发客户和服务商双向不满</td>
+<td>涉及多技能要求的工单（约 [TODO: 请补充比例]）</td>
+<td align="center">高</td>
+<td align="center">高</td>
+<td>运营部、服务商管理</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>派单质量依赖个人经验，不同调度员派单结果不一致，缺乏公平性和标准化</td>
+<td>所有工单（100%）</td>
+<td align="center">中</td>
+<td align="center">中</td>
+<td>运营部</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td>服务商负载不均衡，热门服务商过载、冷门服务商闲置，整体资源利用率低</td>
+<td>在册服务商全体</td>
+<td align="center">中</td>
+<td align="center">中</td>
+<td>运营部、服务商管理</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>派单决策缺乏可追溯性，争议无法复盘，管理缺乏透明度</td>
+<td>涉及派单争议的场景（低频但影响大）</td>
+<td align="center">低</td>
+<td align="center">低</td>
+<td>运营部、管理层</td>
+</tr>
+</tbody></table>
+<h3>3.3 投入产出初步评估</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>估算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>预计投入</strong></td>
+<td>后端开发 2人 × 10周 + 前端开发 1人 × 6周 + AI工程师 1人 × 6周（Phase 3起）+ 测试 1人 × 4周，合计约 [TODO: 请补充人天预算] 人天</td>
+</tr>
+<tr>
+<td><strong>效率提升</strong></td>
+<td>派单耗时从分钟级降至秒级，调度员日处理能力预计提升 3-4 倍，人力可转向异常处理和商服质量管理</td>
+</tr>
+<tr>
+<td><strong>质量提升</strong></td>
+<td>技能匹配率从当前 ~70% 提升至 ≥95%，首次完单率预计提升 15-20 个百分点，转单率大幅下降</td>
+</tr>
+<tr>
+<td><strong>业务价值</strong></td>
+<td>缩短客户等待时间→提升客户满意度→降低投诉率；均衡服务商负载→提升服务商留存率→增加平台服务容量</td>
+</tr>
+<tr>
+<td><strong>风险对冲</strong></td>
+<td>随着业务规模扩大，人工调度的边际成本递增，自动派单使边际成本趋近于零，支撑业务规模化增长</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>💡 方法论提示：本章采用《决胜B端》三层业务调研中的战术层分析方法。作为企业自研系统，重点放在同类系统可借鉴点提炼和痛点优先级排序，而非市场规模与竞品份额分析。投入产出评估从效率、质量、业务价值、风险对冲四个维度做了初步量化。</p>
+</blockquote>
+<hr>
+<h2>4、项目收益目标</h2>
+<blockquote>
+<p>💡 方法论基础：SMART 原则（Specific 具体、Measurable 可衡量、Achievable 可实现、Relevant 相关性、Time-bound 有时限）</p>
+</blockquote>
+<h3>4.1 项目目标</h3>
+<table>
+<thead>
+<tr>
+<th>目标类型</th>
+<th>目标描述</th>
+<th>衡量指标</th>
+<th align="center">当前值</th>
+<th align="center">目标值</th>
+<th align="center">达成时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心业务目标</strong></td>
+<td>缩短客户从下单到服务商确认的平均等待时间</td>
+<td>下单→派单确认时长</td>
+<td align="center">[TODO]</td>
+<td align="center">&lt; 30 秒（自动）/ &lt; 3 分钟（含人工）</td>
+<td align="center">上线后 1 个月</td>
+</tr>
+<tr>
+<td><strong>效率目标</strong></td>
+<td>大幅降低调度员单次派单操作耗时，释放人力处理高价值异常</td>
+<td>单次派单平均耗时</td>
+<td align="center">3-5 分钟</td>
+<td align="center">&lt; 10 秒（自动模式）</td>
+<td align="center">上线后即达成</td>
+</tr>
+<tr>
+<td><strong>效率目标</strong></td>
+<td>提升调度员人均日处理工单量</td>
+<td>日处理工单数/人</td>
+<td align="center">[TODO]</td>
+<td align="center">提升 3 倍以上</td>
+<td align="center">上线后 2 个月</td>
+</tr>
+<tr>
+<td><strong>质量目标</strong></td>
+<td>减少技能错配导致的二次转单</td>
+<td>首次派单技能匹配率</td>
+<td align="center">~70%</td>
+<td align="center">≥ 95%</td>
+<td align="center">上线后 1 个月</td>
+</tr>
+<tr>
+<td><strong>质量目标</strong></td>
+<td>提升首次派单的完成率（无需转单/改派）</td>
+<td>首次完单率</td>
+<td align="center">~75%</td>
+<td align="center">≥ 90%</td>
+<td align="center">上线后 3 个月</td>
+</tr>
+<tr>
+<td><strong>质量目标</strong></td>
+<td>服务商负载方差显著缩小，避免热门过载、冷门闲置</td>
+<td>服务商接单量标准差</td>
+<td align="center">[TODO]</td>
+<td align="center">缩小 50%</td>
+<td align="center">上线后 3 个月</td>
+</tr>
+<tr>
+<td><strong>体验目标</strong></td>
+<td>派单过程透明可追溯，派单争议可复盘</td>
+<td>派单记录完整度</td>
+<td align="center">当前几乎无法追溯</td>
+<td align="center">100% 派单有完整评分明细</td>
+<td align="center">上线即达成</td>
+</tr>
+<tr>
+<td><strong>采纳目标</strong></td>
+<td>调度员和管理层实际使用智能派单功能的比例</td>
+<td>自动派单使用率</td>
+<td align="center">0%</td>
+<td align="center">≥ 80% 工单经系统自动派单</td>
+<td align="center">上线后 2 个月</td>
+</tr>
+</tbody></table>
+<h3>4.2 验收标准</h3>
+<p>以下为项目交付时的功能验收标准，所有项必须在 UAT 中通过：</p>
+<ol>
+<li><strong>功能完整性</strong>：系统支持自动派单和人工派单两种模式，自动模式下工单进入队列后 10 秒内返回派单结果</li>
+<li><strong>评分正确性</strong>：给定一组已知属性的服务商和工单，系统计算的四维度得分及综合分与手工演算结果一致（误差 &lt; 0.01）</li>
+<li><strong>技能硬性过滤</strong>：不具备工单要求技能中至少一项的服务商不被纳入候选集</li>
+<li><strong>权重可配置</strong>：运营人员可在后台修改四维度权重，修改后新进入的工单按新权重计算</li>
+<li><strong>置信度分流</strong>：当 AI 置信度低于设定阈值（默认 0.85）时，系统不自动派单而是标记为&quot;建议人工审核&quot;</li>
+<li><strong>派单记录完整</strong>：每次派单记录完整的评分明细（含各维度得分、权重、距离、匹配技能列表），支持历史查询和导出</li>
+<li><strong>防重复派单</strong>：同一工单不会重复派给不同服务商（幂等性验证）</li>
+<li><strong>AI 降级可用</strong>：AI 推理服务不可用时，系统自动降级为纯规则评分，核心派单链路不受影响</li>
+<li><strong>安全合规</strong>：服务商手机号脱敏展示，权重配置变更需管理员权限并有操作日志</li>
+</ol>
+<h3>4.3 成功标准</h3>
+<blockquote>
+<p>项目上线后 <strong>3 个月</strong>内，达到以下指标视为项目成功：</p>
+</blockquote>
+<ol>
+<li><strong>自动派单覆盖率 ≥ 80%</strong>：即 80% 以上的工单由系统自动完成派单，无需调度员人工干预</li>
+<li><strong>首次派单技能匹配率 ≥ 95%</strong>：系统派单的服务商至少匹配工单所需的一项技能</li>
+<li><strong>首次完单率提升 ≥ 15 个百分点</strong>：对比上线前人工派单的首次完单率基线</li>
+<li><strong>平均派单耗时 &lt; 10 秒</strong>（自动模式）：P99 不超过 30 秒</li>
+<li><strong>调度员人工派单量下降 ≥ 70%</strong>：调度员从执行者转变为监督者，释放的人力用于异常处理和质量管理</li>
+<li><strong>服务商满意度无下降</strong>：通过季度服务商满意度调研验证，引入自动派单后服务商的公平感知和接单体验不低于上线前</li>
+</ol>
+<blockquote>
+<p>💡 方法论提示：验收标准回答&quot;做得对不对&quot;（交付质量），成功标准回答&quot;做得有没有用&quot;（业务价值）。两者分离是 PRD 评审时的常见焦点。</p>
+</blockquote>
+<hr>
+<h2>5、项目方案概述</h2>
+<blockquote>
+<p>💡 方法论基础：《决胜B端》自顶向下设计思路 — 先全景后细节，让读者在深入细节前对整体方案建立全局认知。</p>
+</blockquote>
+<h3>5.1 核心功能概述</h3>
+<p>本项目包含以下核心功能模块：</p>
+<table>
+<thead>
+<tr>
+<th align="center">序号</th>
+<th>功能模块</th>
+<th>功能简述</th>
+<th align="center">优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td><strong>四维评分引擎</strong></td>
+<td>根据距离、绩效、技能匹配、空闲程度四个维度计算服务商综合评分，输出候选排序列表</td>
+<td align="center">P0</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td><strong>技能硬性过滤</strong></td>
+<td>将不具备工单所需至少一项技能的服务商直接排除，不纳入候选集</td>
+<td align="center">P0</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td><strong>自动派单决策</strong></td>
+<td>根据综合评分 + AI 置信度判断，自动选择最优服务商并完成派单，全程无需人工介入</td>
+<td align="center">P0</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td><strong>人工调度兜底</strong></td>
+<td>候选集为空或置信度不足时，工单转入人工调度池，展示 Top N 候选及评分明细供调度员决策</td>
+<td align="center">P0</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td><strong>权重配置管理</strong></td>
+<td>运营人员可在后台调整四维度权重值、AI 置信度阈值、服务半径等策略参数，修改后实时生效</td>
+<td align="center">P1</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td><strong>派单记录与审计</strong></td>
+<td>每次派单记录完整评分明细（四维度得分、权重快照、距离、匹配技能），支持历史查询和导出</td>
+<td align="center">P1</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td><strong>AI 历史修正因子</strong></td>
+<td>基于 ML 模型学习历史派单-完单数据中的隐藏模式，对纯规则评分进行修正排序</td>
+<td align="center">P2</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td><strong>AI 动态权重</strong></td>
+<td>根据时段、天气、区域供需、工单紧急度等上下文自动调整四维度权重，实现场景自适应派单</td>
+<td align="center">P2</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td><strong>AI 派单解释</strong></td>
+<td>通过 LLM 生成自然语言派单理由，帮助调度员和理解派单决策逻辑</td>
+<td align="center">P2</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td><strong>预测性调度</strong></td>
+<td>基于历史工单数据的时序预测，提前识别各区域各技能类型的供需缺口，生成主动调度建议</td>
+<td align="center">P2</td>
+</tr>
+</tbody></table>
+<h3>5.2 方案概述</h3>
+<ul>
+<li><p><strong>产品方案</strong>：以&quot;规则引擎打底、AI 能力分层叠加&quot;的策略，先上线纯规则评分的自动派单（P0+P1），在核心链路稳定运行、积累足够数据后，逐步引入 AI 修正、动态权重和预测调度能力（P2），确保每一步都产生独立价值。</p>
+</li>
+<li><p><strong>技术方案</strong>：评分引擎内嵌于工单服务的派单模块（Java/Spring Boot），AI 推理服务独立部署（Python/FastAPI），通过 HTTP/RPC 调用解耦。距离计算对接高德地图 API，绩效和空闲数据缓存至 Redis。AI 服务不可用时自动降级，不影响核心派单链路。</p>
+</li>
+<li><p><strong>运营方案</strong>：先在小范围（如天河区 + 空调维修品类）灰度试点 2 周，AB 对比自动派单与人工派单的完单率差异，验证效果后逐步扩大范围至全区域全品类。运营人员需接受&quot;从操作者到监督者&quot;的角色转变培训。</p>
+</li>
+</ul>
+<h3>5.3 MVP 范围</h3>
+<blockquote>
+<p>💡 B端 MVP 原则：必须支撑核心业务流程闭环，不是&quot;最简单的版本&quot;</p>
+</blockquote>
+<p><strong>MVP 包含的功能（Phase 1-2，约 4 周）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>四维评分引擎 + 技能硬性过滤</td>
+<td>智能派单的核心计算能力，不可或缺</td>
+</tr>
+<tr>
+<td>自动派单 + 人工调度兜底</td>
+<td>形成完整的派单闭环：能自动就自动，不能就转人工</td>
+</tr>
+<tr>
+<td>权重配置管理</td>
+<td>运营需要在不同场景下调权重，不然后续无法灵活适配</td>
+</tr>
+<tr>
+<td>派单记录与审计</td>
+<td>可追溯是平台公信力的基础，MVP 就需要有</td>
+</tr>
+</tbody></table>
+<p><strong>MVP 暂不包含的功能：</strong></p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>延后理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI 历史修正因子</td>
+<td>需要积累 ≥ 5000 条派单-完单数据才能有效训练模型</td>
+</tr>
+<tr>
+<td>AI 动态权重</td>
+<td>可在规则配置层面临时替代（运营手动调权），待数据积累后再自动化</td>
+</tr>
+<tr>
+<td>AI 派单解释</td>
+<td>锦上添花功能，核心链路不依赖</td>
+</tr>
+<tr>
+<td>预测性调度</td>
+<td>需 ≥ 3 个月历史数据才能建立有意义的时序预测模型</td>
+</tr>
+</tbody></table>
+<p><strong>核心验证假设：</strong></p>
+<ol>
+<li><strong>算法有效性假设</strong>：多维度加权评分的自动派单结果，其首次完单率不低于人工派单</li>
+<li><strong>效率提升假设</strong>：自动派单可将派单耗时从分钟级压缩至秒级，且调度员能在新角色（监督者）下有效工作</li>
+<li><strong>公平感知假设</strong>：服务商对自动派单的公平性感知不低于人工派单，不会引发大面积不满</li>
+</ol>
+<hr>
+<h2>6、项目范围</h2>
+<h3>6.1 涉及系统</h3>
+<table>
+<thead>
+<tr>
+<th>系统名称</th>
+<th>关系类型</th>
+<th>影响描述</th>
+<th>责任方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>天工平台-工单服务</td>
+<td>主体</td>
+<td>新增派单引擎模块（评分计算 + 自动决策 + 派单执行），工单状态机新增&quot;待派单&quot;→&quot;已派单&quot;路径</td>
+<td>天工平台产品研发团队</td>
+</tr>
+<tr>
+<td>天工平台-服务商管理服务</td>
+<td>数据来源</td>
+<td>需提供技能标签查询接口、服务商实时位置接口、绩效数据接口（含完单率/评分/准时率）、空闲度数据接口</td>
+<td>天工平台产品研发团队</td>
+</tr>
+<tr>
+<td>天工平台-管理后台</td>
+<td>前端</td>
+<td>新增&quot;派单策略配置&quot;页面（权重配置、阈值设置、规则管理）、&quot;派单记录查询&quot;页面、&quot;人工调度池&quot;页面</td>
+<td>天工平台前端团队</td>
+</tr>
+<tr>
+<td>天工平台-通知服务</td>
+<td>数据消费方</td>
+<td>自动派单成功后需触发&quot;派单通知&quot;给服务商和客户，对接现有通知通道（App Push / 短信）</td>
+<td>天工平台产品研发团队</td>
+</tr>
+<tr>
+<td>AI 推理服务</td>
+<td>新建/关联</td>
+<td>独立部署的 AI 服务，提供 ML 修正分推理、动态权重计算、LLM 派单解释接口。非 MVP 范围，Phase 3 起引入</td>
+<td>AI 团队 / 架构组</td>
+</tr>
+<tr>
+<td>高德地图 API</td>
+<td>外部依赖</td>
+<td>用于计算服务商到服务地址的驾车距离和预估时间，替代直线距离的粗略估算</td>
+<td>第三方（高德开放平台）</td>
+</tr>
+<tr>
+<td>天工平台-客户侧小程序</td>
+<td>受影响</td>
+<td>客户端需展示派单状态（&quot;正在为您匹配服务商&quot;→&quot;已为您分配张师傅&quot;），需新增派单状态展示</td>
+<td>客户端前端团队</td>
+</tr>
+<tr>
+<td>气象数据 API</td>
+<td>外部依赖</td>
+<td>动态权重模块（Phase 4）需要实时天气数据作为上下文因子，如和风天气/彩云天气 API</td>
+<td>第三方</td>
+</tr>
+</tbody></table>
+<h3>6.2 影响范围</h3>
+<ul>
+<li><p><strong>用户影响</strong>：</p>
+<ul>
+<li>调度员：工作模式从&quot;手工筛选→指派&quot;变为&quot;监控异常→改派&quot;，日常操作量大幅减少，技能要求从&quot;熟悉服务商&quot;转向&quot;异常判断和沟通协调&quot;</li>
+<li>运营管理人员：新增派单策略配置职责，需理解权重含义和调参影响</li>
+<li>服务商：从&quot;被调度员电话确认后再派单&quot;变为&quot;直接收到派单通知&quot;，接单体验变化显著，需提前通知和培训</li>
+<li>客户：感知到的派单响应时间从分钟级缩短至秒级</li>
+</ul>
+</li>
+<li><p><strong>流程影响</strong>：</p>
+<ul>
+<li>派单流程从&quot;工单→人工筛选→电话确认→指派&quot;变为&quot;工单→系统评分→自动派单/转人工池→通知服务商&quot;</li>
+<li>改派流程保留，但触发频率预计大幅下降（技能匹配率从 ~70% 提升至 ≥95%）</li>
+<li>新增&quot;派单策略变更审批&quot;流程（权重调整需管理员权限 + 操作记录）</li>
+</ul>
+</li>
+<li><p><strong>数据影响</strong>：</p>
+<ul>
+<li>新增派单记录表、权重配置表、权重变更快照表、AI 修正记录表</li>
+<li>服务商表新增&quot;当前在途工单数&quot;冗余字段（用于空闲度实时计算）</li>
+<li>不涉及存量数据迁移，历史工单的派单方式标记为&quot;人工&quot;</li>
+</ul>
+</li>
+<li><p><strong>上下游影响</strong>：</p>
+<ul>
+<li>上游（工单创建）：需确保工单创建时正确填写技能标签和服务地址坐标，否则影响评分准确性</li>
+<li>下游（通知服务）：派单成功后需及时推送，通知到达率直接影响服务商接单时效</li>
+</ul>
+</li>
+</ul>
+<h3>6.3 不在本期范围内</h3>
+<ol>
+<li><p><strong>服务商路径规划与导航</strong>：本期仅计算服务商到服务地址的距离用于评分，不在天工平台内做导航功能，服务商自行使用第三方地图导航。排除理由：非派单核心链路，第三方地图 App 已满足需求。</p>
+</li>
+<li><p><strong>服务商端独立接单 App</strong>：本期不新建独立的服务商 App，派单通知复用现有通知通道（App Push + 短信），服务商在现有小程序/App 中查看和确认工单。排除理由：App 开发周期长，与派单引擎独立解耦。</p>
+</li>
+<li><p><strong>客户侧服务商偏好设置</strong>：本期不支持客户指定或偏好特定服务商，所有派单由系统根据评分决定。排除理由：偏好设置与公平调度存在矛盾，需在运营策略成熟后再考虑。</p>
+</li>
+<li><p><strong>服务商抢单模式</strong>：本期仅实现&quot;派单模式&quot;（系统指派），不做&quot;抢单模式&quot;（系统推送给多个服务商，先抢先得）。排除理由：家用服务场景更适合派单模式（质量可控），抢单模式更适合标准化服务。</p>
+</li>
+<li><p><strong>结算与激励联动</strong>：本期派单结果不与服务商结算费用和激励直接挂钩，仅提供数据接口供后续打通。排除理由：结算规则属于独立业务域，需单独规划。</p>
+</li>
+</ol>
+<hr>
+<h2>7、项目风险</h2>
+<h3>7.1 前提假设</h3>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>假设内容</th>
+<th>如果假设不成立的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">A1</td>
+<td>服务商技能标签数据准确且及时维护，足以支撑技能过滤和匹配评分</td>
+<td>技能过滤失效，错误派单率上升，自动派单置信度下降，退回人工模式</td>
+</tr>
+<tr>
+<td align="center">A2</td>
+<td>服务商 App 端会定期上报位置（≥ 每 5 分钟一次），位置数据可信</td>
+<td>距离评分基于过时位置，派单结果不合理，服务商可能被派到距其真实位置很远的地方</td>
+</tr>
+<tr>
+<td align="center">A3</td>
+<td>平台已有 ≥ 3 个月的历史完单数据，可提取完单率、评分、准时率等绩效指标</td>
+<td>绩效分维度失去数据支撑，只能暂时提高其他维度权重，派单质量下降</td>
+</tr>
+<tr>
+<td align="center">A4</td>
+<td>高德地图 API 可用性 ≥ 99.9%，且计费模式可承受日均调用量</td>
+<td>自动派单距离计算失败，需降级为直线距离 × 系数，精度下降</td>
+</tr>
+<tr>
+<td align="center">A5</td>
+<td>调度员和管理层愿意接受角色转变（从操作者到监督者），不因工作量减少而产生抵触</td>
+<td>系统上线后调度员可能故意绕过自动派单、坚持人工指派，导致采纳率不达标</td>
+</tr>
+</tbody></table>
+<h3>7.2 约束条件</h3>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>约束描述</th>
+<th>对设计的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">C1</td>
+<td>必须在现有天工平台技术栈上扩展，不能引入全新的技术体系</td>
+<td>评分引擎须使用 Java/Spring Boot 实现，AI 服务可通过 Python 独立部署但须通过 HTTP/RPC 调用</td>
+</tr>
+<tr>
+<td align="center">C2</td>
+<td>派单接口响应时间 P99 &lt; 500ms，含全链路（技能过滤 + 评分 + AI 推理）</td>
+<td>需将绩效分、空闲度缓存至 Redis，避免实时查询数据库；候选集过大时需先粗筛再精算</td>
+</tr>
+<tr>
+<td align="center">C3</td>
+<td>服务商最大服务半径 50km（可配置），超范围不纳入候选</td>
+<td>需在设计时预留半径参数化的能力，并考虑跨区域服务需求的处理方式</td>
+</tr>
+<tr>
+<td align="center">C4</td>
+<td>同一工单不可同时派给多个服务商（幂等性）</td>
+<td>需引入 Redis 分布式锁，保证并发场景下的派单唯一性</td>
+</tr>
+<tr>
+<td align="center">C5</td>
+<td>权重配置变更需管理员权限，且须记录操作日志</td>
+<td>需在现有 RBAC 权限体系中新增&quot;派单策略管理&quot;权限点，操作日志写入审计表</td>
+</tr>
+</tbody></table>
+<h3>7.3 风险清单</h3>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>风险类别</th>
+<th>风险描述</th>
+<th align="center">发生概率</th>
+<th align="center">影响程度</th>
+<th>应对方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R1</td>
+<td>产品风险</td>
+<td>AI 模型冷启动——上线初期无足够训练数据，AI 修正因子效果差甚至起到反作用</td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td>Phase 1-2 纯规则评分先行上线，设定&quot;数据量门槛&quot;（≥ 5000 条派单-完单记录）才开启 AI 修正；开启后以 A/B 测试验证效果再全量</td>
+</tr>
+<tr>
+<td align="center">R2</td>
+<td>产品风险</td>
+<td>服务商对自动派单抵触——服务商习惯了人工派单中的&quot;人情因素&quot;，认为系统不公平</td>
+<td align="center">中</td>
+<td align="center">高</td>
+<td>上线前向服务商充分沟通算法公平性（规则统一、过程透明）；派单记录含完整评分明细可供查询；设置过渡期保留人工改派能力</td>
+</tr>
+<tr>
+<td align="center">R3</td>
+<td>运营风险</td>
+<td>运营人员错误配置权重——误调参数导致大面积派单质量下降</td>
+<td align="center">中</td>
+<td align="center">高</td>
+<td>权重配置页面增加安全护栏（单维度上下限 [0.05, 0.55]、调节幅度上限 ±0.20）；每次变更记录快照支持一键回滚；重大变更建议 A/B 测试后再全量</td>
+</tr>
+<tr>
+<td align="center">R4</td>
+<td>运营风险</td>
+<td>调度员抵触工作模式变化——从操作者转变为监督者后，担心自身价值降低甚至被裁撤</td>
+<td align="center">中</td>
+<td align="center">中</td>
+<td>提前明确调度员新岗位职责（异常处理、质量抽检、服务商沟通），将释放的人力重新定位于更高价值的工作；培训先行</td>
+</tr>
+<tr>
+<td align="center">R5</td>
+<td>技术风险</td>
+<td>地图 API 距离计算不稳定——网络超时、计费异常、坐标解析失败导致距离评分失效</td>
+<td align="center">中</td>
+<td align="center">高</td>
+<td>降级方案：API 不可用时自动切换为直线距离 × 1.3 系数粗略估算；对地图 API 调用加超时控制（200ms）和熔断机制；候选集 &gt; 20 时先用直线距离粗筛</td>
+</tr>
+<tr>
+<td align="center">R6</td>
+<td>技术风险</td>
+<td>服务商位置数据滞后——服务商未及时上报位置，实际位置与系统记录偏差大</td>
+<td align="center">低</td>
+<td align="center">中</td>
+<td>派单时检查位置上报时间戳，&gt; 15 分钟未更新的服务商在空闲度评分中给予惩罚因子；通过积分奖励机制激励及时上报</td>
+</tr>
+<tr>
+<td align="center">R7</td>
+<td>合规风险</td>
+<td>派单过程存在歧视性偏差——若算法因某些因素对特定群体服务商产生系统性不利影响</td>
+<td align="center">低</td>
+<td align="center">高</td>
+<td>定期审计派单数据按服务商特征维度的分布；确保评分维度中不包含年龄、性别等敏感特征；派单记录完整保留备查</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>8、术语和缩略语</h2>
+<table>
+<thead>
+<tr>
+<th>术语/缩略语</th>
+<th>全称</th>
+<th>定义说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>派单</td>
+<td>Dispatch</td>
+<td>将工单指派给特定服务商的操作。本文中&quot;派单&quot;包括人工指派和系统自动指派两种方式</td>
+</tr>
+<tr>
+<td>调度员</td>
+<td>Dispatcher</td>
+<td>负责工单分配的操作人员，在自动派单系统中职责从&quot;执行者&quot;转变为&quot;监督者&quot;</td>
+</tr>
+<tr>
+<td>服务商</td>
+<td>Service Provider</td>
+<td>在平台上注册、提供安装/维修/保养服务的个人或团队</td>
+</tr>
+<tr>
+<td>评分引擎</td>
+<td>Scoring Engine</td>
+<td>根据多维度数据计算服务商综合评分的核心算法模块</td>
+</tr>
+<tr>
+<td>候选集</td>
+<td>Candidate Set</td>
+<td>经过技能硬性过滤后，进入评分计算环节的服务商集合</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>Confidence</td>
+<td>AI 模型对其推荐结果的确定程度，0-1 之间。低于阈值（默认 0.85）时建议转人工审核</td>
+</tr>
+<tr>
+<td>完单率</td>
+<td>Completion Rate</td>
+<td>已完成工单数 / 总接单数的比率，是绩效分的核心因子之一</td>
+</tr>
+<tr>
+<td>首次完单率</td>
+<td>First-attempt Completion Rate</td>
+<td>工单首次派单后无需转单即完成的比例，衡量派单质量的核心指标</td>
+</tr>
+<tr>
+<td>动态权重</td>
+<td>Dynamic Weights</td>
+<td>根据环境上下文（天气、时段、供需等）自动调整的四维度权重，区别于人工配置的静态权重</td>
+</tr>
+<tr>
+<td>预测性调度</td>
+<td>Predictive Scheduling</td>
+<td>基于历史数据预测未来各区域各技能类型的工单量，在工单产生前主动调整服务商分布的机制</td>
+</tr>
+<tr>
+<td>降级</td>
+<td>Degradation</td>
+<td>当 AI 服务或外部依赖不可用时，自动切换至简化模式以保证核心链路不受影响</td>
+</tr>
+<tr>
+<td>技能硬性过滤</td>
+<td>Skill Hard Filter</td>
+<td>将不具备工单所需至少一项技能的服务商直接排除出候选集的规则</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>Role-Based Access Control</td>
+<td>基于角色的访问控制，用于管理派单策略配置的操作权限</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>Minimum Viable Product</td>
+<td>最小可行产品，本文中指 Phase 1-2 的核心功能集合</td>
+</tr>
+</tbody></table>
+<h2>9、参考文献和引用文档</h2>
+<table>
+<thead>
+<tr>
+<th>文档名称</th>
+<th>版本</th>
+<th>链接/位置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>天工平台工单管理 PRD</td>
+<td>[TODO]</td>
+<td>[TODO: 请补充内部文档链接]</td>
+<td>工单状态机、工单创建流程的基础文档，派单功能依赖于此</td>
+</tr>
+<tr>
+<td>天工平台服务商管理 PRD</td>
+<td>[TODO]</td>
+<td>[TODO: 请补充内部文档链接]</td>
+<td>服务商技能标签、绩效数据的基础文档，评分引擎的数据来源</td>
+</tr>
+<tr>
+<td>天工平台通知服务接口文档</td>
+<td>[TODO]</td>
+<td>[TODO: 请补充内部文档链接]</td>
+<td>派单成功后通知服务商和客户所需对接的通知服务 API</td>
+</tr>
+<tr>
+<td>高德地图 Web 服务 API 文档</td>
+<td>最新</td>
+<td><a href="https://lbs.amap.com/api/webservice/summary/">https://lbs.amap.com/api/webservice/summary/</a></td>
+<td>距离计算和坐标解析的第三方 API 文档</td>
+</tr>
+<tr>
+<td>《决胜B端——产品经理升级之路》</td>
+<td>第2版</td>
+<td>杨堃 著</td>
+<td>PRD 撰写方法论参考：三层业务调研、十三要素五步法、自顶向下设计</td>
+</tr>
+<tr>
+<td>《B端产品经理必修课》</td>
+<td>—</td>
+<td>李宽 著</td>
+<td>B端产品设计方法论参考</td>
+</tr>
+<tr>
+<td>美团配送实时调度系统技术博客</td>
+<td>—</td>
+<td><a href="https://tech.meituan.com/">https://tech.meituan.com/</a></td>
+<td>配送场景多因素匹配算法参考</td>
+</tr>
+<tr>
+<td>滴滴司乘匹配引擎技术博客</td>
+<td>—</td>
+<td><a href="https://www.didiglobal.com/science">https://www.didiglobal.com/science</a></td>
+<td>实时位置分层匹配策略参考</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>10、功能需求</h2>
+<h3>10.1 产品框架概述</h3>
+<blockquote>
+<p>💡 方法论基础：《决胜B端》自顶向下设计（框架图→数据模型→流程→状态机→功能清单）</p>
+</blockquote>
+<h4>10.1.1 应用架构图</h4>
+<pre><code class="language-mermaid">graph TB
+    subgraph 用户层
+        ADMIN[管理后台&lt;br/&gt;PC Web]
+        MINIPROGRAM[客户小程序]
+    end
+
+    subgraph 接入层
+        AUTH[统一认证 / JWT鉴权]
+        PERM[RBAC 权限校验]
+    end
+
+    subgraph 业务服务层
+        subgraph 核心业务域
+            SCORE[评分引擎&lt;br/&gt;四维度加权计算]
+            DECISION[派单决策中心&lt;br/&gt;自动/人工分流]
+            RETRIEVE[候选检索服务&lt;br/&gt;技能过滤+区域筛选]
+        end
+        subgraph 支撑服务域
+            PROVIDER[服务商管理服务&lt;br/&gt;技能/绩效/位置]
+            NOTIFY[通知服务&lt;br/&gt;App Push + 短信]
+            ORDER[工单服务&lt;br/&gt;工单创建/状态流转]
+        end
+        subgraph AI增强域_P2
+            AI_ML[AI推理服务&lt;br/&gt;ML修正+动态权重]
+            AI_LLM[LLM解释服务&lt;br/&gt;派单理由生成]
+        end
+    end
+
+    subgraph 数据层
+        MYSQL[(MySQL 8.0&lt;br/&gt;业务数据)]
+        REDIS[(Redis&lt;br/&gt;性能缓存/分布式锁)]
+        ES[(Elasticsearch&lt;br/&gt;服务商搜索)]
+    end
+
+    subgraph 外部系统
+        AMAP[高德地图 API&lt;br/&gt;距离/坐标]
+        WEATHER[气象数据 API&lt;br/&gt;天气/预警]
+    end
+
+    ADMIN &amp; MINIPROGRAM --&gt; AUTH --&gt; PERM
+    PERM --&gt; SCORE &amp; DECISION &amp; RETRIEVE
+    ORDER --&gt;|&quot;工单进入队列&quot;| RETRIEVE
+    RETRIEVE --&gt;|&quot;候选集&quot;| SCORE
+    SCORE --&gt;|&quot;Top N + 评分&quot;| DECISION
+    DECISION --&gt;|&quot;派单结果&quot;| ORDER
+    DECISION --&gt;|&quot;通知触发&quot;| NOTIFY
+    SCORE -.-&gt;|&quot;评分修正(Phase 3+)&quot;| AI_ML
+    DECISION -.-&gt;|&quot;解释生成(Phase 5+)&quot;| AI_LLM
+    PROVIDER --&gt; RETRIEVE
+    SCORE &amp; DECISION --&gt; MYSQL &amp; REDIS
+    RETRIEVE --&gt; ES
+    AMAP -.-&gt;|&quot;距离计算&quot;| SCORE
+    WEATHER -.-&gt;|&quot;天气因子(Phase 4+)&quot;| AI_ML
+</code></pre>
+<p><strong>架构分层说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分层</th>
+<th>模块</th>
+<th>职责说明</th>
+<th align="center">上线阶段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户层</td>
+<td>管理后台</td>
+<td>调度员日常派单操作、运营配置权重策略、查询派单记录</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>用户层</td>
+<td>客户小程序</td>
+<td>展示派单状态（匹配中→已分配），不参与派单决策</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>接入层</td>
+<td>认证/权限</td>
+<td>JWT Token 校验，RBAC 控制配置修改权限</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>核心业务域</td>
+<td>候选检索服务</td>
+<td>根据工单技能标签+区域范围从 ES 检索候选服务商</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>核心业务域</td>
+<td>评分引擎</td>
+<td>四维度（距离/绩效/技能/空闲）加权评分计算</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>核心业务域</td>
+<td>派单决策中心</td>
+<td>综合评分 + 置信度判断 → 自动派单或转人工池</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>支撑服务域</td>
+<td>服务商管理</td>
+<td>提供技能标签、绩效统计、实时位置、空闲度数据</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>支撑服务域</td>
+<td>通知服务</td>
+<td>派单成功后推送 App Push / 短信给服务商和客户</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>AI增强域</td>
+<td>AI推理服务</td>
+<td>ML 修正分 + 动态权重计算，独立 Python 服务部署</td>
+<td align="center">Phase 3+</td>
+</tr>
+<tr>
+<td>AI增强域</td>
+<td>LLM解释服务</td>
+<td>自然语言派单理由生成</td>
+<td align="center">Phase 5+</td>
+</tr>
+<tr>
+<td>外部系统</td>
+<td>高德地图 API</td>
+<td>驾车距离和预估时间计算</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>外部系统</td>
+<td>气象 API</td>
+<td>天气数据作为动态权重上下文因子</td>
+<td align="center">Phase 4</td>
+</tr>
+</tbody></table>
+<h4>10.1.2 数据模型图</h4>
+<blockquote>
+<p>💡 ER建模三步法：找实体 → 梳关系 → 定属性</p>
+</blockquote>
+<pre><code class="language-mermaid">erDiagram
+    WorkOrder ||--|{ OrderSkillRequirement : &quot;工单所需技能&quot;
+    Provider ||--|{ ProviderSkill : &quot;服务商具备技能&quot;
+    Provider ||--|| ProviderPerformance : &quot;绩效数据&quot;
+    WorkOrder ||--o| DispatchRecord : &quot;派单结果&quot;
+    Provider ||--o{ DispatchRecord : &quot;被派单记录&quot;
+    DispatchRecord ||--o| DispatchScoreDetail : &quot;评分明细&quot;
+    DispatchRecord ||--o| AIAdjustmentLog : &quot;AI修正记录&quot;
+    DispatchWeightConfig ||--o{ DispatchWeightSnapshot : &quot;配置变更快照&quot;
+    DispatchWeightSnapshot ||--o{ DispatchRecord : &quot;当时生效权重&quot;
+
+    WorkOrder {
+        bigint id PK
+        varchar order_no &quot;工单编号(唯一)&quot;
+        bigint customer_id FK &quot;客户ID&quot;
+        varchar service_address &quot;服务地址&quot;
+        decimal service_lat &quot;服务地址纬度&quot;
+        decimal service_lng &quot;服务地址经度&quot;
+        enum status &quot;待派单/已派单/进行中/已完成/已取消&quot;
+        enum urgency &quot;普通/紧急/特急&quot;
+        enum dispatch_mode &quot;自动/人工&quot;
+        bigint provider_id FK &quot;被派单服务商&quot;
+        datetime dispatched_at &quot;派单时间&quot;
+        datetime created_at
+    }
+
+    OrderSkillRequirement {
+        bigint id PK
+        bigint order_id FK
+        varchar skill_code &quot;技能编码&quot;
+        varchar skill_name &quot;技能名称&quot;
+    }
+
+    Provider {
+        bigint id PK
+        varchar name &quot;服务商名称&quot;
+        varchar phone &quot;联系电话(加密)&quot;
+        enum status &quot;空闲/忙碌/离线&quot;
+        int max_concurrent &quot;最大并行工单数&quot;
+        int current_orders &quot;当前在途工单数&quot;
+        decimal lat &quot;当前位置纬度&quot;
+        decimal lng &quot;当前位置经度&quot;
+        int service_radius_km &quot;服务半径km&quot;
+        datetime location_updated_at &quot;位置上报时间&quot;
+        datetime created_at
+    }
+
+    ProviderSkill {
+        bigint id PK
+        bigint provider_id FK
+        varchar skill_code &quot;技能编码&quot;
+        varchar skill_name &quot;技能名称&quot;
+        enum proficiency &quot;初级/中级/高级&quot;
+    }
+
+    ProviderPerformance {
+        bigint id PK
+        bigint provider_id FK
+        decimal completion_rate &quot;完单率&quot;
+        decimal avg_rating &quot;平均客户评分&quot;
+        decimal punctuality_rate &quot;准时率&quot;
+        decimal performance_score &quot;绩效综合分&quot;
+        int total_completed &quot;累计完单数&quot;
+        datetime calculated_at &quot;计算时间&quot;
+    }
+
+    DispatchRecord {
+        bigint id PK
+        bigint order_id FK
+        bigint provider_id FK
+        decimal total_score &quot;综合总分&quot;
+        decimal distance_score &quot;距离得分&quot;
+        decimal distance_km &quot;实际距离km&quot;
+        decimal performance_score &quot;绩效得分&quot;
+        decimal skill_score &quot;技能得分&quot;
+        decimal availability_score &quot;空闲得分&quot;
+        decimal ai_correction_score &quot;AI修正分(可空)&quot;
+        decimal confidence &quot;AI置信度&quot;
+        int rank_position &quot;候选排名&quot;
+        bool is_auto_dispatched &quot;是否自动派单&quot;
+        bigint snapshot_id FK &quot;权重快照ID&quot;
+        json dispatch_detail &quot;完整评分明细JSON&quot;
+        datetime created_at
+    }
+
+    DispatchScoreDetail {
+        bigint id PK
+        bigint dispatch_record_id FK
+        varchar dimension_name &quot;维度名称&quot;
+        decimal raw_value &quot;原始值&quot;
+        decimal score &quot;得分&quot;
+        decimal weight &quot;使用权重&quot;
+        decimal weighted_score &quot;加权得分&quot;
+    }
+
+    DispatchWeightConfig {
+        bigint id PK
+        decimal distance_weight &quot;距离权重(默认0.30)&quot;
+        decimal performance_weight &quot;绩效权重(默认0.30)&quot;
+        decimal skill_weight &quot;技能权重(默认0.20)&quot;
+        decimal availability_weight &quot;空闲权重(默认0.20)&quot;
+        decimal ai_confidence_threshold &quot;AI置信度阈值(默认0.85)&quot;
+        int max_service_radius_km &quot;最大服务半径&quot;
+        bool is_active &quot;是否生效&quot;
+        varchar updated_by &quot;修改人&quot;
+        datetime created_at
+        datetime updated_at
+    }
+
+    DispatchWeightSnapshot {
+        bigint id PK
+        bigint config_id FK
+        json weights_json &quot;完整权重JSON&quot;
+        varchar changed_by &quot;变更人&quot;
+        varchar change_reason &quot;变更原因&quot;
+        datetime created_at
+    }
+
+    AIAdjustmentLog {
+        bigint id PK
+        bigint dispatch_record_id FK
+        varchar model_name &quot;模型名称&quot;
+        varchar model_version &quot;模型版本&quot;
+        decimal original_score &quot;修正前评分&quot;
+        decimal adjusted_score &quot;修正后评分&quot;
+        decimal confidence &quot;模型置信度&quot;
+        json feature_values &quot;推理特征值&quot;
+        datetime created_at
+    }
+</code></pre>
+<p><strong>核心实体说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>实体</th>
+<th>表名</th>
+<th>核心职责</th>
+<th>数据量预估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工单</td>
+<td>t_work_order</td>
+<td>记录每次服务请求，包含地址坐标和所需技能，是派单的输入源</td>
+<td>[TODO: 日均 × 保留周期]</td>
+</tr>
+<tr>
+<td>服务商</td>
+<td>t_provider</td>
+<td>平台注册的服务商，含实时位置和状态</td>
+<td>[TODO: 在册服务商数]</td>
+</tr>
+<tr>
+<td>服务商技能</td>
+<td>t_provider_skill</td>
+<td>服务商具备的技能标签，是技能硬性过滤的数据源</td>
+<td>服务商数 × 人均技能数</td>
+</tr>
+<tr>
+<td>服务商绩效</td>
+<td>t_provider_performance</td>
+<td>每日定时计算的绩效指标汇总，评分引擎直接读取缓存</td>
+<td>服务商数</td>
+</tr>
+<tr>
+<td>工单技能需求</td>
+<td>t_order_skill_requirement</td>
+<td>工单所需技能，与服务商技能标签做匹配</td>
+<td>工单数 × 工单技能数</td>
+</tr>
+<tr>
+<td>派单记录</td>
+<td>t_dispatch_record</td>
+<td>每次派单的完整评分明细，支持审计回溯</td>
+<td>总工单数（含改派）</td>
+</tr>
+<tr>
+<td>权重配置</td>
+<td>t_dispatch_weight_config</td>
+<td>当前生效的派单策略参数，只有一条生效记录</td>
+<td>极小</td>
+</tr>
+<tr>
+<td>权重快照</td>
+<td>t_dispatch_weight_snapshot</td>
+<td>每次权重变更的历史版本，支持回滚</td>
+<td>与变更频率相关</td>
+</tr>
+<tr>
+<td>AI修正日志</td>
+<td>t_ai_adjustment_log</td>
+<td>AI模型对评分的修正记录，用于模型效果追踪</td>
+<td>Phase 3+，与AI修正的派单量相关</td>
+</tr>
+</tbody></table>
+<h4>10.1.3 核心业务流程图</h4>
+<pre><code class="language-mermaid">flowchart TD
+    START([工单进入待派单队列])
+
+    START --&gt; EXTRACT[提取工单技能标签&lt;br/&gt;与坐标信息]
+    EXTRACT --&gt; FILTER{技能硬性过滤&lt;br/&gt;至少匹配 1 项?}
+
+    FILTER --&gt;|&quot;候选集 = 0&quot;| EMPTY{无匹配服务商}
+    EMPTY --&gt;|&quot;直接转人工&quot;| MANUAL_POOL([转入人工调度池])
+
+    FILTER --&gt;|&quot;候选集 ≥ 1&quot;| RETRIEVE[从ES检索候选服务商&lt;br/&gt;区域 + 技能匹配]
+    RETRIEVE --&gt; SCORE[四维度评分计算&lt;br/&gt;距离30% + 绩效30%&lt;br/&gt;+ 技能20% + 空闲20%]
+    SCORE --&gt; RANK[按综合分降序排列&lt;br/&gt;生成 Top N 候选列表]
+
+    RANK --&gt; AI_CHECK{AI 服务可用?}
+    AI_CHECK --&gt;|&quot;是(Phase 3+)&quot;| AI_CORRECT[AI 修正排序&lt;br/&gt;历史完单数据修正]
+    AI_CHECK --&gt;|&quot;否/降级&quot;| DIRECT
+    AI_CORRECT --&gt; AI_CONF{置信度 ≥ 阈值?&lt;br/&gt;默认 0.85}
+
+    DIRECT --&gt; AUTO_DISPATCH[自动派单&lt;br/&gt;选择 Top 1 服务商]
+    AI_CONF --&gt;|&quot;是&quot;| AUTO_DISPATCH
+    AI_CONF --&gt;|&quot;否&quot;| LOW_CONF[标记&quot;建议人工审核&quot;]
+    LOW_CONF --&gt; MANUAL_POOL
+
+    AUTO_DISPATCH --&gt; LOCK{获取分布式锁&lt;br/&gt;防并发重复派单}
+
+    LOCK --&gt;|&quot;获取成功&quot;| EXECUTE[执行派单&lt;br/&gt;工单状态→已派单&lt;br/&gt;记录评分明细]
+    LOCK --&gt;|&quot;获取失败&quot;| DUP[返回已有派单结果&lt;br/&gt;幂等性保证]
+
+    EXECUTE --&gt; NOTIFY[触发派单通知&lt;br/&gt;服务商 + 客户]
+    EXECUTE --&gt; RECORD[(写入派单记录)]
+    NOTIFY --&gt; DONE([派单完成])
+
+    MANUAL_POOL --&gt; MANUAL_REVIEW[调度员查看候选列表&lt;br/&gt;+ 评分明细]
+    MANUAL_REVIEW --&gt; MANUAL_SELECT[调度员手动选择服务商&lt;br/&gt;可选备注理由]
+    MANUAL_SELECT --&gt; LOCK
+
+    DUP --&gt; DONE
+
+    style START fill:#E3F2FD
+    style DONE fill:#C8E6C9
+    style MANUAL_POOL fill:#FFF3CD
+    style AUTO_DISPATCH fill:#D4EDDA
+    style EXECUTE fill:#D4EDDA
+    style EMPTY fill:#F8D7DA
+    style LOW_CONF fill:#FFF3CD
+</code></pre>
+<p><strong>流程关键节点说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>职责</th>
+<th align="center">预期耗时</th>
+<th>降级策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技能硬性过滤</td>
+<td>排除无匹配技能的服务商</td>
+<td align="center">&lt; 10ms</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ES候选检索</td>
+<td>区域+技能匹配的候选集</td>
+<td align="center">&lt; 50ms</td>
+<td>ES不可用时降级为MySQL全表查询</td>
+</tr>
+<tr>
+<td>四维度评分</td>
+<td>距离/绩效/技能/空闲加权计算</td>
+<td align="center">&lt; 100ms（100候选内）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI修正排序</td>
+<td>ML模型修正排序结果</td>
+<td align="center">&lt; 200ms</td>
+<td>AI不可用时跳过，直接使用规则评分</td>
+</tr>
+<tr>
+<td>分布式锁</td>
+<td>防并发重复派单</td>
+<td align="center">&lt; 10ms</td>
+<td>Redis不可用时串行化处理（性能下降但不出错）</td>
+</tr>
+<tr>
+<td>通知推送</td>
+<td>派单结果通知</td>
+<td align="center">异步处理</td>
+<td>通知失败不影响派单结果，记录失败待重试</td>
+</tr>
+</tbody></table>
+<h4>10.1.4 状态机图</h4>
+<p><strong>工单派单状态机：</strong></p>
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; 待派单 : 工单创建完成
+
+    待派单 --&gt; 评分计算中 : 进入派单队列
+    评分计算中 --&gt; 已派单 : 自动派单成功&lt;br/&gt;(置信度≥阈值)
+    评分计算中 --&gt; 人工调度池 : 候选集为空&lt;br/&gt;或置信度不足
+
+    人工调度池 --&gt; 已派单 : 调度员手动指派
+
+    已派单 --&gt; 进行中 : 服务商确认接单
+    已派单 --&gt; 待派单 : 服务商拒单/超时未确认&lt;br/&gt;(重选候选Top 2)
+
+    进行中 --&gt; 已完成 : 服务完成确认
+    进行中 --&gt; 已取消 : 客户取消/异常关闭
+
+    已完成 --&gt; [*]
+    已取消 --&gt; [*]
+
+    note right of 待派单 : 此时工单仅携带基本信息和技能标签
+    note right of 评分计算中 : 系统自动执行：&lt;br/&gt;技能过滤→检索→评分→AI判断
+    note right of 人工调度池 : 调度员可见Top 3候选&lt;br/&gt;及各维度评分明细
+</code></pre>
+<p><strong>状态转换明细表：</strong></p>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>触发事件</th>
+<th>目标状态</th>
+<th>操作角色</th>
+<th>约束说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[开始]</td>
+<td>工单创建完成</td>
+<td>待派单</td>
+<td>系统</td>
+<td>工单必须包含技能标签和服务地址坐标</td>
+</tr>
+<tr>
+<td>待派单</td>
+<td>进入派单队列</td>
+<td>评分计算中</td>
+<td>系统</td>
+<td>自动触发，无需人工干预</td>
+</tr>
+<tr>
+<td>评分计算中</td>
+<td>置信度 ≥ 阈值</td>
+<td>已派单</td>
+<td>系统（自动）</td>
+<td>候选集非空且AI置信度达标</td>
+</tr>
+<tr>
+<td>评分计算中</td>
+<td>候选集为空 或 置信度 &lt; 阈值</td>
+<td>人工调度池</td>
+<td>系统</td>
+<td>触发异常处理流程</td>
+</tr>
+<tr>
+<td>人工调度池</td>
+<td>调度员手动指派</td>
+<td>已派单</td>
+<td>调度员</td>
+<td>需选择候选服务商并确认</td>
+</tr>
+<tr>
+<td>已派单</td>
+<td>服务商确认接单</td>
+<td>进行中</td>
+<td>服务商</td>
+<td>如有接单超时配置，超时后自动回到待派单</td>
+</tr>
+<tr>
+<td>已派单</td>
+<td>服务商拒单 / 接单超时</td>
+<td>待派单</td>
+<td>服务商/系统</td>
+<td>重新派单时排除该服务商，取候选 Top 2</td>
+</tr>
+<tr>
+<td>进行中</td>
+<td>服务完成确认</td>
+<td>已完成</td>
+<td>服务商/客户</td>
+<td>需上传完工凭证</td>
+</tr>
+<tr>
+<td>进行中</td>
+<td>客户取消 / 异常关闭</td>
+<td>已取消</td>
+<td>客户/管理员</td>
+<td>需记录取消原因</td>
+</tr>
+</tbody></table>
+<h4>10.1.5 功能清单</h4>
+<table>
+<thead>
+<tr>
+<th>子系统</th>
+<th>页面</th>
+<th align="center">PC端</th>
+<th align="center">H5端</th>
+<th align="center">App端</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>派单决策</strong></td>
+<td>自动派单（后台无界面）</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>后台服务自动执行，无前端页面</td>
+</tr>
+<tr>
+<td><strong>派单决策</strong></td>
+<td>人工调度池</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>调度员查看待处理工单列表，查看Top 3候选及评分，手动选择并派单</td>
+</tr>
+<tr>
+<td><strong>派单决策</strong></td>
+<td>派单详情页</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>查看单次派单的完整评分明细（四维度得分、AI修正、权重快照）</td>
+</tr>
+<tr>
+<td><strong>策略配置</strong></td>
+<td>权重配置页</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>运营调整四维度权重、置信度阈值、服务半径等参数</td>
+</tr>
+<tr>
+<td><strong>策略配置</strong></td>
+<td>权重变更历史</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>查看历史配置快照，支持对比和回滚</td>
+</tr>
+<tr>
+<td><strong>策略配置</strong></td>
+<td>动态权重规则管理（P2）</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>管理场景自适应规则（天气/时段/供需规则），新增/编辑/启用/禁用</td>
+</tr>
+<tr>
+<td><strong>数据查询</strong></td>
+<td>派单记录列表</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>按时间/工单号/服务商/派单方式筛选查询，支持导出</td>
+</tr>
+<tr>
+<td><strong>数据查询</strong></td>
+<td>派单数据看板</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>自动派单覆盖率、评分分布、AI修正效果等核心指标可视化</td>
+</tr>
+<tr>
+<td><strong>预测调度（P2）</strong></td>
+<td>供需预测大屏</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>未来24h供需热力图、缺口告警、调度建议队列</td>
+</tr>
+<tr>
+<td><strong>预测调度（P2）</strong></td>
+<td>调度建议管理</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>查看/确认/忽略预测性调度建议，追踪建议采纳率</td>
+</tr>
+<tr>
+<td><strong>客户侧</strong></td>
+<td>派单状态展示</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td>展示&quot;正在匹配→已分配张师傅→服务商已出发&quot;等状态流转</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>10.2 产品需求详解</h3>
+<h4>10.2.1 四维评分引擎</h4>
+<p>智能派单的核心计算模块，负责将每个候选服务商在距离、绩效、技能匹配、空闲程度四个维度上的表现量化为百分制得分，并按权重合成综合评分。</p>
+<h5>10.2.1.1 评分计算流程</h5>
+<pre><code class="language-mermaid">flowchart TD
+    INPUT([接收候选集与工单信息]) --&gt; D_CALC[距离得分计算&lt;br/&gt;调用高德地图API]
+    INPUT --&gt; P_READ[绩效得分读取&lt;br/&gt;Redis 缓存&lt;br/&gt;每日00:00预计算]
+    INPUT --&gt; S_CALC[技能匹配得分计算&lt;br/&gt;Jaccard 重合度]
+    INPUT --&gt; A_CALC[空闲得分计算&lt;br/&gt;在途工单数/最大并行数]
+
+    D_CALC --&gt; D_SCORE[距离得分：0-100]
+    P_READ --&gt; P_SCORE[绩效得分：0-100]
+    S_CALC --&gt; S_SCORE[技能得分：0-100]
+    A_CALC --&gt; A_SCORE[空闲得分：0-100]
+
+    D_SCORE --&gt; WEIGHT[加权合成&lt;br/&gt;读取当前生效权重快照]
+    P_SCORE --&gt; WEIGHT
+    S_SCORE --&gt; WEIGHT
+    A_SCORE --&gt; WEIGHT
+
+    WEIGHT --&gt; TOTAL[综合总分 = Σ 各维度得分 × 权重]
+    TOTAL --&gt; OUTPUT([输出评分结果])
+
+    style INPUT fill:#E3F2FD
+    style OUTPUT fill:#C8E6C9
+</code></pre>
+<h5>10.2.1.2 各维度计算公式</h5>
+<p><strong>距离得分（D_Score）—— 权重 30%</strong></p>
+<pre><code>D_Score = max(0, 100 - (distance_km / max_distance_km) × 100)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th align="center">默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>distance_km</td>
+<td>高德地图驾车距离，API 超时则回退为直线距离 × 1.3</td>
+<td align="center">实时计算</td>
+</tr>
+<tr>
+<td>max_distance_km</td>
+<td>服务半径上限，超范围服务商已被过滤不进入候选</td>
+<td align="center">50km（可配）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>示例：距离 3.2km → D_Score = 100 - (3.2/50)×100 = 93.6</p>
+</blockquote>
+<p><strong>绩效得分（P_Score）—— 权重 30%</strong></p>
+<pre><code>P_Score = 完单率×40 + 评分归一化×35 + 准时率×25
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>子维度</th>
+<th>计算方式</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完单率</td>
+<td>已完成工单数 / 总接单数（最近 90 天滚动）</td>
+<td>t_provider_performance</td>
+</tr>
+<tr>
+<td>评分归一化</td>
+<td>(avg_rating / 5.0) × 100</td>
+<td>t_provider_performance</td>
+</tr>
+<tr>
+<td>准时率</td>
+<td>准时到达工单数 / 总工单数（最近 90 天）</td>
+<td>t_provider_performance</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>冷启动处理：新入驻服务商（总完单 &lt; 10 单）绩效分取平台中位数，并在评分明细中标注&quot;新手&quot;。</p>
+</blockquote>
+<p><strong>技能匹配得分（S_Score）—— 权重 20%</strong></p>
+<pre><code>S_Score = (匹配技能数 / 工单所需技能数) × 100
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>前提条件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬性过滤</td>
+<td>匹配技能数 = 0 的服务商直接排除，不进入评分环节</td>
+</tr>
+<tr>
+<td>熟练度加权（可选）</td>
+<td>可配置是否启用熟练度加权：S_Score = Σ(匹配技能的熟练度系数) / 工单所需技能数 × 100（高级=1.0, 中级=0.8, 初级=0.6）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>示例：工单需要 [电工, 水管, 木工]，服务商有 [电工(高级), 水管(中级)] → S_Score = (1.0+0.8)/3×100 = 60.0（启用熟练度加权）</p>
+</blockquote>
+<p><strong>空闲得分（A_Score）—— 权重 20%</strong></p>
+<pre><code>A_Score = max(0, 100 - (current_orders / max_concurrent) × 100)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th align="center">来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>current_orders</td>
+<td>当前进行中的工单数（实时）</td>
+<td align="center">t_provider.current_orders</td>
+</tr>
+<tr>
+<td>max_concurrent</td>
+<td>服务商最大并行工单数</td>
+<td align="center">t_provider.max_concurrent（默认 5）</td>
+</tr>
+<tr>
+<td>位置时效惩罚</td>
+<td>如 location_updated_at &gt; 15min 前，A_Score × 0.8</td>
+<td align="center">防止位置过时误导距离评分</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>示例：当前 1 单，最大 5 单 → A_Score = 100 - (1/5)×100 = 80</p>
+</blockquote>
+<p><strong>综合评分公式</strong></p>
+<pre><code>Total_Score = D_Score × Wd + P_Score × Wp + S_Score × Ws + A_Score × Wa
+默认权重：Wd=0.30, Wp=0.30, Ws=0.20, Wa=0.20
+</code></pre>
+<h5>10.2.1.3 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-S01</td>
+<td>约束</td>
+<td>四维权重之和必须等于 1.00，保存时前端+后端双重校验，偏差 &gt; 0.01 时拒绝保存</td>
+</tr>
+<tr>
+<td align="center">R-S02</td>
+<td>约束</td>
+<td>任一维度权重不得低于 0.05，不得高于 0.55，防止单维度过度主导</td>
+</tr>
+<tr>
+<td align="center">R-S03</td>
+<td>约束</td>
+<td>距离得分计算前必须校验服务商位置上报时间，&gt; 30 分钟未更新的服务商标记为&quot;位置过期&quot;并降权</td>
+</tr>
+<tr>
+<td align="center">R-S04</td>
+<td>触发条件</td>
+<td>新服务商（总完单 &lt; 10 单）自动使用平台绩效分中位数替代，并在评分明细中标注&quot;新手绩效&quot;</td>
+</tr>
+<tr>
+<td align="center">R-S05</td>
+<td>计算</td>
+<td>距离得分 &lt; 0 时取 0（即距离超过服务半径的服务商已被过滤，不应出现负分）</td>
+</tr>
+<tr>
+<td align="center">R-S06</td>
+<td>计算</td>
+<td>综合总分保留两位小数，当两名服务商总分差 &lt; 0.01 时，优先取绩效分高者</td>
+</tr>
+<tr>
+<td align="center">R-S07</td>
+<td>触发条件</td>
+<td>工单紧急程度为&quot;特急&quot;时，距离和空闲权重可临时提升（需在权重配置中预设&quot;特急覆盖权重&quot;）</td>
+</tr>
+<tr>
+<td align="center">R-S08</td>
+<td>事实</td>
+<td>绩效分每日凌晨 00:00 由定时任务重新计算并写入 Redis 缓存，当日派单使用缓存值，不实时查库</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.2 候选检索与技能过滤</h4>
+<h5>10.2.2.1 检索流程</h5>
+<pre><code class="language-mermaid">flowchart TD
+    ORDER_IN([工单进入]) --&gt; EXTRACT[提取：技能标签列表&lt;br/&gt;+ 服务地址坐标&lt;br/&gt;+ 服务半径上限]
+
+    EXTRACT --&gt; SKILL_FILTER{技能硬性过滤&lt;br/&gt;ES查询：skill_code&lt;br/&gt;至少匹配 1 项}
+
+    SKILL_FILTER --&gt;|&quot;命中数 = 0&quot;| EMPTY([候选集为空&lt;br/&gt;转人工调度池])
+
+    SKILL_FILTER --&gt;|&quot;命中数 ≥ 1&quot;| GEO_FILTER[地理范围过滤&lt;br/&gt;直线距离 ≤ 服务半径上限]
+
+    GEO_FILTER --&gt; CHECK{候选数 &gt; 100?}
+    CHECK --&gt;|&quot;是&quot;| TOP100[按绩效分取 Top 100&lt;br/&gt;减少后续API调用量]
+    CHECK --&gt;|&quot;否&quot;| ALL[全部进入评分]
+
+    TOP100 --&gt; SCORE_IN([进入评分引擎])
+    ALL --&gt; SCORE_IN
+
+    style ORDER_IN fill:#E3F2FD
+    style SCORE_IN fill:#C8E6C9
+    style EMPTY fill:#F8D7DA
+</code></pre>
+<h5>10.2.2.2 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-C01</td>
+<td>约束</td>
+<td>技能匹配数 = 0 为硬性过滤条件，不可通过配置绕过</td>
+</tr>
+<tr>
+<td align="center">R-C02</td>
+<td>约束</td>
+<td>服务半径上限默认 50km，可在权重配置中修改，超范围服务商不纳入候选集</td>
+</tr>
+<tr>
+<td align="center">R-C03</td>
+<td>触发条件</td>
+<td>候选集 &gt; 100 时，按绩效分降序取 Top 100 进入评分环节，减少后续高德地图 API 调用量</td>
+</tr>
+<tr>
+<td align="center">R-C04</td>
+<td>触发条件</td>
+<td>候选集 &gt; 20 时，地理范围过滤使用直线距离（Haversine 公式），Top 20 进入评分后再调地图 API 获取精确驾车距离</td>
+</tr>
+<tr>
+<td align="center">R-C05</td>
+<td>计算</td>
+<td>两坐标间直线距离使用 Haversine 公式：<code>a = sin²(Δlat/2) + cos(lat1)×cos(lat2)×sin²(Δlng/2)</code>，<code>d = 2×R×atan2(√a, √(1-a))</code>，R=6371km</td>
+</tr>
+<tr>
+<td align="center">R-C06</td>
+<td>触发条件</td>
+<td>ES 集群不可用时，降级为 MySQL 查询（<code>WHERE skill_code IN (...) AND status != &#39;离线&#39;</code>），性能下降但不出错</td>
+</tr>
+<tr>
+<td align="center">R-C07</td>
+<td>事实</td>
+<td>服务商状态为&quot;离线&quot;的不纳入候选检索范围</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.3 自动派单决策中心</h4>
+<h5>10.2.3.1 决策流程</h5>
+<pre><code class="language-mermaid">flowchart TD
+    INPUT([接收 Top N 候选&lt;br/&gt;+ 各维度评分])
+
+    INPUT --&gt; CHECK_AI{AI 推理服务&lt;br/&gt;可用?}
+
+    CHECK_AI --&gt;|&quot;可用(Phase 3+)&quot;| AI_RERANK[AI 修正排序&lt;br/&gt;历史完单模式学习]
+    CHECK_AI --&gt;|&quot;不可用/未部署&quot;| DIRECT_DECISION
+
+    AI_RERANK --&gt; AI_CONF{Top1 置信度&lt;br/&gt;≥ 阈值?}
+
+    AI_CONF --&gt;|&quot;≥ 0.85&quot;| AUTO([自动派单])
+    AI_CONF --&gt;|&quot;&lt; 0.85&quot;| MARK[&quot;标记&#39;建议人工审核&#39;&quot;]
+    MARK --&gt; MANUAL([转人工调度池])
+
+    DIRECT_DECISION --&gt; AUTO
+
+    AUTO --&gt; LOCK[获取 Redis 分布式锁&lt;br/&gt;key=dispatch:lock:{orderId}]
+    LOCK --&gt;|&quot;获取成功&quot;| EXECUTE[执行派单事务&lt;br/&gt;工单状态→已派单&lt;br/&gt;写入派单记录+评分明细]
+    LOCK --&gt;|&quot;获取失败&lt;br/&gt;已被其他线程派单&quot;| IDEMPOTENT[返回已有派单结果&lt;br/&gt;幂等性保证]
+
+    EXECUTE --&gt; NOTIFY[异步触发通知&lt;br/&gt;服务商+客户]
+    EXECUTE --&gt; DONE([派单完成])
+
+    style INPUT fill:#E3F2FD
+    style AUTO fill:#D4EDDA
+    style DONE fill:#C8E6C9
+    style MANUAL fill:#FFF3CD
+</code></pre>
+<h5>10.2.3.2 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-D01</td>
+<td>约束</td>
+<td>同一工单只能被派给一个服务商，分布式锁保证幂等性。重复请求返回已有派单结果而非新建</td>
+</tr>
+<tr>
+<td align="center">R-D02</td>
+<td>约束</td>
+<td>AI 推理超时（&gt; 200ms）或异常时，自动跳过 AI 修正环节，以纯规则评分结果执行自动派单</td>
+</tr>
+<tr>
+<td align="center">R-D03</td>
+<td>约束</td>
+<td>工单状态非&quot;待派单&quot;时，派单接口直接拒绝并返回错误码 20003</td>
+</tr>
+<tr>
+<td align="center">R-D04</td>
+<td>触发条件</td>
+<td>当 Top 1 与 Top 2 的综合分差 &lt; 1.00 时，从两人中随机选择（增加微小随机性避免&quot;永远同一人&quot;），在评分明细中记录&quot;分数接近，随机选择&quot;</td>
+</tr>
+<tr>
+<td align="center">R-D05</td>
+<td>触发条件</td>
+<td>服务商拒单/接单超时后重新派单，候选集中排除已拒绝的服务商，取候选 Top 2</td>
+</tr>
+<tr>
+<td align="center">R-D06</td>
+<td>计算</td>
+<td>综合总分 = Σ(维度得分 × 维度权重) + AI修正分（如有），AI修正分范围 [-10, +10]</td>
+</tr>
+<tr>
+<td align="center">R-D07</td>
+<td>事实</td>
+<td>自动派单成功后的工单状态自动变更为&quot;已派单&quot;，dispatch_mode 标记为&quot;自动&quot;</td>
+</tr>
+<tr>
+<td align="center">R-D08</td>
+<td>事实</td>
+<td>分布式锁 key 格式：<code>dispatch:lock:{orderId}</code>，过期时间 30 秒，防止死锁</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.4 人工调度池</h4>
+<blockquote>
+<p>💡 设计原则：容错 &gt; 高效 —— 当系统无法自信地自动决策时，清晰呈现信息辅助人工决策，而非强行自动派单。</p>
+</blockquote>
+<h5>10.2.4.1 页面交互</h5>
+<p><strong>页面：人工调度池列表</strong></p>
+<p><strong>查询条件：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>默认值</th>
+<th>字段类型</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>转入时间</td>
+<td>今日</td>
+<td>日期范围</td>
+<td>工单进入人工池的时间范围</td>
+</tr>
+<tr>
+<td>工单编号</td>
+<td>空</td>
+<td>文本</td>
+<td>精确搜索</td>
+</tr>
+<tr>
+<td>技能类型</td>
+<td>全部</td>
+<td>多选下拉</td>
+<td>按工单所需技能筛选</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>全部</td>
+<td>级联选择</td>
+<td>按城市/区域筛选</td>
+</tr>
+<tr>
+<td>紧急程度</td>
+<td>全部</td>
+<td>下拉</td>
+<td>普通/紧急/特急</td>
+</tr>
+<tr>
+<td>转入原因</td>
+<td>全部</td>
+<td>下拉</td>
+<td>候选集为空 / 置信度不足 / 其他</td>
+</tr>
+</tbody></table>
+<p><strong>列表字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段类型</th>
+<th align="center">开放修改</th>
+<th align="center">必输项</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工单编号</td>
+<td>文本（链接）</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>点击跳转工单详情</td>
+</tr>
+<tr>
+<td>客户地址</td>
+<td>文本</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>脱敏显示（如&quot;天河区体育西路***&quot;）</td>
+</tr>
+<tr>
+<td>所需技能</td>
+<td>标签组</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>如 [#空调维修] [#弱电]</td>
+</tr>
+<tr>
+<td>紧急程度</td>
+<td>标签</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>普通/🔶紧急/🔴特急</td>
+</tr>
+<tr>
+<td>候选服务商数</td>
+<td>数字</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>系统推荐的候选数量</td>
+</tr>
+<tr>
+<td>转入原因</td>
+<td>标签</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>候选集为空 / 置信度不足</td>
+</tr>
+<tr>
+<td>等待时长</td>
+<td>相对时间</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>如&quot;已等 5 分钟&quot;，超 15 分钟高亮</td>
+</tr>
+<tr>
+<td>转入时间</td>
+<td>日期时间</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>操作按钮：</strong></p>
+<table>
+<thead>
+<tr>
+<th>按钮名称</th>
+<th>操作说明</th>
+<th>触发条件</th>
+<th>权限要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>去派单</td>
+<td>进入该工单的候选选择页</td>
+<td>始终可用</td>
+<td>调度员</td>
+</tr>
+<tr>
+<td>申请转区</td>
+<td>标记工单需跨区协调资源</td>
+<td>候选集为空时</td>
+<td>调度员</td>
+</tr>
+<tr>
+<td>关闭工单</td>
+<td>标记工单无法处理，需联系客户</td>
+<td>调度主管确认后</td>
+<td>调度主管</td>
+</tr>
+</tbody></table>
+<p><strong>页面：人工派单候选选择（从&quot;去派单&quot;进入）</strong></p>
+<p>展示 Top 3 候选服务商水平对比卡片，每张卡片包含：</p>
+<table>
+<thead>
+<tr>
+<th>信息区</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务商基本信息</td>
+<td>姓名、联系电话（脱敏，一键拨打）、当前状态（空闲/忙碌）、位置最后上报时间</td>
+</tr>
+<tr>
+<td>四维度评分明细</td>
+<td>综合总分（大字突出）+ 距离得分 + 距离(km) + 绩效得分 + 技能得分 + 匹配技能列表 + 空闲得分 + 在途单数</td>
+</tr>
+<tr>
+<td>AI 辅助信息（如有）</td>
+<td>AI 修正分、置信度、LLM 生成的一句话推荐理由</td>
+</tr>
+<tr>
+<td>位置可视化</td>
+<td>内嵌地图标注服务商位置与服务地址的相对位置（小尺寸静态地图）</td>
+</tr>
+</tbody></table>
+<p><strong>操作按钮：</strong></p>
+<table>
+<thead>
+<tr>
+<th>按钮名称</th>
+<th>操作说明</th>
+<th>触发条件</th>
+<th>权限要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确认派单</td>
+<td>选择该服务商并完成派单</td>
+<td>始终可用</td>
+<td>调度员</td>
+</tr>
+<tr>
+<td>查看服务商详情</td>
+<td>弹窗展示服务商完整信息（历史工单、评价等）</td>
+<td>始终可用</td>
+<td>调度员</td>
+</tr>
+<tr>
+<td>标记无效</td>
+<td>将该服务商从本次候选排除，重新生成候选排序</td>
+<td>调度员发现信息有误时</td>
+<td>调度员</td>
+</tr>
+</tbody></table>
+<h5>10.2.4.2 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-M01</td>
+<td>触发条件</td>
+<td>以下任一情况工单自动转入人工调度池：①候选集为空 ②AI置信度&lt;阈值（默认0.85）③AI服务未部署时Top 1与Top 2分差&lt;0.01</td>
+</tr>
+<tr>
+<td align="center">R-M02</td>
+<td>触发条件</td>
+<td>工单进入人工调度池后，每 5 分钟刷新一次候选列表（服务商位置和空闲度可能变化），直到被派单或工单关闭</td>
+</tr>
+<tr>
+<td align="center">R-M03</td>
+<td>约束</td>
+<td>人工派单仍需通过 Redis 分布式锁防止并发重复派单</td>
+</tr>
+<tr>
+<td align="center">R-M04</td>
+<td>触发条件</td>
+<td>工单在人工池中停留超过 30 分钟，自动提升紧急程度一级并发送企业微信/钉钉通知给调度主管</td>
+</tr>
+<tr>
+<td align="center">R-M05</td>
+<td>事实</td>
+<td>人工派单时，调度员可填写派单备注，该备注写入派单记录的 dispatch_detail JSON 字段中</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.5 权重配置管理</h4>
+<h5>10.2.5.1 页面交互</h5>
+<p><strong>页面：派单权重配置</strong></p>
+<p><strong>配置项表单：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>默认值</th>
+<th>字段类型</th>
+<th align="center">开放修改</th>
+<th align="center">必输项</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离权重</td>
+<td>0.30</td>
+<td>数字（0.05-0.55，步长0.01）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>实时校验四维之和=1.00</td>
+</tr>
+<tr>
+<td>绩效权重</td>
+<td>0.30</td>
+<td>数字（0.05-0.55，步长0.01）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>技能权重</td>
+<td>0.20</td>
+<td>数字（0.05-0.55，步长0.01）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>空闲度权重</td>
+<td>0.20</td>
+<td>数字（0.05-0.55，步长0.01）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>自动派单置信度阈值</td>
+<td>0.85</td>
+<td>数字（0.50-0.99，步长0.01）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>低于此值转人工审核</td>
+</tr>
+<tr>
+<td>最大服务半径</td>
+<td>50</td>
+<td>数字（10-200，步长5）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>单位 km</td>
+</tr>
+<tr>
+<td>候选集数量上限</td>
+<td>100</td>
+<td>数字（20-500）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>超过则按绩效分截断</td>
+</tr>
+<tr>
+<td>分数接近随机阈值</td>
+<td>1.00</td>
+<td>数字（0-5.00，步长0.10）</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>Top1与Top2分差小于此值则随机选</td>
+</tr>
+<tr>
+<td>变更原因</td>
+<td>空</td>
+<td>文本</td>
+<td align="center">是</td>
+<td align="center">是</td>
+<td>必填，写入变更快照</td>
+</tr>
+</tbody></table>
+<p><strong>操作按钮：</strong></p>
+<table>
+<thead>
+<tr>
+<th>按钮名称</th>
+<th>操作说明</th>
+<th>触发条件</th>
+<th>权限要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>保存</td>
+<td>保存当前配置，生成新权重快照，立即生效</td>
+<td>所有校验通过</td>
+<td>管理员</td>
+</tr>
+<tr>
+<td>重置</td>
+<td>恢复为默认权重（0.30/0.30/0.20/0.20）</td>
+<td>—</td>
+<td>管理员</td>
+</tr>
+<tr>
+<td>查看历史</td>
+<td>跳转权重变更历史页面</td>
+<td>—</td>
+<td>管理员/运营</td>
+</tr>
+</tbody></table>
+<p><strong>页面：权重变更历史</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段类型</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>版本号</td>
+<td>文本</td>
+<td>自增</td>
+</tr>
+<tr>
+<td>变更时间</td>
+<td>日期时间</td>
+<td>—</td>
+</tr>
+<tr>
+<td>变更人</td>
+<td>文本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>变更原因</td>
+<td>文本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>权重配置</td>
+<td>JSON 摘要</td>
+<td>四维权重 + 阈值的当前值</td>
+</tr>
+<tr>
+<td>操作</td>
+<td>按钮组</td>
+<td>[查看详情] [对比当前] [回滚到此版本]</td>
+</tr>
+</tbody></table>
+<h5>10.2.5.2 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-W01</td>
+<td>约束</td>
+<td>四维度权重之和必须为 1.00，保存时前端 + 后端双重校验，偏差 &gt; 0.01 拒绝保存并提示</td>
+</tr>
+<tr>
+<td align="center">R-W02</td>
+<td>约束</td>
+<td>任一维度权重 ∈ [0.05, 0.55]，超出范围时输入框标红并禁用保存按钮</td>
+</tr>
+<tr>
+<td align="center">R-W03</td>
+<td>约束</td>
+<td>权重配置修改需管理员角色权限（RBAC 权限点：<code>dispatch:config:edit</code>）</td>
+</tr>
+<tr>
+<td align="center">R-W04</td>
+<td>触发条件</td>
+<td>每次保存配置时自动生成一条权重快照记录（t_dispatch_weight_snapshot），记录完整 JSON + 变更人 + 变更原因</td>
+</tr>
+<tr>
+<td align="center">R-W05</td>
+<td>触发条件</td>
+<td>权重配置修改后，仅对新进入派单队列的工单生效，已进入评分计算中的工单不受影响（变更冷却）</td>
+</tr>
+<tr>
+<td align="center">R-W06</td>
+<td>触发条件</td>
+<td>执行回滚操作时，将选中历史快照的配置值填入当前配置表单，需再次点击&quot;保存&quot;才真正生效</td>
+</tr>
+<tr>
+<td align="center">R-W07</td>
+<td>事实</td>
+<td>系统部署时初始化一条默认权重配置（0.30/0.30/0.20/0.20/阈值0.85/半径50km）</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.6 派单记录与审计</h4>
+<h5>10.2.6.1 页面交互</h5>
+<p><strong>页面：派单记录列表</strong></p>
+<p><strong>查询条件：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>默认值</th>
+<th>字段类型</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>派单时间</td>
+<td>今日</td>
+<td>日期范围</td>
+<td>—</td>
+</tr>
+<tr>
+<td>工单编号</td>
+<td>空</td>
+<td>文本</td>
+<td>精确搜索</td>
+</tr>
+<tr>
+<td>服务商名称/手机</td>
+<td>空</td>
+<td>文本</td>
+<td>模糊搜索</td>
+</tr>
+<tr>
+<td>派单方式</td>
+<td>全部</td>
+<td>下拉</td>
+<td>自动/人工</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>全部</td>
+<td>级联选择</td>
+<td>—</td>
+</tr>
+<tr>
+<td>技能类型</td>
+<td>全部</td>
+<td>多选下拉</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>列表字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段类型</th>
+<th align="center">开放修改</th>
+<th align="center">必输项</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>派单时间</td>
+<td>日期时间</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>工单编号</td>
+<td>文本（可点击）</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>跳转工单详情</td>
+</tr>
+<tr>
+<td>服务商</td>
+<td>文本</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>名称 + 脱敏手机号</td>
+</tr>
+<tr>
+<td>综合总分</td>
+<td>数字</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>如 91.88</td>
+</tr>
+<tr>
+<td>距离/绩效/技能/空闲得分</td>
+<td>数字组</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>简要显示四个维度得分</td>
+</tr>
+<tr>
+<td>派单方式</td>
+<td>标签</td>
+<td align="center">否</td>
+<td align="center">是</td>
+<td>自动（绿色）/ 人工（蓝色）</td>
+</tr>
+<tr>
+<td>AI置信度</td>
+<td>数字</td>
+<td align="center">否</td>
+<td align="center">否</td>
+<td>Phase 3+ 显示</td>
+</tr>
+<tr>
+<td>操作</td>
+<td>按钮</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td>[查看详情]</td>
+</tr>
+</tbody></table>
+<p><strong>页面：派单详情</strong></p>
+<p>点击&quot;查看详情&quot;后弹窗/新页面展示单次派单的完整评分明细：</p>
+<ul>
+<li><strong>工单信息</strong>：工单编号、服务地址、所需技能、紧急程度、创建时间</li>
+<li><strong>派单结果</strong>：服务商信息、综合总分、是否自动派单、派单时间</li>
+<li><strong>评分明细表</strong>：四个维度各自的原始值、得分、使用权重、加权得分</li>
+<li><strong>AI 修正记录</strong>（如有）：修正前评分、修正后评分、修正差值、模型版本、置信度</li>
+<li><strong>权重快照</strong>：该次派单使用的权重配置（展示为四维饼图或柱状图）</li>
+<li><strong>匹配技能详情</strong>：工单所需技能 vs 服务商具备技能，标注匹配/不匹配</li>
+<li><strong>位置信息</strong>：服务商坐标、服务地址坐标、距离(km)，小尺寸地图标注</li>
+</ul>
+<h5>10.2.6.2 业务规则</h5>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>规则类型</th>
+<th>规则描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R-R01</td>
+<td>约束</td>
+<td>派单记录一旦写入不可物理删除，仅可逻辑标记&quot;作废&quot;（如因系统故障产生的错误派单）</td>
+</tr>
+<tr>
+<td align="center">R-R02</td>
+<td>约束</td>
+<td>服务商手机号在派单记录中脱敏显示（如 138****8888），完整号码仅在有权限且点击&quot;显示&quot;时解密</td>
+</tr>
+<tr>
+<td align="center">R-R03</td>
+<td>事实</td>
+<td>每次派单必须完整记录：四个维度得分 + 使用权重 + 是否自动派单 + 权重快照ID，缺一则派单事务回滚</td>
+</tr>
+<tr>
+<td align="center">R-R04</td>
+<td>触发条件</td>
+<td>操作日志独立于业务表，记录派单的创建、改派、作废操作，写入操作日志表（operate_log）</td>
+</tr>
+<tr>
+<td align="center">R-R05</td>
+<td>计算</td>
+<td>AI 修正差值 = AI 修正后评分 - 原始规则评分，正数表示 AI 认为该服务商被低估。该字段在无 AI 修正时为 NULL</td>
+</tr>
+</tbody></table>
+<hr>
+<h4>10.2.7 AI 增强功能（P2，Phase 3-5 逐步上线）</h4>
+<blockquote>
+<p>💡 确定性-容错性四象限分析 + 六脉神剑交互模式选择</p>
+</blockquote>
+<h5>10.2.7.1 AI 功能一：历史修正因子（Phase 3）</h5>
+<p><strong>任务特征分析：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分析维度</th>
+<th>评估</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确定性</td>
+<td>中</td>
+<td>目标明确（推荐更可能完单的服务商），但历史数据中的因果模式是隐式的</td>
+</tr>
+<tr>
+<td>容错性</td>
+<td>高</td>
+<td>AI 输出仅为修正排序，最终决策权在规则引擎 + 置信度门槛，推荐错误不会直接阻断业务</td>
+</tr>
+<tr>
+<td>推荐交互模式</td>
+<td>后台自动化 + CUI 嵌入 GUI</td>
+<td>AI 后台修正排序结果，前端仅展示修正分和置信度，无需额外人工操作</td>
+</tr>
+</tbody></table>
+<p><strong>AI 交互设计：</strong></p>
+<ul>
+<li><strong>交互模式</strong>：后台自动化 —— AI 在评分引擎输出后、最终决策前，对候选排名自动进行一次修正，前端在评分明细中展示&quot;AI 修正分：+2.5（模型 v1.2，置信度 0.92）&quot;</li>
+<li><strong>人机边界</strong>：置信度 ≥ 0.85 → AI 修正直接生效，自动派单；置信度 &lt; 0.85 → 前端标注&quot;建议人工审核&quot;，调度员可见修正前后的排名变化</li>
+<li><strong>降级方案</strong>：AI 推理服务不可用时，跳过修正环节，纯规则评分派单不受影响</li>
+<li><strong>监控指标</strong>：AI 修正推荐采纳率 ≥ 70%、修正后完单率提升 ≥ 3% vs 纯规则基线</li>
+</ul>
+<h5>10.2.7.2 AI 功能二：动态权重引擎（Phase 4）</h5>
+<p><strong>任务特征分析：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分析维度</th>
+<th>评估</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确定性</td>
+<td>中低</td>
+<td>场景→权重的映射存在多种合理策略，需要运营+AI 协同探索最优策略</td>
+</tr>
+<tr>
+<td>容错性</td>
+<td>中</td>
+<td>权重失误可能大面积影响派单质量，需强安全护栏</td>
+</tr>
+<tr>
+<td>推荐交互模式</td>
+<td>Copilot（AI 提议 + 人工确认）+ 后台自动化（成熟规则）</td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>AI 交互设计：</strong></p>
+<ul>
+<li><strong>交互模式</strong>：规则引擎为主（运营可理解和调控），ML 模型为辅（学习最优调节量）。成熟场景规则自动生效，新场景规则需运营确认后激活</li>
+<li><strong>人机边界</strong>：<ul>
+<li>高成熟度规则（如&quot;暴雨天降绩效提距离&quot;，历史验证有效）→ 自动生效</li>
+<li>低成熟度规则（ML 新发现的模式）→ 推送给运营，运营确认后激活</li>
+<li>权重变更始终可被人超控（运营锁定权重后动态调整不生效）</li>
+</ul>
+</li>
+<li><strong>降级方案</strong>：动态权重引擎不可用时，自动回退为静态权重配置（运营手动配置的那套）</li>
+<li><strong>监控指标</strong>：动态权重开启区域的完单率提升 ≥ 5% vs 静态权重，场景识别准确率 ≥ 85%</li>
+</ul>
+<h5>10.2.7.3 AI 功能三：LLM 派单解释（Phase 5）</h5>
+<p><strong>任务特征分析：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分析维度</th>
+<th>评估</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确定性</td>
+<td>中</td>
+<td>派单理由有明确的数据依据（距离近+绩效高+匹配技能），但自然语言生成有自由度</td>
+</tr>
+<tr>
+<td>容错性</td>
+<td>高</td>
+<td>解释仅为辅助信息，不影响派单结果，生成质量差仅影响可读性不影响业务</td>
+</tr>
+<tr>
+<td>推荐交互模式</td>
+<td>CUI 嵌入 GUI</td>
+<td>在派单详情/候选对比页中以自然语言卡片展示推荐理由</td>
+</tr>
+</tbody></table>
+<p><strong>AI 交互设计：</strong></p>
+<ul>
+<li><strong>交互模式</strong>：CUI 嵌入 GUI —— 在人工调度池的候选对比卡片和派单详情页中，展示 LLM 生成的一句话派单理由。Prompt 模板见下方。</li>
+<li><strong>人机边界</strong>：LLM 仅生成解释文本，不参与决策。派单引擎的评分和排序结果为唯一决策依据。</li>
+<li><strong>降级方案</strong>：LLM 服务不可用时，前端使用规则模板生成解释（如&quot;距客户{3.2}km，绩效{95.0}分，匹配{空调维修/弱电}，当前空闲&quot;），效果稍生硬但信息完整</li>
+<li><strong>监控指标</strong>：LLM 解释可用率 ≥ 99%、弃用率（用户选择隐藏解释）&lt; 10%</li>
+</ul>
+<p><strong>Prompt 设计参考：</strong></p>
+<pre><code>你是派单决策的智能解释助手。请根据以下数据生成一段 50 字以内的派单理由：
+
+工单信息：{order_description}
+候选服务商：
+- 张师傅：距离{3.2}km，绩效{95.0}分（完单率98%/评分4.9/准时率96%），
+          匹配技能[{空调维修}高级, {弱电布线}中级]，当前{1}单在途
+- 李师傅：距离{5.8}km，绩效{88.0}分（完单率92%/评分4.5/准时率90%），
+          匹配技能[{空调维修}中级]，当前{0}单
+
+系统推荐张师傅，综合分 91.88。
+
+要求：突出最关键的优势（不超过两个维度），语言简洁专业，不用&quot;建议&quot;二字。
+</code></pre>
+<h5>10.2.7.4 AI 功能四：预测性调度（Phase 5）</h5>
+<p><strong>任务特征分析：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分析维度</th>
+<th>评估</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确定性</td>
+<td>低</td>
+<td>预测未来本身就具有不确定性，模型输出为概率分布而非确定值</td>
+</tr>
+<tr>
+<td>容错性</td>
+<td>中</td>
+<td>预测失误可能导致资源错配（服务商被调到不需要的地方），但不会产生不可逆的损失</td>
+</tr>
+<tr>
+<td>推荐交互模式</td>
+<td>Copilot</td>
+<td>AI 生成调度建议，运营确认后执行，不自动调度服务商</td>
+</tr>
+</tbody></table>
+<p><strong>AI 交互设计：</strong></p>
+<ul>
+<li><strong>交互模式</strong>：Copilot —— AI 凌晨生成供需缺口分析和调度建议，推送到大屏和运营工作台，运营审核后确认执行</li>
+<li><strong>人机边界</strong>：<ul>
+<li>AI 执行：数据采集 → 模型推理 → 缺口计算 → 建议生成（全自动）</li>
+<li>人工确认：调度建议需运营确认后才执行（推通知给服务商）</li>
+<li>不自动调度：绝不自动修改服务商服务半径或跨区调人，必须经人工确认</li>
+</ul>
+</li>
+<li><strong>降级方案</strong>：预测模型不可用时，使用简单规则的缺口提示（如&quot;过去 7 天同区域同类型工单量同比 +20%，建议关注&quot;），不生成具体调度方案</li>
+<li><strong>监控指标</strong>：工单量预测 MAPE &lt; 25%、缺口告警召回率 ≥ 85%、调度建议采纳率 ≥ 50%</li>
+</ul>
+<hr>
+<h3>10.3 异常情况处理方案</h3>
+<table>
+<thead>
+<tr>
+<th>异常类型</th>
+<th>异常场景</th>
+<th>影响评估</th>
+<th>处理方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>网络异常</strong></td>
+<td>调度员在人工派单页提交派单时网络中断</td>
+<td>调度员已选择服务商但请求未到达服务端，工单仍停留在人工池</td>
+<td>前端提交前本地暂存选择结果（localStorage），请求失败时提示&quot;网络异常，已保存您的选择，请点击重试&quot;。重试时带上本地暂存的服务商ID，服务端检查工单是否已被他人派单</td>
+</tr>
+<tr>
+<td><strong>网络异常</strong></td>
+<td>高德地图 API 调用超时或返回错误（如 QPS 超限、网络抖动）</td>
+<td>距离得分无法精确计算，影响评分准确性</td>
+<td>自动降级为 Haversine 直线距离 × 1.3 系数估算。降级时在评分明细中标记&quot;距离为估算值&quot;。连续降级超过 100 次时告警通知运维</td>
+</tr>
+<tr>
+<td><strong>并发冲突</strong></td>
+<td>同一工单同时被两个调度员在人工池中提交派单</td>
+<td>可能派给两个不同的服务商</td>
+<td>Redis 分布式锁 <code>dispatch:lock:{orderId}</code>。先获得锁的提交成功，后获得锁的提交收到错误码 20004 &quot;该工单已被派单&quot;，并在前端提示&quot;该工单已被{操作人}派给{服务商}，请刷新列表&quot;</td>
+</tr>
+<tr>
+<td><strong>并发冲突</strong></td>
+<td>同一工单的自动派单与人工派单几乎同时触发</td>
+<td>同一工单被重复派单</td>
+<td>自动和人工派单共用一个锁 key，先到先得</td>
+</tr>
+<tr>
+<td><strong>数据异常</strong></td>
+<td>高德地图 API 返回的距离值异常（如 0km、9999km、负数）</td>
+<td>距离得分严重失真，可能导致错误派单</td>
+<td>服务端校验距离返回值：distance_km ∈ [0.1, max_radius×2]。超出范围的视为 API 异常，降级为直线距离估算。0km 视为坐标重合，按 0.1km 计算</td>
+</tr>
+<tr>
+<td><strong>数据异常</strong></td>
+<td>服务商技能标签为空或全部被误删除</td>
+<td>技能硬性过滤会将所有服务商排除，候选集恒为空</td>
+<td>系统检测到连续 5 个工单候选集为空时触发告警（企业微信/钉钉通知运营）。人工调度池中展示&quot;无匹配服务商&quot;时，调度员可点击&quot;按区域查看全部服务商&quot;绕过技能过滤，直接按区域列出所有在册服务商手动指派</td>
+</tr>
+<tr>
+<td><strong>数据异常</strong></td>
+<td>服务商绩效数据缺失（如新服务商从未完单，performance_score 为 NULL）</td>
+<td>绩效得分无法计算</td>
+<td>新服务商（总完单 &lt; 10 单）使用平台所有服务商的绩效分中位数作为默认值，在评分明细中标注&quot;新手绩效（平台中位数）&quot;。平台中位数每周更新一次</td>
+</tr>
+<tr>
+<td><strong>误操作</strong></td>
+<td>运营人员误将某维度权重设为极端值（如距离 0.55、技能 0.05）</td>
+<td>派单策略严重偏离平衡，大面积派单质量下降</td>
+<td>保存时弹窗二次确认：&quot;权重变更将影响所有新工单的派单结果，确认修改？&quot;。变更后 1 小时内可在&quot;权重变更历史&quot;中一键回滚。单维度超限 [0.05, 0.55] 前端直接阻断保存</td>
+</tr>
+<tr>
+<td><strong>误操作</strong></td>
+<td>调度员误将工单派给错误的服务商</td>
+<td>服务商与工单不匹配，需改派</td>
+<td>派单后 2 分钟内调度员可点击&quot;撤销派单&quot;（服务商尚未出发），工单回到待派单状态。超过 2 分钟需走&quot;改派&quot;流程（需填写改派原因）。改派记录写入派单记录表并标记原派单记录为&quot;已改派&quot;</td>
+</tr>
+<tr>
+<td><strong>误操作</strong></td>
+<td>调度员在人工调度池中误标记某服务商为&quot;无效&quot;</td>
+<td>该服务商从当前工单候选集中被排除，可能错过最优服务商</td>
+<td>&quot;标记无效&quot;操作仅对本次候选计算生效，不写入服务商数据。调度员可点击&quot;撤销标记&quot;恢复该服务商到候选列表</td>
+</tr>
+<tr>
+<td><strong>业务异常</strong></td>
+<td>服务商接单后超时未确认（如 30 分钟内未响应）</td>
+<td>客户等待时间延长，工单处于&quot;已派单&quot;但无进展</td>
+<td>系统在派单后 15 分钟未确认时发送催办通知；30 分钟未确认时自动取消该次派单，工单回到&quot;待派单&quot;状态，重新执行派单流程，排除该服务商。原派单记录标记为&quot;超时未确认&quot;</td>
+</tr>
+<tr>
+<td><strong>业务异常</strong></td>
+<td>服务商拒单</td>
+<td>需重新派单，但候选集可能缩小</td>
+<td>系统记录拒单原因（必填），从候选集中排除该服务商，自动取原候选 Top 2 重新派单。若 Top 2 也被拒，转人工调度池</td>
+</tr>
+<tr>
+<td><strong>业务异常</strong></td>
+<td>工单在人工调度池中长时间无人处理（如节假日夜班无人值守）</td>
+<td>工单积压，客户无响应</td>
+<td>停留超 30 分钟自动提升紧急程度一级；超 60 分钟发送企业微信/钉钉通知给调度主管；超 120 分钟升级通知到运营负责人</td>
+</tr>
+<tr>
+<td><strong>业务异常</strong></td>
+<td>某个区域服务商集体离线/忙碌（如城市暴雨导致大面积停电）</td>
+<td>候选集接近全空，无法正常派单</td>
+<td>系统检测到某区域 15 分钟内候选集为空率 &gt; 50% 时，自动触发&quot;区域资源告警&quot;。运营可在后台对该区域开启&quot;应急模式&quot;：放宽服务半径至 100km、降低技能匹配要求为&quot;部分匹配即可&quot;。应急模式有 2 小时自动过期机制</td>
+</tr>
+<tr>
+<td><strong>系统异常</strong></td>
+<td>Redis 分布式锁服务不可用</td>
+<td>无法防止并发重复派单</td>
+<td>Redis 不可用时降级为数据库乐观锁（version 字段），性能下降但保证数据正确。同时触发 P0 告警通知运维</td>
+</tr>
+<tr>
+<td><strong>系统异常</strong></td>
+<td>AI 推理服务不可用（Phase 3+）</td>
+<td>AI 修正、动态权重、LLM 解释均失效</td>
+<td>核心链路自动降级为纯规则评分，派单不受影响。动态权重回退为静态权重。LLM 解释回退为规则模板。前端不报错，仅在 AI 相关字段显示&quot;—（AI 暂不可用）&quot;</td>
+</tr>
+<tr>
+<td><strong>系统异常</strong></td>
+<td>Elasticsearch 搜索引擎不可用</td>
+<td>候选检索性能大幅下降</td>
+<td>降级为 MySQL 全表扫描（WHERE skill_code IN (...) AND status != &#39;离线&#39;），候选检索耗时可能从 50ms 上升到 500ms，但仍可完成核心派单</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>11、数据埋点</h2>
+<blockquote>
+<p>💡 方法论基础：《决胜B端》数据埋点方法 — B端重点在功能采纳率和业务流程效率，而非PV/UV</p>
+</blockquote>
+<h3>11.1 埋点策略</h3>
+<ul>
+<li><p><strong>埋点目标</strong>：</p>
+<ol>
+<li>衡量自动派单的采纳率和业务效果（是否真的替代了人工派单）</li>
+<li>监控派单核心链路的性能和异常率</li>
+<li>追踪 AI 功能的实际使用效果和 ROI</li>
+<li>发现派单质量问题（通过评分分布、转单率等反向指标）</li>
+</ol>
+</li>
+<li><p><strong>埋点工具</strong>：[TODO: 请确认公司统一的埋点工具，如 GrowingIO / 神策 / 自研埋点SDK]</p>
+</li>
+<li><p><strong>数据接收</strong>：前端埋点数据通过埋点 SDK 上报；后端业务指标通过 MySQL 定时统计 + Prometheus 指标采集</p>
+</li>
+</ul>
+<h3>11.2 页面埋点</h3>
+<table>
+<thead>
+<tr>
+<th>页面名称</th>
+<th>事件名称</th>
+<th>事件类型</th>
+<th>采集参数</th>
+<th>用途说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>人工调度池</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, user_id, user_role</td>
+<td>监控人工池访问频率，反映自动派单未能覆盖的比例</td>
+</tr>
+<tr>
+<td>人工派单候选选择</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, order_id, user_role</td>
+<td>监控人工介入的工单量</td>
+</tr>
+<tr>
+<td>权重配置页</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, user_id, user_role</td>
+<td>监控运营对策略配置的关注度</td>
+</tr>
+<tr>
+<td>权重变更历史</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, user_id, user_role</td>
+<td>监控策略回溯/回滚操作频率</td>
+</tr>
+<tr>
+<td>派单记录列表</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, user_id, user_role, filter_params</td>
+<td>监控派单记录查询的频率和常见查询条件</td>
+</tr>
+<tr>
+<td>派单详情</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, dispatch_id, user_role</td>
+<td>监控评分明细的查看率，反映对派单决策的审查需求</td>
+</tr>
+<tr>
+<td>派单数据看板</td>
+<td>page_view</td>
+<td>曝光</td>
+<td>page_id, user_id, user_role</td>
+<td>监控数据看板的使用情况</td>
+</tr>
+</tbody></table>
+<h3>11.3 行为埋点</h3>
+<table>
+<thead>
+<tr>
+<th>操作名称</th>
+<th>事件名称</th>
+<th>触发条件</th>
+<th>采集参数</th>
+<th>用途说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自动派单完成</td>
+<td>dispatch_auto_complete</td>
+<td>系统自动派单成功</td>
+<td>order_id, provider_id, total_score, confidence, duration_ms, matched_skills_count</td>
+<td>核心指标：自动派单量、平均耗时、评分分布</td>
+</tr>
+<tr>
+<td>自动派单失败（转人工）</td>
+<td>dispatch_auto_fallback</td>
+<td>因置信度不足/候选空转入工池</td>
+<td>order_id, reason, candidates_count</td>
+<td>监控自动派单的覆盖边界，识别系统无法处理的场景特征</td>
+</tr>
+<tr>
+<td>人工派单完成</td>
+<td>dispatch_manual_complete</td>
+<td>调度员手动确认派单</td>
+<td>order_id, provider_id, selected_rank, reason_note, duration_from_pool_entry</td>
+<td>人工派单的效率和决策质量追踪</td>
+</tr>
+<tr>
+<td>改派操作</td>
+<td>dispatch_reassign</td>
+<td>调度员执行改派</td>
+<td>order_id, from_provider_id, to_provider_id, reason</td>
+<td>监控派单质量反向指标</td>
+</tr>
+<tr>
+<td>撤销派单</td>
+<td>dispatch_revoke</td>
+<td>派单后2分钟内撤销</td>
+<td>order_id, provider_id, revoked_by</td>
+<td>监控误派频率</td>
+</tr>
+<tr>
+<td>权重配置保存</td>
+<td>config_weight_save</td>
+<td>运营保存权重变更</td>
+<td>old_weights, new_weights, change_reason</td>
+<td>追踪权重调整频率和幅度</td>
+</tr>
+<tr>
+<td>权重配置回滚</td>
+<td>config_weight_rollback</td>
+<td>运营执行回滚</td>
+<td>target_version, current_version, rolled_back_by</td>
+<td>监控配置问题，频繁回滚说明配置策略不稳定</td>
+</tr>
+<tr>
+<td>候选列表刷新</td>
+<td>manual_pool_refresh</td>
+<td>调度员手动刷新候选</td>
+<td>order_id, refresh_count</td>
+<td>追踪人工池中调度员反复刷新的行为</td>
+</tr>
+<tr>
+<td>标记服务商无效</td>
+<td>candidate_mark_invalid</td>
+<td>调度员标记某候选无效</td>
+<td>order_id, provider_id, reason</td>
+<td>监控候选检索质量，频繁标记暗示系统推荐不够精准</td>
+</tr>
+<tr>
+<td>派单记录导出</td>
+<td>dispatch_record_export</td>
+<td>点击导出按钮</td>
+<td>filter_params, export_count</td>
+<td>监控导出需求的频率和数据量</td>
+</tr>
+<tr>
+<td>LLM解释查看（P2）</td>
+<td>llm_explanation_view</td>
+<td>用户点击查看AI解释</td>
+<td>dispatch_id, model_version</td>
+<td>追踪AI解释功能的使用率</td>
+</tr>
+<tr>
+<td>LLM解释隐藏（P2）</td>
+<td>llm_explanation_dismiss</td>
+<td>用户主动关闭AI解释</td>
+<td>dispatch_id</td>
+<td>追踪AI解释的弃用率</td>
+</tr>
+</tbody></table>
+<h3>11.4 业务指标埋点</h3>
+<table>
+<thead>
+<tr>
+<th>指标名称</th>
+<th>计算方式</th>
+<th>数据来源</th>
+<th>统计周期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自动派单覆盖率</td>
+<td>count(dispatch_mode=&#39;自动&#39;) / count(全部派单)</td>
+<td>t_dispatch_record</td>
+<td>日/周/月</td>
+</tr>
+<tr>
+<td>自动派单成功率</td>
+<td>count(自动派单且未被拒单) / count(自动派单)</td>
+<td>t_dispatch_record + t_work_order</td>
+<td>日/周</td>
+</tr>
+<tr>
+<td>平均派单耗时（自动）</td>
+<td>AVG(dispatch_completed_at - order_created_at) WHERE dispatch_mode=&#39;自动&#39;</td>
+<td>t_work_order + 应用日志</td>
+<td>日</td>
+</tr>
+<tr>
+<td>平均人工处理耗时</td>
+<td>AVG(manual_dispatch_completed_at - pool_entry_at)</td>
+<td>人工调度池日志</td>
+<td>日</td>
+</tr>
+<tr>
+<td>首次完单率</td>
+<td>count(首次派单即完成) / count(全部工单)</td>
+<td>t_work_order + t_dispatch_record</td>
+<td>周/月</td>
+</tr>
+<tr>
+<td>转单率</td>
+<td>count(发生过改派的工单) / count(全部已派工单)</td>
+<td>t_dispatch_record</td>
+<td>周/月</td>
+</tr>
+<tr>
+<td>技能匹配率</td>
+<td>count(首次派单技能至少匹配1项) / count(全部首次派单)</td>
+<td>t_dispatch_record</td>
+<td>日</td>
+</tr>
+<tr>
+<td>服务商负载Gini系数</td>
+<td>服务商接单量的基尼系数</td>
+<td>t_dispatch_record 聚合</td>
+<td>周</td>
+</tr>
+<tr>
+<td>候选集为空率</td>
+<td>count(candidates_count=0) / count(全部派单请求)</td>
+<td>派单引擎日志</td>
+<td>日</td>
+</tr>
+<tr>
+<td>置信度低于阈值率</td>
+<td>count(confidence &lt; threshold) / count(AI修正的派单)</td>
+<td>t_dispatch_record (Phase 3+)</td>
+<td>日</td>
+</tr>
+<tr>
+<td>AI修正采纳率</td>
+<td>count(AI修正后派单且完单) / count(AI修正派单)</td>
+<td>t_dispatch_record + t_ai_adjustment_log (Phase 3+)</td>
+<td>周/月</td>
+</tr>
+<tr>
+<td>动态权重使用率</td>
+<td>count(使用动态权重的派单) / count(全部派单)</td>
+<td>t_dispatch_record.snapshot_id (Phase 4+)</td>
+<td>日</td>
+</tr>
+<tr>
+<td>预测缺口准确率</td>
+<td>count(实际缺口 ∩ 预测缺口) / count(预测缺口)</td>
+<td>预测结果表 vs 实际工单 (Phase 5+)</td>
+<td>周</td>
+</tr>
+<tr>
+<td>权重变更频率</td>
+<td>count(权重快照记录) per week</td>
+<td>t_dispatch_weight_snapshot</td>
+<td>周</td>
+</tr>
+<tr>
+<td>派单详情查看率</td>
+<td>count(dispatch_detail_view) / count(全部派单)</td>
+<td>埋点事件 page_view(派单详情)</td>
+<td>周</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>12、角色和权限</h2>
+<blockquote>
+<p>💡 方法论基础：《决胜B端》RBAC 模型（用户→角色→权限集→菜单/页面/页面元素），三层权限控制：菜单级 → 页面级 → 功能元素级</p>
+</blockquote>
+<h3>12.1 角色定义</h3>
+<table>
+<thead>
+<tr>
+<th>角色名称</th>
+<th>角色编码</th>
+<th>角色说明</th>
+<th>典型人群</th>
+<th>数据范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统管理员</td>
+<td>ADMIN</td>
+<td>系统级配置管理、用户和角色管理、全部功能权限</td>
+<td>IT管理员 / 平台负责人</td>
+<td>全部数据</td>
+</tr>
+<tr>
+<td>调度主管</td>
+<td>DISPATCH_LEAD</td>
+<td>调度团队管理，审批关键操作，处理复杂异常</td>
+<td>调度组长 / 区域运营经理</td>
+<td>管辖区域数据</td>
+</tr>
+<tr>
+<td>调度员</td>
+<td>DISPATCHER</td>
+<td>日常人工调度池处理，异常工单跟进，改派操作</td>
+<td>一线调度人员</td>
+<td>管辖区域数据</td>
+</tr>
+<tr>
+<td>运营管理员</td>
+<td>OPS_MANAGER</td>
+<td>派单策略配置（权重、阈值、规则），数据看板查看，效果分析</td>
+<td>运营主管 / 数据分析师</td>
+<td>全部数据（查看）/ 策略配置（全部）</td>
+</tr>
+<tr>
+<td>客服人员</td>
+<td>CS_AGENT</td>
+<td>查询派单状态和工单信息，解答客户催单咨询</td>
+<td>客服团队</td>
+<td>全部工单数据（仅查看）</td>
+</tr>
+<tr>
+<td>服务商</td>
+<td>PROVIDER</td>
+<td>接收派单通知，确认/拒单，查看本人被派工单</td>
+<td>平台注册服务商</td>
+<td>仅本人被派单数据</td>
+</tr>
+</tbody></table>
+<h3>12.2 功能权限矩阵</h3>
+<table>
+<thead>
+<tr>
+<th align="center">序号</th>
+<th>一级导航</th>
+<th>页面</th>
+<th>页面元素</th>
+<th align="center">ADMIN</th>
+<th align="center">DISPATCH_LEAD</th>
+<th align="center">DISPATCHER</th>
+<th align="center">OPS_MANAGER</th>
+<th align="center">CS_AGENT</th>
+<th align="center">PROVIDER</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td>派单工作台</td>
+<td>人工调度池</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>派单工作台</td>
+<td>人工调度池</td>
+<td>&quot;去派单&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>派单工作台</td>
+<td>人工调度池</td>
+<td>&quot;申请转区&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td>派单工作台</td>
+<td>人工调度池</td>
+<td>&quot;关闭工单&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>&quot;确认派单&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>&quot;查看服务商详情&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>&quot;标记无效&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>&quot;撤销派单&quot;按钮（派后2min）</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td>派单工作台</td>
+<td>人工派单候选选择</td>
+<td>&quot;改派&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">11</td>
+<td>派单记录</td>
+<td>派单记录列表</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">12</td>
+<td>派单记录</td>
+<td>派单记录列表</td>
+<td>&quot;查看详情&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">13</td>
+<td>派单记录</td>
+<td>派单记录列表</td>
+<td>&quot;导出&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">14</td>
+<td>派单记录</td>
+<td>派单记录列表</td>
+<td>服务商手机号完整查看</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">15</td>
+<td>派单记录</td>
+<td>派单详情页</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓（仅本人）</td>
+</tr>
+<tr>
+<td align="center">16</td>
+<td>派单记录</td>
+<td>派单详情页</td>
+<td>评分明细完整查看</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓（仅本人）</td>
+</tr>
+<tr>
+<td align="center">17</td>
+<td>派单记录</td>
+<td>派单详情页</td>
+<td>AI修正记录查看</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">18</td>
+<td>策略配置</td>
+<td>权重配置页</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">19</td>
+<td>策略配置</td>
+<td>权重配置页</td>
+<td>&quot;保存&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">20</td>
+<td>策略配置</td>
+<td>权重配置页</td>
+<td>&quot;重置&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">21</td>
+<td>策略配置</td>
+<td>权重变更历史</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">22</td>
+<td>策略配置</td>
+<td>权重变更历史</td>
+<td>&quot;回滚&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">23</td>
+<td>策略配置</td>
+<td>权重变更历史</td>
+<td>&quot;对比当前&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">24</td>
+<td>策略配置</td>
+<td>动态权重规则管理（P2）</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">25</td>
+<td>策略配置</td>
+<td>动态权重规则管理（P2）</td>
+<td>&quot;新增/编辑/启用/禁用&quot;</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">26</td>
+<td>数据看板</td>
+<td>派单数据看板</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">27</td>
+<td>预测调度（P2）</td>
+<td>供需预测大屏</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">28</td>
+<td>预测调度（P2）</td>
+<td>调度建议管理</td>
+<td>页面访问</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">29</td>
+<td>预测调度（P2）</td>
+<td>调度建议管理</td>
+<td>&quot;确认/忽略&quot;按钮</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">30</td>
+<td>系统管理</td>
+<td>用户管理</td>
+<td>配置角色/数据范围</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td align="center">31</td>
+<td>系统管理</td>
+<td>角色管理</td>
+<td>配置权限集</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+</tbody></table>
+<h3>12.3 数据权限设计</h3>
+<blockquote>
+<p>💡 数据权限 = 谁能看到/操作哪些数据范围</p>
+</blockquote>
+<p><strong>数据权限策略</strong>：基于区域 + 角色混合策略。天工平台以城市/区域为运营单位，数据权限与组织架构中的管理区域绑定。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>数据范围规则</th>
+<th>具体说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ADMIN</td>
+<td>全部数据</td>
+<td>不受区域限制，可查看和操作所有区域的所有派单数据</td>
+</tr>
+<tr>
+<td>DISPATCH_LEAD</td>
+<td>管辖区域 + 下属区域</td>
+<td>如&quot;广州区域调度主管&quot;可查看广州及下属天河/海珠/白云等区数据</td>
+</tr>
+<tr>
+<td>DISPATCHER</td>
+<td>管辖区域</td>
+<td>如&quot;天河区调度员&quot;仅可查看和处理天河区范围内的工单和派单</td>
+</tr>
+<tr>
+<td>OPS_MANAGER</td>
+<td>全部数据（查看）+ 全局（配置）</td>
+<td>可查看所有区域数据用于分析，策略配置对所有区域生效</td>
+</tr>
+<tr>
+<td>CS_AGENT</td>
+<td>全部工单数据（仅查看）</td>
+<td>可查询所有工单的派单状态，但无操作权限</td>
+</tr>
+<tr>
+<td>PROVIDER</td>
+<td>仅本人被派单数据</td>
+<td>仅可查看自己被派单的工单详情和评分明细</td>
+</tr>
+</tbody></table>
+<p><strong>数据权限实现方式</strong>：</p>
+<ul>
+<li>用户表关联 <code>region_code</code>（区域编码），支持多区域（如一个调度主管管多个区）</li>
+<li>派单记录查询时，SQL 自动注入 <code>WHERE region_code IN (用户授权区域列表)</code></li>
+<li>服务商数据权限通过 <code>provider_id = 当前登录服务商ID</code> 限制</li>
+</ul>
+<h3>12.4 管理功能</h3>
+<ul>
+<li><strong>用户管理</strong>：创建/编辑/停用/启用用户账号，绑定角色，配置管辖区域范围。操作权限：ADMIN</li>
+<li><strong>角色管理</strong>：创建/编辑/删除角色，配置权限集（勾选页面元素权限点）。操作权限：ADMIN</li>
+<li><strong>区域数据范围配置</strong>：在用户管理中为调度主管/调度员配置管辖区域的 <code>region_code</code> 列表。操作权限：ADMIN</li>
+<li><strong>操作日志审计</strong>：所有角色的关键操作（派单、改派、权重变更、用户变更）写入操作日志表，ADMIN 可在后台查看全量日志</li>
+</ul>
+<hr>
+<h2>13、运营计划</h2>
+<blockquote>
+<p>💡 方法论基础：《决胜B端》产品运营五类工作 + 企业自研推广闭环（推广→培训→采纳→持续优化）</p>
+</blockquote>
+<h3>13.1 上线发布计划</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>范围</th>
+<th>内容</th>
+<th>目标</th>
+<th>回滚方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>灰度试点</td>
+<td>第1-2周</td>
+<td>天河区 + 空调维修品类</td>
+<td>Phase 1 核心功能（候选检索 + 评分引擎 + 人工调度池），调度员双轨并行（系统推荐 + 保留手工派单）</td>
+<td>验证评分模型合理性，收集调度员反馈</td>
+<td>关闭自动推荐，调度员恢复纯手工派单</td>
+</tr>
+<tr>
+<td>A/B 测试</td>
+<td>第3-4周</td>
+<td>天河区全品类，50%工单自动派单 vs 50%人工派单</td>
+<td>Phase 2 自动派单开启，对比组与实验组分流</td>
+<td>验证自动派单首次完单率不低于人工派单，确认核心假设</td>
+<td>调整分流比例至 0%，关闭自动派单</td>
+</tr>
+<tr>
+<td>扩大推广</td>
+<td>第5-8周</td>
+<td>广州市全区域，全品类</td>
+<td>全量自动派单，人工池仅处理异常。权重配置功能开放给运营</td>
+<td>自动派单覆盖率 ≥ 70%，调度员人均处理量翻倍</td>
+<td>回退到灰度模式（仅天河区自动）</td>
+</tr>
+<tr>
+<td>全面推广</td>
+<td>第9-12周</td>
+<td>全平台所有区域</td>
+<td>全区域全品类自动派单，调度员角色正式转变</td>
+<td>自动派单覆盖率 ≥ 80%，达成全部成功标准</td>
+<td>按区域逐一回退</td>
+</tr>
+<tr>
+<td>AI 增强（Phase 3+）</td>
+<td>第13周起</td>
+<td>按区域逐步开启</td>
+<td>AI 修正因子、动态权重、预测调度按阶段上线</td>
+<td>见第4.3节成功标准中 AI 指标</td>
+<td>AI 模块单独开关，关闭即回退纯规则</td>
+</tr>
+</tbody></table>
+<h3>13.2 培训计划</h3>
+<table>
+<thead>
+<tr>
+<th>培训对象</th>
+<th>培训内容</th>
+<th>培训方式</th>
+<th>培训时间</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>管理层</strong></td>
+<td>智能派单价值宣讲：项目目标、ROI 预期、成功标准、数据看板使用</td>
+<td>1小时专场 + Q&amp;A</td>
+<td>灰度试点前1周</td>
+<td>产品负责人</td>
+</tr>
+<tr>
+<td><strong>运营管理员</strong></td>
+<td>权重配置操作：各维度含义、调整影响说明、安全护栏规则、回滚操作</td>
+<td>1.5小时线下实操 + 操作手册</td>
+<td>灰度试点前1周</td>
+<td>产品经理</td>
+</tr>
+<tr>
+<td><strong>调度员</strong></td>
+<td>新工作模式：人工调度池操作、候选对比卡片解读、评分明细理解、改派/撤销操作</td>
+<td>2小时线下培训 + 模拟演练（10个工单实操）</td>
+<td>灰度试点前3天</td>
+<td>产品经理 + 资深调度员</td>
+</tr>
+<tr>
+<td><strong>调度主管</strong></td>
+<td>异常处理升级：区域告警响应、跨区协调流程、升级通知接收与处理</td>
+<td>1小时 + 操作手册</td>
+<td>灰度试点前3天</td>
+<td>产品经理</td>
+</tr>
+<tr>
+<td><strong>客服人员</strong></td>
+<td>派单状态查询：如何在后台查询工单派单进度，应对客户催单话术</td>
+<td>30分钟线上培训</td>
+<td>扩大推广前1周</td>
+<td>客服主管</td>
+</tr>
+<tr>
+<td><strong>服务商</strong></td>
+<td>派单通知接收变化：从&quot;先电话确认再派单&quot;到&quot;直接收到派单通知&quot;，新流程说明</td>
+<td>App Push 公告 + 图文说明 + FAQ</td>
+<td>灰度试点前1天</td>
+<td>服务商运营</td>
+</tr>
+</tbody></table>
+<h3>13.3 推广与采纳</h3>
+<ul>
+<li><p><strong>推广策略</strong>：</p>
+<ol>
+<li>灰度试点前发布内部公告，说明智能派单上线的背景、目标和时间表</li>
+<li>灰度期每周输出一份&quot;智能派单周报&quot;给管理层和运营团队，包含自动派单量、覆盖率、完单率对比</li>
+<li>扩大推广前召开启动会，分享天河区试点的成功数据（如&quot;自动派单完单率提升 X%&quot;）</li>
+<li>树立调度员标杆：表彰首批适应新模式的优秀调度员，分享其工作方式转变心得</li>
+<li>在管理后台首页嵌入派单数据看板的卡片摘要（如&quot;今日自动派单率：85%&quot;），持续曝光</li>
+</ol>
+</li>
+<li><p><strong>采纳率目标</strong>：</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="center">时间节点</th>
+<th align="center">自动派单覆盖率目标</th>
+<th>调度员人工池日均操作量目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">灰度试点结束（第2周）</td>
+<td align="center">≥ 40%</td>
+<td>下降 30%</td>
+</tr>
+<tr>
+<td align="center">A/B测试结束（第4周）</td>
+<td align="center">≥ 60%</td>
+<td>下降 50%</td>
+</tr>
+<tr>
+<td align="center">扩大推广结束（第8周）</td>
+<td align="center">≥ 70%</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">全面推广结束（第12周）</td>
+<td align="center">≥ 80%</td>
+<td>下降 70%</td>
+</tr>
+</tbody></table>
+<ul>
+<li><p><strong>激励措施</strong>：</p>
+<ul>
+<li>灰度试点期间，调度员发现系统推荐明显不合理并提交有效反馈的，每条奖励 [TODO: 请补充激励方案]</li>
+<li>全面推广后，自动派单覆盖率纳入运营团队的季度考核参考指标</li>
+</ul>
+</li>
+<li><p><strong>旧流程下线计划</strong>：</p>
+<ul>
+<li>灰度期间：双轨并行，调度员可自行选择用系统推荐还是手工派单</li>
+<li>A/B 测试期间：50% 工单由系统自动派单，调度员无法干预，其余 50% 正常人工</li>
+<li>扩大推广起：关闭纯手工派单通道，所有工单默认走系统派单，调度员仅处理人工池异常</li>
+<li>不再保留&quot;跳过系统直接指派&quot;的能力，确保全量工单走过评分引擎</li>
+</ul>
+</li>
+</ul>
+<h3>13.4 运营流程建设</h3>
+<table>
+<thead>
+<tr>
+<th>运营流程</th>
+<th>流程描述</th>
+<th>负责角色</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需求收集</td>
+<td>调度员通过企业微信群/运营反馈表单提交系统问题和优化建议，产品经理每周汇总评估</td>
+<td>产品经理</td>
+<td>每周</td>
+</tr>
+<tr>
+<td>问题反馈</td>
+<td>系统异常（派单失败、评分异常、服务商投诉）通过企业微信机器人实时通知，P0 问题 30 分钟内响应</td>
+<td>运维 + 产品经理</td>
+<td>持续</td>
+</tr>
+<tr>
+<td>数据初始化</td>
+<td>上线前校验服务商技能标签完整性（覆盖率 ≥ 95%），补齐缺失坐标的服务商位置信息，初始化绩效分</td>
+<td>运营 + 服务商管理</td>
+<td>上线前1次</td>
+</tr>
+<tr>
+<td>绩效分更新</td>
+<td>每日凌晨定时任务计算服务商绩效分并写入 Redis，运营定期抽查异常值（如突然大幅波动）</td>
+<td>系统自动 + 运营抽查</td>
+<td>每日</td>
+</tr>
+<tr>
+<td>定期复盘</td>
+<td>每月输出智能派单月度报告：自动覆盖率、首次完单率、转单率趋势、AI 效果（如有）、调度员反馈汇总</td>
+<td>产品经理</td>
+<td>月度</td>
+</tr>
+<tr>
+<td>权重调优</td>
+<td>基于月度复盘的完单率数据，评估是否需要调整默认权重。如需调整，走&quot;运营提案→AB测试→审核→全量&quot;流程</td>
+<td>运营管理员</td>
+<td>按需（建议每月 ≤ 1次）</td>
+</tr>
+<tr>
+<td>服务商沟通</td>
+<td>定期向服务商同步派单机制，收集公平感知反馈，处理派单争议申诉</td>
+<td>服务商运营</td>
+<td>季度</td>
+</tr>
+</tbody></table>
+<h3>13.5 数据初始化</h3>
+<p>本系统为天工平台新增模块，不涉及旧系统数据迁移。但需在首次上线前完成以下数据准备工作：</p>
+<table>
+<thead>
+<tr>
+<th>初始化对象</th>
+<th>数据来源</th>
+<th>说明</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务商技能标签</td>
+<td>现有服务商管理模块</td>
+<td>确保每个在册服务商至少有 1 个技能标签，技能覆盖率 ≥ 95%</td>
+<td>导出全量服务商 × 技能标签矩阵，运营逐一核查</td>
+</tr>
+<tr>
+<td>服务商位置坐标</td>
+<td>服务商 App 上报</td>
+<td>确保每个活跃服务商（近7天有接单）有最新的位置坐标，缺失坐标的限期补全</td>
+<td>查询 lat/lng IS NULL 的服务商列表，推送补全提醒</td>
+</tr>
+<tr>
+<td>服务商绩效分</td>
+<td>定时任务计算</td>
+<td>首次上线前执行一次全量绩效分计算（基于过去 90 天历史工单数据），写入 t_provider_performance</td>
+<td>抽查 20 名服务商的绩效分与手工演算对比</td>
+</tr>
+<tr>
+<td>默认权重配置</td>
+<td>系统初始化脚本</td>
+<td>部署时写入默认权重配置（0.30/0.30/0.20/0.20）和阈值（0.85），确保有一条 is_active=1 的记录</td>
+<td>部署后登录管理后台确认权重配置页展示默认值</td>
+</tr>
+<tr>
+<td>技能编码体系</td>
+<td>业务标准</td>
+<td>确保工单技能标签和服务商技能标签使用同一套编码体系（t_skill_dict），否则匹配失效</td>
+<td>导出两组技能标签集，检查编码一致率 100%</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>14、待决事项</h2>
+<blockquote>
+<p>以下汇总全文档中需要决策或确认的[TODO]项，确保每一项都有明确负责人和决策时间。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th align="center">编号</th>
+<th>待决事项</th>
+<th align="center">涉及章节</th>
+<th>负责人</th>
+<th>预计决策时间</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">TBD-01</td>
+<td>确认业务基线数据：日均工单量、平台覆盖城市/区域数量、在册服务商数量、当前平均派单耗时</td>
+<td align="center">第1章、第4章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待采集</td>
+</tr>
+<tr>
+<td align="center">TBD-02</td>
+<td>确认技能错配导致转单率的当前基线值</td>
+<td align="center">第1章、第3章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待采集</td>
+</tr>
+<tr>
+<td align="center">TBD-03</td>
+<td>确认需求提出人的具体岗位名称</td>
+<td align="center">第2章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待确认</td>
+</tr>
+<tr>
+<td align="center">TBD-04</td>
+<td>确认项目人天预算和资源投入</td>
+<td align="center">第3章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待评估</td>
+</tr>
+<tr>
+<td align="center">TBD-05</td>
+<td>补充天工平台内部相关文档链接（工单管理PRD、服务商管理PRD、通知服务接口文档）</td>
+<td align="center">第9章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td align="center">TBD-06</td>
+<td>确认公司统一的埋点工具（GrowingIO / 神策 / 自研SDK）</td>
+<td align="center">第11章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待确认</td>
+</tr>
+<tr>
+<td align="center">TBD-07</td>
+<td>确认灰度试点期间调度员反馈激励的具体方案</td>
+<td align="center">第13章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待拟定</td>
+</tr>
+<tr>
+<td align="center">TBD-08</td>
+<td>确认数据量预估（日均工单 × 保留周期、在册服务商数 × 人均技能数）用于数据库容量规划</td>
+<td align="center">第10.1.2章</td>
+<td>[TODO]</td>
+<td>[TODO]</td>
+<td>待评估</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>待决事项共 8 项，未超过 10 项，PRD 成熟度可接受。建议在 PRD 评审前解决 TBD-01（业务基线数据），优先级最高。</p>
+</blockquote>
+<hr>
+<h2>附：待完善清单</h2>
+<blockquote>
+<p>PRD 初稿生成后，按照 Check-PRD 14 个维度进行轻量自检，标注需用户进一步补充和完善的内容。</p>
+</blockquote>
+<h3>重大风险项快扫</h3>
+<table>
+<thead>
+<tr>
+<th>风险项</th>
+<th>检查内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>R1 产品定位</strong></td>
+<td>能否用一句话回答&quot;为谁、解决什么问题、提供什么价值&quot;</td>
+<td>✅ 已覆盖 — &quot;为天工平台调度员和运营管理人员，解决人工派单效率低/质量不稳定/不可追溯的问题，提供多维度量化评分的自动派单能力&quot;</td>
+</tr>
+<tr>
+<td><strong>R2 核心业务流程</strong></td>
+<td>能否从PRD中重建端到端的业务流程</td>
+<td>✅ 已覆盖 — 第10.1.3章 Mermaid 流程图 + 状态机</td>
+</tr>
+<tr>
+<td><strong>R3 ER模型缺陷</strong></td>
+<td>业务型产品的ER模型是否完整、关系是否正确</td>
+<td>✅ 已覆盖 — 第10.1.2章 10个实体 + 完整关系 + 属性定义</td>
+</tr>
+<tr>
+<td><strong>R4 角色权限</strong></td>
+<td>多角色系统是否有权限设计</td>
+<td>✅ 已覆盖 — 第12章 6角色 × 31权限项矩阵 + 数据权限</td>
+</tr>
+<tr>
+<td><strong>R5 功能致命缺口</strong></td>
+<td>核心业务流程是否有断裂的环节</td>
+<td>✅ 未发现 — 从工单进入队列到派单完成，含异常分支和降级链路，无断裂</td>
+</tr>
+<tr>
+<td><strong>R6 需求与业务脱节</strong></td>
+<td>功能设计是否匹配实际业务场景</td>
+<td>✅ 已覆盖 — 第2章三个核心场景 + 第10.3章17个异常场景</td>
+</tr>
+<tr>
+<td><strong>R7 合规风险</strong></td>
+<td>强监管行业是否考虑了合规要求</td>
+<td>⚠️ 部分覆盖 — 手机号脱敏、操作审计日志已设计，个人信息保护法合规细节建议法务审查</td>
+</tr>
+<tr>
+<td><strong>R8 SaaS多租户</strong></td>
+<td>商业化SaaS是否有租户隔离设计</td>
+<td>N/A — 企业自研系统，不适用</td>
+</tr>
+</tbody></table>
+<h3>14维度快速扫描</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>对应章节</th>
+<th>完成度评估</th>
+<th>需补充内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 业务分析质量</td>
+<td>第1章</td>
+<td>✅ 完整</td>
+<td>业务基线数据需补充（见TBD-01）</td>
+</tr>
+<tr>
+<td>02 产品类型适配性</td>
+<td>Phase 0</td>
+<td>✅ 正确适配</td>
+<td>已按&quot;企业自研 × 业务型&quot;调整各章节侧重点</td>
+</tr>
+<tr>
+<td>03 产品定位合理性</td>
+<td>第3-4章</td>
+<td>✅ 合理</td>
+<td>痛点优先级排序 + SMART目标 + ROI评估框架完整</td>
+</tr>
+<tr>
+<td>04 场景分析与用户旅程</td>
+<td>第2章</td>
+<td>✅ 完整</td>
+<td>三个核心场景覆盖主流程/异常/策略调整</td>
+</tr>
+<tr>
+<td>05 文档结构完整性</td>
+<td>全文</td>
+<td>✅ 完整</td>
+<td>14章+附录，标准PRD结构</td>
+</tr>
+<tr>
+<td>06 架构设计质量</td>
+<td>第10.1章</td>
+<td>✅ 完整</td>
+<td>五层应用架构 + ER图 + 流程图 + 状态机，图表齐全</td>
+</tr>
+<tr>
+<td>07 数据建模质量</td>
+<td>第10.1.2章</td>
+<td>✅ 完整</td>
+<td>10个实体、完整关系、关键属性，含评分明细/AI修正等扩展表</td>
+</tr>
+<tr>
+<td>08 流程与角色设计</td>
+<td>第10+12章</td>
+<td>✅ 完整</td>
+<td>泳道图 + 状态转换表 + 6角色RBAC</td>
+</tr>
+<tr>
+<td>09 交互设计质量</td>
+<td>第10.2章</td>
+<td>✅ 完整</td>
+<td>各模块按&quot;流程→页面要素→规则&quot;三段式展开，表格规范</td>
+</tr>
+<tr>
+<td>10 商业分析深度</td>
+<td>第3章</td>
+<td>✅ 适配</td>
+<td>企业自研调整为系统调研+痛点优先级，附投入产出评估</td>
+</tr>
+<tr>
+<td>11 MVP策略与演进</td>
+<td>第5.3章</td>
+<td>✅ 清晰</td>
+<td>MVP范围明确 + 延后功能有理有据 + 3个核心验证假设</td>
+</tr>
+<tr>
+<td>12 异常处理与健壮性</td>
+<td>第10.3章</td>
+<td>✅ 完整</td>
+<td>6大类17个场景，每个含影响评估+处理方案</td>
+</tr>
+<tr>
+<td>13 AI功能设计质量</td>
+<td>第10.2.7章</td>
+<td>✅ 完整</td>
+<td>四象限分析 + 六脉神剑模式选择 + 人机边界 + 降级方案</td>
+</tr>
+<tr>
+<td>14 运营方案与效果跟踪</td>
+<td>第11+13章</td>
+<td>✅ 完整</td>
+<td>埋点体系 + 分阶段推广 + 培训计划 + 运营流程</td>
+</tr>
+</tbody></table>
+<h3>🔴 必须补充（影响PRD可评审性）</h3>
+<ol>
+<li><strong>业务基线数据（TBD-01）</strong>：日均工单量、服务商数量、当前派单耗时、转单率。缺失这些数据将导致第4章目标值的&quot;当前值&quot;列无法填写，成功标准的提升幅度无法计算。<strong>建议</strong>：拉取天工平台近3个月的运营数据报表。</li>
+</ol>
+<h3>🟡 建议补充（提升PRD质量）</h3>
+<ol start="2">
+<li><strong>内部文档链接（TBD-05）</strong>：工单管理PRD、服务商管理PRD、通知服务接口文档的链接。便于评审时快速查阅依赖系统的接口约定。<strong>建议</strong>：与相关模块产品经理确认文档地址。</li>
+<li><strong>埋点工具确认（TBD-06）</strong>：确认公司统一的埋点工具后，可细化为具体的埋点方案。<strong>建议</strong>：咨询数据平台团队。</li>
+<li><strong>项目人天预算（TBD-04）</strong>：用于立项审批的资源评估。<strong>建议</strong>：与技术负责人沟通后补充。</li>
+</ol>
+<h3>🟢 可选完善（锦上添花）</h3>
+<ol start="5">
+<li><strong>调度员激励方案（TBD-07）</strong>：灰度期间的反馈激励具体金额或奖励形式。<strong>建议</strong>：与运营部HRBP协商确定。</li>
+<li><strong>需求提出人岗位（TBD-03）</strong>：补充具体岗位名称使文档更规范。<strong>建议</strong>：直接询问需求方。</li>
+<li><strong>数据库容量规划数据（TBD-08）</strong>：用于DBA评估存储和性能需求。<strong>建议</strong>：在技术设计阶段补充即可。</li>
+</ol>
+<hr>
+<blockquote>
+<p>💡 建议：优先补充🔴类内容后，可使用 <code>/check-prd</code> 对完善后的 PRD 进行完整评审（14维度深度扫描），形成质量闭环。</p>
+</blockquote>
+<hr>
+<blockquote>
+<p><strong>文档版本</strong>：v1.0<br><strong>编写日期</strong>：2026-05-16<br><strong>编写工具</strong>：AI 辅助生成（create-prd skill）<br><strong>下次更新</strong>：待 TBD-01 ~ TBD-08 解决后发布 v1.1</p>
+</blockquote>
+</article></div>
+</body>
+</html>

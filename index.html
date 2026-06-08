@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胡首业 · B端产品经理能力展示</title>
+<style>
+  :root {
+    --bg: #f6f7fa;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text2: #5a5d6e;
+    --text3: #8e91a0;
+    --accent: #2563eb;
+    --accent-light: #eef2ff;
+    --accent-dark: #1e40af;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --orange: #d97706;
+    --orange-light: #fffbeb;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --border: #e4e6ef;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #1e40af 100%);
+    color: #fff;
+    padding: 60px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 35%, rgba(255,255,255,.04) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #c7d2fe;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .tagline {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #93a3cf;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .hero-meta {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #94a3b8;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero .hero-meta .num {
+    font-weight: 700;
+    font-size: 15px;
+    color: #e2e8f0;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ===== Section ===== */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  /* ===== Statement Card ===== */
+  .statement {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .statement h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .statement p {
+    color: var(--text2);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* ===== Card Grid ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+    transition: all .2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .card .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .card .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .card .card-link-text {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 22px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--accent-light);
+  }
+  .timeline-item .tl-date {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .timeline-item .tl-title {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .timeline-item .tl-desc {
+    color: var(--text2);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  /* ===== Skills Tag ===== */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tag.green { background: var(--green-light); color: var(--green); }
+  .tag.orange { background: var(--orange-light); color: var(--orange); }
+  .tag.purple { background: var(--purple-light); color: var(--purple); }
+
+  /* ===== Gap Section ===== */
+  .gap-box {
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+    border: 1px solid #c7d2fe;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+  }
+  .gap-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--accent-dark); }
+  .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gap-card {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .gap-card .gap-card-icon { font-size: 22px; margin-bottom: 6px; }
+  .gap-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .gap-card p { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+
+  /* ===== CTA ===== */
+  .cta {
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+  }
+  .cta h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .cta p { font-size: 14px; opacity: .85; }
+  .cta .contact-row { margin-top: 12px; font-size: 14px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    color: var(--text3);
+    font-size: 12px;
+    padding: 16px 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 16px 44px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .hero .hero-meta { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Hero ====== -->
+<section class="hero">
+  <div class="hero-badge">B端产品经理 · 售后服务方向</div>
+  <h1>胡首业</h1>
+  <p class="tagline">5年B端中后台经验 · 专注售后工单与服务运营平台 · 0→1产品落地实践</p>
+  <div class="hero-meta">
+    <span>📅 <span class="num">5</span> 年产品经验</span>
+    <span>🚀 <span class="num">2</span> 个0→1平台</span>
+    <span>📋 <span class="num">1000+</span> 周增工单</span>
+    <span>🛡️ <span class="num">0</span> 生产事故</span>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ====== 自我陈述 ====== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon" style="background:#eef2ff;">💬</span>
+    关于我
+  </div>
+  <div class="statement">
+    <h3>为什么我适合这个岗位</h3>
+    <p>
+      我从入行第一天就在做<strong>售后服务类B端产品</strong>——从珠海奔图售后系统、TCL十分到家USS、睿住智能RCS售后运营平台，到美的控股天工交付平台，一路都是<strong>工单、服务商管理、备件结算、服务运营</strong>这些核心模块。不是碰巧做过一个售后项目，是<strong>一直在做、只做这个方向</strong>。
+      <br><br>
+      我能<strong>独立从零到一搭一个平台</strong>——天工平台就是我从业务模糊阶段开始，自己画原型、写PRD、跟研发磨，4个月把MVP搞上线，生产环境零事故。下面的PRD和原型，就是这个项目的真实产物。
+      <br><br>
+      2024年初到2026年3月我有一段空窗期，但我没有闲着——统筹了一个自建房项目从审批到出租的全流程（这本身就是一个多供应商管理的项目管理实践），同时系统啃完了《决胜B端》整本书，把5年实战经验做了体系化梳理，还深度实践了AI工具链（Cursor + Claude Code）在产品工作流里的提效。下面展示的PRD和原型，就是用AI工具辅助产出的。
+    </p>
+  </div>
+</div>
+
+<!-- ====== 核心产出 ====== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon" style="background:#ecfdf5;">📦</span>
+    核心产出 · 智能派单功能（天工平台）
+  </div>
+
+  <div class="card-grid">
+    <!-- PRD 精简版 -->
+    <a class="card" href="天工智能派单功能PRD.html" target="_blank">
+      <div class="card-icon" style="background:#f5f3ff;">📝</div>
+      <span class="card-tag" style="background:#f5f3ff;color:#7c3aed;">PRD</span>
+      <h3>智能派单功能 PRD（精简版）</h3>
+      <p>面向快速阅读的精简版本，聚焦核心功能与业务逻辑，适合快速了解方案全貌。</p>
+      <span class="card-link-text">查看文档 →</span>
+    </a>
+
+    <!-- PRD 完整版 -->
+    <a class="card" href="PRD-智能派单功能-V2.html" target="_blank">
+      <div class="card-icon" style="background:#eef2ff;">📄</div>
+      <span class="card-tag" style="background:#eef2ff;color:#4f46e5;">PRD 完整版</span>
+      <h3>智能派单功能 PRD（完整版）</h3>
+      <p>10章完整产品需求文档：项目背景→需求分析→算法设计→AI功能→系统架构→数据模型→接口设计→非功能需求→实施计划。含Mermaid流程图、状态机、ER图。</p>
+      <span class="card-link-text">查看文档 →</span>
+    </a>
+
+    <!-- 智能派单原型（合集） -->
+    <a class="card" href="天工智能派单-原型.html" target="_blank">
+      <div class="card-icon" style="background:#ecfdf5;">🎨</div>
+      <span class="card-tag" style="background:#ecfdf5;color:#059669;">可交互原型</span>
+      <h3>天工智能派单 · 完整原型合集</h3>
+      <p>一个页面包含全部6个核心界面：派单主界面、人工调度池、权重配置页、供需预测大屏、派单记录查询、派单数据看板。左侧Tab切换，高保真可交互展示。</p>
+      <span class="card-link-text">查看原型 →</span>
+    </a>
+  </div>
+</div>
+
+<!-- ====== 空窗期说明 ====== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon" style="background:#f5f3ff;">⏳</span>
+    空窗期说明 · 2024.02 – 2026.03
+  </div>
+  <div class="gap-box">
+    <h3>不是空白，是能力建设期</h3>
+    <div class="gap-grid">
+      <div class="gap-card">
+        <div class="gap-card-icon">🏠</div>
+        <h4>资产项目管理</h4>
+        <p>作为项目负责人统筹自建房全流程——审批、设计、多供应商协作、预算与进度管控——2026年3月按期完工并出租变现。本质是多供应商交付管理，跟B端项目管理的核心逻辑一致。</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-icon">📚</div>
+        <h4>产品方法论体系化</h4>
+        <p>系统研读《决胜B端》等著作，结合5年实战经验，将零散的实践经验提炼为0→1→N的体系化产品思维。补齐了之前偏执行、弱规划的能力短板。</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-icon">🤖</div>
+        <h4>AI驱动产品工作流</h4>
+        <p>深度实践 Cursor + Claude Code 等AI工具链，形成从需求分析→PRD撰写→原型设计→方案评审的AI提效工作方法。本页所有产出均使用AI辅助完成，效率可达常规的2-3倍。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 职业经历 ====== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon" style="background:#fffbeb;">📋</span>
+    职业经历
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-date">2022.07 – 2024.02</div>
+      <div class="tl-title">广东睿住智能科技有限公司（美的控股）· 产品经理</div>
+      <div class="tl-desc">核心平台产品负责人。天工平台（全屋智能安装交付服务平台）0→1搭建，4个月MVP上线；主导培训系统、客服系统外采落地；RCS运维迭代。</div>
+      <div class="tag-row" style="margin-top:8px;">
+        <span class="tag">0→1产品</span><span class="tag">服务商管理</span><span class="tag">工单系统</span><span class="tag">培训认证</span><span class="tag green">零事故</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-date">2019.02 – 2022.07</div>
+      <div class="tl-title">广州同望科技发展有限公司 · 产品经理</div>
+      <div class="tl-desc"><strong>睿住智能售后运营平台（RCS）| 项目经理兼产品经理</strong><br>负责全模块系统建设：基础数据、网点管理、工单、备件、结算、报表，推动全国范围上线。上线后周增工单超1000单，推动售后服务从线下纸质管理向线上流程化运营转型。</div>
+      <div class="tl-desc" style="margin-top:8px;"><strong>TCL十分到家USS 2.0 服务系统 | 产品经理（2021.07–2022.07）</strong><br>企业级售后服务平台重构项目——为TCL十分到家搭建全渠道客户接入与工单全流程管理系统。独立完成PC端与APP端原型设计及PRD撰写，工单模块覆盖三十余种品牌渠道。协调产品、研发、测试、运营跨职能团队推动功能落地，编写用户操作手册并组织UAT测试。项目从需求调研到全国试运行再到全国推广全程参与，<strong>获得甲方项目一号位认可，赢得甲方编制内岗位的内推与招聘机会</strong>。</div>
+      <div class="tag-row" style="margin-top:8px;">
+        <span class="tag">RCS 0→1</span><span class="tag orange">USS 2.0 重构</span><span class="tag purple">备件结算</span><span class="tag">跨平台整合</span><span class="tag green">30+品牌渠道</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 专业技能 ====== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon" style="background:#eef2ff;">🛠️</span>
+    专业技能
+  </div>
+  <div class="tag-row">
+    <span class="tag">产品设计：Axure / 慕客 / PRD输出</span>
+    <span class="tag green">业务方向：售后工单 / 服务运营 / 交付管理</span>
+    <span class="tag orange">项目管理：敏捷迭代 / JIRA / 异地协同</span>
+    <span class="tag purple">系统对接：中台整合 / 技术可行性评估</span>
+    <span class="tag">AI工具：Cursor / Claude Code 提效</span>
+    <span class="tag green">需求管理：调研→分析→方案→验收全链路</span>
+  </div>
+</div>
+
+<!-- ====== CTA ====== -->
+<div class="section">
+  <div class="cta">
+    <h3>如果您正在寻找一位深耕售后服务方向的B端产品经理</h3>
+    <p>我可以带着5年实战经验 + 体系化的方法论 + AI提效能力，快速融入团队并产出价值</p>
+    <div class="contact-row">
+      <span>📞 15625933814</span>
+      <span>📧 1004305978@qq.com</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  本页及所有链接内容均由胡首业独立完成 · AI工具辅助生产效率演示
+</div>
+
+</div>
+
+</body>
+</html>

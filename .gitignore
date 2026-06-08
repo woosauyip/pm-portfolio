@@ -1,0 +1,10 @@
+node_modules/
+*.traineddata
+package-lock.json
+.DS_Store
+Thumbs.db
+ocr_results*.json
+ocr_v*.json
+combined_ocr.json
+resume-extracted.txt
+胡首业-产品经理-5年(2).pdf

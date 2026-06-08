@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睿住智能天工平台 — 智能派单功能 PRD</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --border: #e2e8f0;
+    --accent: #3b82f6;
+    --accent-light: #eff6ff;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --font-mono: "Cascadia Code", "Fira Code", "JetBrains Mono", "Consolas", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px; line-height: 1.8; color: var(--text); background: var(--bg);
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #fff; padding: 48px 24px 40px; text-align: center;
+  }
+  header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+  header .sub { margin-top: 10px; font-size: 14px; opacity: .75; }
+
+  .content {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 48px 56px; margin-top: -20px; position: relative; z-index: 1;
+  }
+
+  h1 { font-size: 1.8em; margin: 1.6em 0 .6em; font-weight: 700; color: #0f172a; }
+  h2 { font-size: 1.4em; margin: 1.8em 0 .6em; font-weight: 700; color: #1e3a5f; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+  h3 { font-size: 1.15em; margin: 1.4em 0 .5em; font-weight: 600; color: #334155; }
+  h4 { font-size: 1.05em; margin: 1.2em 0 .4em; font-weight: 600; color: #475569; }
+  p { margin: .7em 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .content > h1:first-child { margin-top: 0; }
+
+  blockquote {
+    margin: 1em 0; padding: 12px 20px; border-left: 4px solid var(--accent);
+    background: var(--accent-light); border-radius: 0 var(--radius) var(--radius) 0; color: #374151;
+  }
+
+  code {
+    font-family: var(--font-mono); font-size: .88em;
+    background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #be123c;
+  }
+  pre {
+    font-family: var(--font-mono); font-size: .85em; line-height: 1.6;
+    background: #0f172a; color: #e2e8f0; padding: 20px 24px;
+    border-radius: var(--radius); overflow-x: auto; margin: 1em 0; tab-size: 2;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .93em; }
+  thead { background: #f8fafc; }
+  th { text-align: left; padding: 10px 14px; font-weight: 600; color: #475569; border-bottom: 2px solid #cbd5e1; }
+  td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:hover { background: #f8fafc; }
+
+  ul, ol { margin: .6em 0; padding-left: 1.8em; }
+  li { margin: .3em 0; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+
+  img { max-width: 100%; border-radius: var(--radius); }
+
+  @media (max-width: 768px) {
+    .content { padding: 24px 20px; }
+    .container { padding: 16px 12px; }
+    header { padding: 32px 16px; }
+    header h1 { font-size: 22px; }
+    table { font-size: .82em; }
+    th, td { padding: 6px 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header { background: #fff; color: #000; padding: 20px 0; }
+    .content { box-shadow: none; border: none; padding: 0; }
+    pre { background: #f8fafc; color: #000; border: 1px solid #ddd; }
+    .container { max-width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>睿住智能天工平台 — 智能派单功能 PRD</h1>
+  <div class="sub">由 md2html 生成 · 2026-05-16</div>
+</header>
+
+<div class="container">
+  <article class="content">
+<h1>睿住智能天工平台 — 智能派单功能 PRD</h1>
+<blockquote>
+<p><strong>版本</strong>: v1.0<br><strong>日期</strong>: 2026-05-16<br><strong>状态</strong>: 草案<br><strong>适用场景</strong>: 演示</p>
+</blockquote>
+<hr>
+<h2>目录</h2>
+<ol>
+<li><a href="#1-%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%BF%B0">项目概述</a></li>
+<li><a href="#2-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90">需求分析</a></li>
+<li><a href="#3-%E6%B4%BE%E5%8D%95%E7%AE%97%E6%B3%95%E8%AE%BE%E8%AE%A1">派单算法设计</a></li>
+<li><a href="#4-ai-%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1">AI 功能设计</a><ul>
+<li><a href="#41-ai-%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF">4.1 AI 应用场景</a></li>
+<li><a href="#42-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88">4.2 技术方案</a></li>
+<li><a href="#43-ai-%E4%BB%8B%E5%85%A5%E7%AD%96%E7%95%A5">4.3 AI 介入策略</a></li>
+<li><a href="#44-%E9%80%90%E6%AD%A5%E5%BC%95%E5%85%A5%E8%B7%AF%E7%BA%BF">4.4 逐步引入路线</a></li>
+<li><a href="#45-%E5%8A%A8%E6%80%81%E6%9D%83%E9%87%8D%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1">4.5 动态权重引擎详细设计</a> ← 新增</li>
+<li><a href="#46-%E9%A2%84%E6%B5%8B%E6%80%A7%E8%B0%83%E5%BA%A6%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1">4.6 预测性调度引擎详细设计</a> ← 新增</li>
+</ul>
+</li>
+<li><a href="#5-%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">系统架构</a></li>
+<li><a href="#6-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B">数据模型</a></li>
+<li><a href="#7-%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1">接口设计</a></li>
+<li><a href="#8-%E9%9D%9E%E5%8A%9F%E8%83%BD%E6%80%A7%E9%9C%80%E6%B1%82">非功能性需求</a></li>
+<li><a href="#9-%E5%AE%9E%E6%96%BD%E8%AE%A1%E5%88%92%E4%B8%8E%E9%A3%8E%E9%99%A9">实施计划与风险</a></li>
+</ol>
+<hr>
+<h2>1. 项目概述</h2>
+<h3>1.1 项目背景</h3>
+<p>睿住智能天工平台作为智能家居服务履约平台，当前工单分配依赖人工调度，存在以下痛点：</p>
+<ul>
+<li><strong>效率瓶颈</strong>：调度员需逐一比对服务商信息，单次派单耗时 3-5 分钟</li>
+<li><strong>匹配不精准</strong>：缺乏量化评分体系，派单质量依赖个人经验</li>
+<li><strong>资源利用不均</strong>：热门服务商过载、冷门服务商闲置并存</li>
+<li><strong>响应延迟</strong>：高峰期调度员成为瓶颈，影响客户体验</li>
+</ul>
+<h3>1.2 项目目标</h3>
+<p>建设一套<strong>多维度加权评分 + AI 辅助决策</strong>的智能派单引擎，实现：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>当前值</th>
+<th>目标值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平均派单耗时</td>
+<td>3-5 分钟</td>
+<td>&lt; 10 秒</td>
+</tr>
+<tr>
+<td>服务商技能匹配率</td>
+<td>~70%</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td>首次完单率</td>
+<td>~75%</td>
+<td>≥ 90%</td>
+</tr>
+<tr>
+<td>调度人员效率</td>
+<td>50 单/人·天</td>
+<td>200 单/人·天（人工仅处理异常）</td>
+</tr>
+</tbody></table>
+<h3>1.3 范围定义</h3>
+<p><strong>本期范围</strong>：</p>
+<ul>
+<li>智能派单核心算法（四维度加权评分）</li>
+<li>AI 辅助推荐（候选排序 + 置信度评估）</li>
+<li>自动派单 + 人工兜底两种模式</li>
+<li>管理后台配置界面</li>
+</ul>
+<p><strong>本期不包含</strong>：</p>
+<ul>
+<li>服务商路径规划（对接第三方地图 SDK 完成距离计算即可）</li>
+<li>移动端服务商接单 App（使用现有通知通道）</li>
+</ul>
+<blockquote>
+<p><strong>实施必要性：★★★★★（必须）</strong><br>项目概述是 PRD 的锚点章节——定义边界、对齐预期。无此章则后续所有设计缺乏参照系。<strong>任何项目 PRD 必须包含此章。</strong></p>
+</blockquote>
+<hr>
+<h2>2. 需求分析</h2>
+<h3>2.1 用户角色</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+<th>核心诉求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>调度员</td>
+<td>日常派单、异常处理</td>
+<td>减少手动比对，提升派单效率</td>
+</tr>
+<tr>
+<td>服务商</td>
+<td>接单、履约</td>
+<td>公平匹配，接到擅长的单</td>
+</tr>
+<tr>
+<td>客户</td>
+<td>发起服务请求</td>
+<td>快速匹配靠谱的服务商</td>
+</tr>
+<tr>
+<td>运营管理</td>
+<td>规则配置、数据分析</td>
+<td>可调控权重，可视化派单过程</td>
+</tr>
+</tbody></table>
+<h3>2.2 核心用户故事</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>故事</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>US-01</td>
+<td>系统自动派单</td>
+<td>客户下单后，系统 10 秒内返回最优服务商并自动派单</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>多维度评分排序</td>
+<td>派单结果综合考虑距离、绩效、技能、空闲度，并提供评分明细</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>技能硬性过滤</td>
+<td>服务商至少匹配工单所需一项技能，否则不进入候选集</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>人工干预调度</td>
+<td>调度员可查看 Top 3 候选，手动选择或改派</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>权重灵活配置</td>
+<td>运营可在后台调整四维度权重比例</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>AI 置信度标识</td>
+<td>当 AI 推荐置信度 &lt; 阈值时，标记为&quot;建议人工审核&quot;</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>派单历史追溯</td>
+<td>每次派单记录完整评分明细，支持回溯审计</td>
+</tr>
+</tbody></table>
+<h3>2.3 业务流程</h3>
+<pre><code>客户下单 → 工单生成 → 提取工单技能标签
+                              ↓
+                    技能过滤（至少匹配 1 项）
+                              ↓
+                    候选集为空？→ 是 → 转人工调度池
+                     ↓ 否
+                    四维度评分计算
+                    （距离30% + 绩效30% + 技能20% + 空闲20%）
+                              ↓
+                    AI 置信度评估
+                              ↓
+              置信度 ≥ 阈值？→ 否 → 标记&quot;建议人工审核&quot;
+               ↓ 是
+              自动派单 → 通知服务商 → 记录派单明细
+</code></pre>
+<blockquote>
+<p><strong>实施必要性：★★★★★（必须）</strong><br>需求分析将模糊的&quot;智能派单&quot;转化为可验收的用户故事和流程。跳过此章=需求失真。<strong>任何项目 PRD 必须包含此章。</strong></p>
+</blockquote>
+<hr>
+<h2>3. 派单算法设计</h2>
+<h3>3.1 权重体系</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th align="center">权重</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离（Distance）</td>
+<td align="center"><strong>30%</strong></td>
+<td>服务商当前位置到服务地址的距离，越近得分越高</td>
+</tr>
+<tr>
+<td>绩效分（Performance）</td>
+<td align="center"><strong>30%</strong></td>
+<td>基于历史完单率、评价分、准时率的综合评分</td>
+</tr>
+<tr>
+<td>技能匹配度（Skill Match）</td>
+<td align="center"><strong>20%</strong></td>
+<td>服务商技能与工单所需技能的重合度（前提：≥ 1 项匹配）</td>
+</tr>
+<tr>
+<td>空闲程度（Availability）</td>
+<td align="center"><strong>20%</strong></td>
+<td>当前待处理工单数越少越好，考虑在途工单</td>
+</tr>
+</tbody></table>
+<h3>3.2 评分模型</h3>
+<h4>3.2.1 距离得分（D_Score）— 满分 100</h4>
+<pre><code>D_Score = max(0, 100 - (distance_km / max_distance_km) × 100)
+</code></pre>
+<ul>
+<li><code>max_distance_km</code>：服务半径上限，默认 50km，超范围直接过滤</li>
+<li>示例：距离 5km → 90 分，距离 25km → 50 分</li>
+</ul>
+<h4>3.2.2 绩效得分（P_Score）— 满分 100</h4>
+<pre><code>P_Score = 完单率 × 40 + 客户评分归一化 × 35 + 准时率 × 25
+</code></pre>
+<ul>
+<li>完单率 = 已完成工单数 / 总接单数</li>
+<li>客户评分归一化 = (平均评分 / 5.0) × 100</li>
+<li>准时率 = 准时到达工单数 / 总工单数</li>
+</ul>
+<h4>3.2.3 技能匹配得分（S_Score）— 满分 100</h4>
+<pre><code>S_Score = (匹配技能数 / 工单所需技能数) × 100
+</code></pre>
+<ul>
+<li><strong>硬性过滤</strong>：匹配技能数 = 0 的服务商直接排除</li>
+<li>示例：工单需要 [电工, 水管, 木工]，服务商有 [电工, 水管] → S_Score = 66.7</li>
+</ul>
+<h4>3.2.4 空闲得分（A_Score）— 满分 100</h4>
+<pre><code>A_Score = max(0, 100 - (current_orders / max_concurrent) × 100)
+</code></pre>
+<ul>
+<li><code>current_orders</code>：当前进行中的工单数</li>
+<li><code>max_concurrent</code>：服务商最大并行工单数，默认 5</li>
+<li>示例：当前 1 单 → 80 分，当前 4 单 → 20 分</li>
+</ul>
+<h3>3.3 综合评分</h3>
+<pre><code>Total_Score = D_Score × 0.30 + P_Score × 0.30 + S_Score × 0.20 + A_Score × 0.20
+</code></pre>
+<p>候选服务商按 <code>Total_Score</code> 降序排列，取最高分自动派单。</p>
+<h3>3.4 示例演算</h3>
+<blockquote>
+<p>场景：天河区水管维修工单，服务半径 50km</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>服务商</th>
+<th align="center">距离(km)</th>
+<th align="center">绩效</th>
+<th align="center">技能匹配</th>
+<th align="center">在途单</th>
+<th align="center">D_Score</th>
+<th align="center">P_Score</th>
+<th align="center">S_Score</th>
+<th align="center">A_Score</th>
+<th align="center"><strong>总分</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>张师傅</td>
+<td align="center">3.2</td>
+<td align="center">95</td>
+<td align="center">3/3</td>
+<td align="center">1</td>
+<td align="center">93.6</td>
+<td align="center">95.0</td>
+<td align="center">100.0</td>
+<td align="center">80.0</td>
+<td align="center"><strong>91.88</strong></td>
+</tr>
+<tr>
+<td>李师傅</td>
+<td align="center">5.8</td>
+<td align="center">88</td>
+<td align="center">2/3</td>
+<td align="center">0</td>
+<td align="center">88.4</td>
+<td align="center">88.0</td>
+<td align="center">66.7</td>
+<td align="center">100.0</td>
+<td align="center"><strong>86.25</strong></td>
+</tr>
+<tr>
+<td>王师傅</td>
+<td align="center">1.5</td>
+<td align="center">72</td>
+<td align="center">1/3</td>
+<td align="center">3</td>
+<td align="center">97.0</td>
+<td align="center">72.0</td>
+<td align="center">33.3</td>
+<td align="center">40.0</td>
+<td align="center"><strong>65.76</strong></td>
+</tr>
+</tbody></table>
+<p>→ <strong>张师傅</strong>以 91.88 分胜出，自动派单。</p>
+<blockquote>
+<p><strong>实施必要性：★★★★★（必须）</strong><br>算法是智能派单的核心引擎。没有量化模型，&quot;智能&quot;无从谈起。此章是开发和测试的直接依据。<strong>核心章节，不可省略。</strong></p>
+</blockquote>
+<hr>
+<h2>4. AI 功能设计</h2>
+<h3>4.1 AI 应用场景</h3>
+<h4>场景一：智能候选推荐（核心）</h4>
+<p>传统评分是静态公式，AI 通过学习历史派单-完单数据，发现隐藏模式：</p>
+<ul>
+<li>某服务商在特定区域/时段完单率显著更高，即便评分略低也值得推荐</li>
+<li>某类工单与某服务商隐性技能匹配（历史高频接单但技能标签未标注）</li>
+</ul>
+<pre><code>传统派单 → 纯公式评分 → 可能错过&quot;实际好用&quot;的服务商
+AI 增强 → 公式评分 + 历史修正因子 → 更精准推荐
+</code></pre>
+<h4>场景二：动态权重调整</h4>
+<p>AI 根据<strong>环境上下文</strong>（时段、区域、天气、工单类型、紧急程度、供需比）动态调整四维度权重，使派单策略从&quot;一套权重打天下&quot;升级为&quot;场景自适应&quot;。</p>
+<p>核心思路：</p>
+<pre><code>静态权重（默认）          动态权重（AI 自适应）
+─────────────────────    ─────────────────────────
+距离 30%  绩效 30%       暴雨天 → 距离 40%，绩效 20%
+技能 20%  空闲 20%       淡  季 → 绩效 40%，空闲 10%
+                         紧急单 → 距离 35%，空闲 35%
+                         新手服务商 → 技能权重提升（确保能做）
+</code></pre>
+<h5>动态调整的影响因子</h5>
+<table>
+<thead>
+<tr>
+<th>因子类别</th>
+<th>具体因子</th>
+<th>数据来源</th>
+<th>影响方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时间</td>
+<td>时段（早/中/晚/深夜）、星期几、是否节假日</td>
+<td>系统时间</td>
+<td>深夜距离敏感度↑，节假日空闲度↓</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>暴雨/高温/寒潮/台风预警</td>
+<td>气象 API</td>
+<td>极端天气距离权重↑，客户急迫性强</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>市中心/郊区/远郊</td>
+<td>GIS 围栏</td>
+<td>郊区距离权重↓（本就远），绩效↑</td>
+</tr>
+<tr>
+<td>工单类型</td>
+<td>普通维修/紧急抢修/安装/保养</td>
+<td>工单字段</td>
+<td>紧急抢修距离+空闲↑，安装类技能↑</td>
+</tr>
+<tr>
+<td>供需状况</td>
+<td>当前区域服务商数 / 待派单量</td>
+<td>实时统计</td>
+<td>供不应求时空闲↓（都忙），绩效↑</td>
+</tr>
+<tr>
+<td>服务商特征</td>
+<td>新手(&lt;100单)/老手(≥500单)/高绩效/低绩效</td>
+<td>服务商画像</td>
+<td>新手技能权重↑（只派擅长的），老手绩效↑</td>
+</tr>
+</tbody></table>
+<h5>动态权重计算公式</h5>
+<pre><code>W_i&#39; = W_i × (1 + Σ Δ_factor)
+
+其中：
+  W_i          = 维度 i 的基础权重（默认 0.30/0.30/0.20/0.20）
+  Δ_factor     = 各因子对维度 i 的调节量（可为正负）
+  W_i&#39;         = 调整后的有效权重
+
+调整后对四个 W_i&#39; 做归一化：W_i_final = W_i&#39; / Σ W_j&#39;
+</code></pre>
+<h5>典型场景权重推演</h5>
+<p><strong>场景 A：暴雨天 + 市中心 + 紧急水管爆裂</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th align="center">基础权重</th>
+<th align="center">暴雨</th>
+<th align="center">市中心</th>
+<th align="center">紧急</th>
+<th align="center">调整后</th>
+<th align="center">归一化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离</td>
+<td align="center">0.30</td>
+<td align="center">+0.12</td>
+<td align="center">0</td>
+<td align="center">+0.06</td>
+<td align="center">0.48</td>
+<td align="center"><strong>0.40</strong></td>
+</tr>
+<tr>
+<td>绩效</td>
+<td align="center">0.30</td>
+<td align="center">-0.06</td>
+<td align="center">0</td>
+<td align="center">-0.06</td>
+<td align="center">0.18</td>
+<td align="center"><strong>0.15</strong></td>
+</tr>
+<tr>
+<td>技能</td>
+<td align="center">0.20</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">+0.04</td>
+<td align="center">0.24</td>
+<td align="center"><strong>0.20</strong></td>
+</tr>
+<tr>
+<td>空闲</td>
+<td align="center">0.20</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">+0.10</td>
+<td align="center">0.30</td>
+<td align="center"><strong>0.25</strong></td>
+</tr>
+</tbody></table>
+<p>→ 距离和空闲成为主导，确保最快速度有人到场</p>
+<p><strong>场景 B：淡季工作日 + 郊区 + 新风系统安装</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th align="center">基础权重</th>
+<th align="center">淡季</th>
+<th align="center">工作日</th>
+<th align="center">郊区</th>
+<th align="center">安装类</th>
+<th align="center">调整后</th>
+<th align="center">归一化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离</td>
+<td align="center">0.30</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">-0.09</td>
+<td align="center">0</td>
+<td align="center">0.21</td>
+<td align="center"><strong>0.18</strong></td>
+</tr>
+<tr>
+<td>绩效</td>
+<td align="center">0.30</td>
+<td align="center">+0.09</td>
+<td align="center">0</td>
+<td align="center">+0.06</td>
+<td align="center">0</td>
+<td align="center">0.45</td>
+<td align="center"><strong>0.38</strong></td>
+</tr>
+<tr>
+<td>技能</td>
+<td align="center">0.20</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">+0.08</td>
+<td align="center">0.28</td>
+<td align="center"><strong>0.23</strong></td>
+</tr>
+<tr>
+<td>空闲</td>
+<td align="center">0.20</td>
+<td align="center">-0.08</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0.12</td>
+<td align="center"><strong>0.10</strong></td>
+</tr>
+</tbody></table>
+<p>→ 淡季不着急，优先选绩效高+技能匹配的，安装质量第一</p>
+<p><strong>场景 C：供需失衡 + 深夜 + 普通维修</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th align="center">基础权重</th>
+<th align="center">供不应求</th>
+<th align="center">深夜</th>
+<th align="center">普通维修</th>
+<th align="center">调整后</th>
+<th align="center">归一化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离</td>
+<td align="center">0.30</td>
+<td align="center">0</td>
+<td align="center">+0.09</td>
+<td align="center">0</td>
+<td align="center">0.39</td>
+<td align="center"><strong>0.33</strong></td>
+</tr>
+<tr>
+<td>绩效</td>
+<td align="center">0.30</td>
+<td align="center">+0.06</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0.36</td>
+<td align="center"><strong>0.30</strong></td>
+</tr>
+<tr>
+<td>技能</td>
+<td align="center">0.20</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">-0.04</td>
+<td align="center">0.16</td>
+<td align="center"><strong>0.13</strong></td>
+</tr>
+<tr>
+<td>空闲</td>
+<td align="center">0.20</td>
+<td align="center">-0.12</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0.08</td>
+<td align="center"><strong>0.07</strong></td>
+</tr>
+</tbody></table>
+<p>→ 深夜+供不应求时大家都在忙，空闲度权重几乎归零，主要看距离和绩效</p>
+<h4>场景三：预测性调度</h4>
+<p>基于历史工单数据，预测未来各区域 × 各技能类型的工单量，<strong>在工单产生之前就优化服务商分布</strong>，从&quot;被动响应&quot;升级为&quot;主动布防&quot;。</p>
+<h5>预测模型设计</h5>
+<pre><code>输入特征                         输出
+────────────────────────────    ──────────────────
+· 历史工单时序（过去 90 天）      未来 7 天 × 每天
+· 区域 ID / 网格编码              × 24 小时时段
+· 技能类型（安装/维修/保养...）    × 区域
+· 天气预报（温度/降水/天气类型）    × 技能类型
+· 日期特征（星期几/是否节假日）    的预测工单量
+· 区域特征（住宅密度/房龄/户型）
+</code></pre>
+<h5>预测粒度</h5>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>粒度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时间</td>
+<td>1 小时</td>
+<td>未来 24h 逐小时，未来 2-7d 按天</td>
+</tr>
+<tr>
+<td>空间</td>
+<td>3km × 3km 网格</td>
+<td>GIS 网格编码，比行政区更精确</td>
+</tr>
+<tr>
+<td>技能</td>
+<td>二级技能分类</td>
+<td>如&quot;空调→挂机维修&quot;、&quot;空调→中央空调安装&quot;</td>
+</tr>
+</tbody></table>
+<h5>模型选型对比</h5>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>适用场景</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prophet</td>
+<td>整体趋势 + 周期性预测</td>
+<td>易解释，处理节假日好</td>
+<td>空间维度弱</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>多特征回归</td>
+<td>训练快，特征工程灵活</td>
+<td>时序依赖弱</td>
+</tr>
+<tr>
+<td>TFT (Temporal Fusion Transformer)</td>
+<td>多变量时序</td>
+<td>可解释注意力，多步预测强</td>
+<td>部署复杂</td>
+</tr>
+<tr>
+<td><strong>推荐方案</strong></td>
+<td>Prophet（基线）+ LightGBM（主力）+ TFT（Phase 4 升级）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h5>预测 → 调度的闭环</h5>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│  Step 1: 数据采集                                            │
+│  历史工单数据 + 天气API + 节假日日历 + 区域POI数据              │
+├─────────────────────────────────────────────────────────────┤
+│  Step 2: 模型预测（每日凌晨 3:00 批量执行）                     │
+│  → 输出：未来 7 天各网格 × 各技能类型的预测工单量矩阵            │
+├─────────────────────────────────────────────────────────────┤
+│  Step 3: 供需缺口计算                                        │
+│  预测需求量 - 当前各网格在册服务商能力 = 供需缺口               │
+├─────────────────────────────────────────────────────────────┤
+│  Step 4: 调度建议生成                                        │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ 缺口等级：                                            │    │
+│  │  🟢 缺口 &lt; 20%：正常，无需干预                         │    │
+│  │  🟡 缺口 20%-40%：预警，推送区域服务商增加建议           │    │
+│  │  🔴 缺口 &gt; 40%：告警，自动生成跨区域调度方案             │    │
+│  └─────────────────────────────────────────────────────┘    │
+├─────────────────────────────────────────────────────────────┤
+│  Step 5: 执行                                               │
+│  · 向缺口区域服务商推送&quot;预计工单高峰&quot;通知                      │
+│  · 建议临时调整服务商服务半径 / 跨区域支援                      │
+│  · 运营确认后执行，记录调度效果                               │
+├─────────────────────────────────────────────────────────────┤
+│  Step 6: 反馈闭环                                           │
+│  实际工单量 vs 预测量 → 模型误差反馈 → 持续优化预测精度         │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<h5>预测结果可视化（调度大屏）</h5>
+<pre><code>  天河区 ─ 空调维修 未来 24h 预测
+  ┌──────────────────────────────────────────┐
+  │ 工单量                                    │
+  │ 50│                              ╭─╮     │
+  │ 40│              ╭─╮           ╭─╯  ╰─╮  │  ← 预测值
+  │ 30│    ╭─╮      ╭─╯  ╰─╮     ╭─╯      ╰─╮│  ── 实际值（虚线）
+  │ 20│  ╭─╯  ╰─╮  ╭─╯     ╰─╮ ╭─╯         ││
+  │ 10│──╯      ╰──╯        ╰─╯           ││
+  │   └──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┘│
+  │    0h  2h  4h  6h  8h 10h 12h 14h 16h 18h 20h 22h│
+  ├──────────────────────────────────────────┤
+  │ 当前服务商：12 人          🔴 缺口 40%    │
+  │ 建议：从白云区调度 3 名空调维修工          │
+  └──────────────────────────────────────────┘
+</code></pre>
+<h5>冷启动策略</h5>
+<table>
+<thead>
+<tr>
+<th>数据条件</th>
+<th>策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新区域（无历史数据）</td>
+<td>使用相似区域（人口密度、房价、房龄相近）的模型迁移</td>
+</tr>
+<tr>
+<td>新技能类型（&lt; 100 单）</td>
+<td>合并到上级技能分类预测，不单独建模</td>
+</tr>
+<tr>
+<td>极端天气（历史罕见）</td>
+<td>人工标注的极端天气事件作为增强训练样本</td>
+</tr>
+<tr>
+<td>数据量 &lt; 3 个月</td>
+<td>仅用 Prophet 做趋势预测，不做空间粒度细分</td>
+</tr>
+</tbody></table>
+<h3>4.2 技术方案</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>方案</th>
+<th align="center">成熟度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静态评分引擎</td>
+<td>规则引擎（自研）</td>
+<td align="center">高</td>
+</tr>
+<tr>
+<td>历史修正因子</td>
+<td>LightGBM 回归模型</td>
+<td align="center">高</td>
+</tr>
+<tr>
+<td>动态权重</td>
+<td>规则 + 简单 ML（逻辑回归）</td>
+<td align="center">高</td>
+</tr>
+<tr>
+<td>预测性调度</td>
+<td>时序预测（Prophet / 简单 LSTM）</td>
+<td align="center">中</td>
+</tr>
+<tr>
+<td>LLM 辅助</td>
+<td>派单解释生成、异常工单处理建议</td>
+<td align="center">中高</td>
+</tr>
+</tbody></table>
+<h3>4.3 AI 介入策略</h3>
+<pre><code>┌──────────────────────────────────┐
+│  评分引擎输出 Top 3 候选          │
+├──────────────────────────────────┤
+│  AI 模型计算&quot;历史修正分&quot;          │
+│  → 基于历史派单-完单结果修正排序   │
+├──────────────────────────────────┤
+│  置信度 ≥ 阈值(0.85) → 自动派单   │
+│  置信度 &lt; 阈值(0.85) → 人工审核    │
+├──────────────────────────────────┤
+│  LLM 生成派单理由（可选）          │
+│  → &quot;张师傅距客户3.2km，历史水管类  │
+│     完单率98%，当前空闲，推荐分91.9&quot;│
+└──────────────────────────────────┘
+</code></pre>
+<h3>4.4 逐步引入路线</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Phase 1</strong></td>
+<td>纯规则评分引擎</td>
+<td>无（先行上线）</td>
+</tr>
+<tr>
+<td><strong>Phase 2</strong></td>
+<td>+ 历史修正因子（ML 模型）</td>
+<td>积累 ≥ 5000 条派单数据</td>
+</tr>
+<tr>
+<td><strong>Phase 3</strong></td>
+<td>+ 动态权重（规则为主）</td>
+<td>Phase 1 完成</td>
+</tr>
+<tr>
+<td><strong>Phase 4</strong></td>
+<td>+ 预测性调度</td>
+<td>Phase 2 数据积累</td>
+</tr>
+<tr>
+<td><strong>Phase 5</strong></td>
+<td>+ LLM 解释与建议</td>
+<td>成本评估后引入</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>实施必要性：★★★☆☆（推荐）</strong><br>AI 是产品亮点，但核心评分逻辑（第四章）不依赖 AI 即可独立运行。建议 <strong>Phase 1 先行上线，AI 能力分阶段叠加</strong>。这样既能快速验证价值，又能为后续 AI 积累训练数据。演示场景下，AI 功能是加分项，但必须说明分阶段策略，避免给人&quot;一口吃成胖子&quot;的印象。</p>
+</blockquote>
+<h3>4.5 动态权重引擎详细设计</h3>
+<h4>4.5.1 设计目标</h4>
+<p>将&quot;一套固定权重打天下&quot;升级为<strong>场景自适应权重</strong>，在不增加调度员工作量的前提下，让派单策略自动适配不同场景。</p>
+<h4>4.5.2 系统架构</h4>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                    动态权重引擎                           │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  ┌──────────────┐   ┌──────────────┐   ┌────────────┐  │
+│  │ 上下文感知层   │   │ 权重计算层    │   │ 权重应用层  │  │
+│  │              │   │              │   │            │  │
+│  │ · 天气感知    │──→│ · 规则推理    │──→│ · 权重覆写  │  │
+│  │ · 时段感知    │   │ · ML回归预测  │   │ · 归一化    │  │
+│  │ · 供需感知    │   │ · 置信度评估  │   │ · 生效通知  │  │
+│  │ · 区域感知    │   │              │   │            │  │
+│  └──────────────┘   └──────────────┘   └────────────┘  │
+│                                                         │
+│  数据输入                         配置管理               │
+│  ┌──────────┐                    ┌──────────┐           │
+│  │ 气象 API  │                    │ 规则配置  │           │
+│  │ 实时供需  │                    │ 权重快照  │           │
+│  │ 工单上下文│                    │ 调节上限  │           │
+│  └──────────┘                    └──────────┘           │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<h4>4.5.3 核心规则表</h4>
+<p>系统内置场景规则库，每条规则定义&quot;条件 → 各维度调节量&quot;：</p>
+<table>
+<thead>
+<tr>
+<th align="center">规则 ID</th>
+<th>触发条件</th>
+<th align="center">距离Δ</th>
+<th align="center">绩效Δ</th>
+<th align="center">技能Δ</th>
+<th align="center">空闲Δ</th>
+<th align="center">优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">R01</td>
+<td>暴雨/台风预警生效</td>
+<td align="center"><strong>+0.12</strong></td>
+<td align="center">-0.06</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="center">R02</td>
+<td>高温预警(≥38°C)</td>
+<td align="center"><strong>+0.08</strong></td>
+<td align="center">-0.04</td>
+<td align="center">0</td>
+<td align="center">+0.04</td>
+<td align="center">2</td>
+</tr>
+<tr>
+<td align="center">R03</td>
+<td>深夜时段(22:00-06:00)</td>
+<td align="center"><strong>+0.09</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">-0.06</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">R04</td>
+<td>工单紧急程度=特急</td>
+<td align="center"><strong>+0.06</strong></td>
+<td align="center">-0.06</td>
+<td align="center">+0.04</td>
+<td align="center"><strong>+0.10</strong></td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="center">R05</td>
+<td>工单紧急程度=紧急</td>
+<td align="center"><strong>+0.04</strong></td>
+<td align="center">-0.04</td>
+<td align="center">+0.02</td>
+<td align="center"><strong>+0.06</strong></td>
+<td align="center">2</td>
+</tr>
+<tr>
+<td align="center">R06</td>
+<td>供需比 &lt; 0.5(严重缺人)</td>
+<td align="center">0</td>
+<td align="center"><strong>+0.06</strong></td>
+<td align="center">0</td>
+<td align="center"><strong>-0.12</strong></td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="center">R07</td>
+<td>供需比 0.5-0.8(偏紧)</td>
+<td align="center">0</td>
+<td align="center"><strong>+0.04</strong></td>
+<td align="center">0</td>
+<td align="center"><strong>-0.06</strong></td>
+<td align="center">2</td>
+</tr>
+<tr>
+<td align="center">R08</td>
+<td>供需比 &gt; 2.0(供过于求)</td>
+<td align="center">-0.06</td>
+<td align="center"><strong>+0.08</strong></td>
+<td align="center">+0.04</td>
+<td align="center">-0.06</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">R09</td>
+<td>服务商等级=新手(&lt;100单)</td>
+<td align="center">0</td>
+<td align="center">-0.04</td>
+<td align="center"><strong>+0.10</strong></td>
+<td align="center">0</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="center">R10</td>
+<td>服务商等级=专家(≥500单)</td>
+<td align="center">0</td>
+<td align="center"><strong>+0.04</strong></td>
+<td align="center">-0.04</td>
+<td align="center">0</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="center">R11</td>
+<td>安装类工单</td>
+<td align="center">0</td>
+<td align="center"><strong>+0.06</strong></td>
+<td align="center"><strong>+0.08</strong></td>
+<td align="center">-0.04</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">R12</td>
+<td>维修类工单</td>
+<td align="center"><strong>+0.04</strong></td>
+<td align="center">0</td>
+<td align="center">+0.04</td>
+<td align="center">+0.04</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">R13</td>
+<td>郊区/远郊区域</td>
+<td align="center"><strong>-0.09</strong></td>
+<td align="center"><strong>+0.06</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="center">R14</td>
+<td>节假日</td>
+<td align="center">0</td>
+<td align="center">-0.04</td>
+<td align="center">+0.04</td>
+<td align="center"><strong>-0.08</strong></td>
+<td align="center">3</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>设计要点</strong>：</p>
+<ul>
+<li>调节量 Δ 的范围受限于 <code>[-0.15, +0.15]</code>，防止单因子过度扭曲</li>
+<li>多规则同时命中时，按优先级叠加（同优先级取 max 绝对值）</li>
+<li>叠加后对四个维度做 Softmax 归一化，确保 <code>Σ W_i_final = 1.0</code></li>
+</ul>
+</blockquote>
+<h4>4.5.4 核心流程</h4>
+<pre><code>工单进入派单队列
+      │
+      ▼
+┌─────────────────────────┐
+│ Step 1: 加载基础权重      │  ← 从 t_dispatch_weight_config 读取
+│ W_base = [0.30,0.30,0.20,0.20] │
+└────────┬────────────────┘
+         ▼
+┌─────────────────────────┐
+│ Step 2: 上下文采集       │
+│ · 天气 → 气象 API        │
+│ · 时段 → 系统时间         │
+│ · 供需 → Redis 实时计数   │
+│ · 区域 → 工单坐标 + GIS   │
+│ · 紧急度 → 工单字段       │
+└────────┬────────────────┘
+         ▼
+┌─────────────────────────┐
+│ Step 3: 规则匹配         │
+│ 遍历规则库，收集所有命中   │
+│ 的 Δ_factor，按优先级合并  │
+└────────┬────────────────┘
+         ▼
+┌─────────────────────────┐
+│ Step 4: 权重计算         │
+│ W&#39; = W_base + ΣΔ        │
+│ W_final = Softmax(W&#39;)   │
+└────────┬────────────────┘
+         ▼
+┌─────────────────────────┐
+│ Step 5: 代入评分引擎      │
+│ Total = Σ(W_final × S)  │
+└────────┬────────────────┘
+         ▼
+┌─────────────────────────┐
+│ Step 6: 记录权重快照      │  ← 写入 dispatch_record，便于审计
+│ { weights: {...},        │
+│   rules_matched: [...], │
+│   context: {...} }       │
+└─────────────────────────┘
+</code></pre>
+<h4>4.5.5 安全护栏</h4>
+<table>
+<thead>
+<tr>
+<th>护栏</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单维度权重下限</td>
+<td>任意维度 <code>W_final ≥ 0.05</code>，不能完全归零</td>
+</tr>
+<tr>
+<td>单维度权重上限</td>
+<td>任意维度 <code>W_final ≤ 0.55</code>，防止单维度独裁</td>
+</tr>
+<tr>
+<td>调节幅度上限</td>
+<td>单次调节任意维度 `</td>
+</tr>
+<tr>
+<td>变更冷却期</td>
+<td>规则库修改后 10 分钟内仅对新增工单生效，运行中工单不受影响</td>
+</tr>
+<tr>
+<td>人工超控</td>
+<td>运营可在后台对特定区域/时段锁定权重，锁定后动态调整不生效</td>
+</tr>
+<tr>
+<td>A/B 实验</td>
+<td>动态权重 vs 静态权重分流 10% 流量，对比完单率差异</td>
+</tr>
+</tbody></table>
+<h4>4.5.6 管理后台配置界面原型</h4>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│  动态权重配置                          [ 保存 ] [ 重置 ]  │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  基础权重                                               │
+│  ┌──────────┬──────────┬──────────┬──────────┐         │
+│  │ 距离 30% │ 绩效 30% │ 技能 20% │ 空闲 20% │         │
+│  └──────────┴──────────┴──────────┴──────────┘         │
+│                                                         │
+│  场景规则库                          [+ 新增规则]        │
+│  ┌─────────────────────────────────────────────────┐   │
+│  │ ☑ 暴雨天调整    距离+12% 绩效-6%         [编辑] [禁用]│   │
+│  │ ☑ 深夜时段调整  距离+9%  空闲-6%          [编辑] [禁用]│   │
+│  │ ☑ 供需告急调整  绩效+6%  空闲-12%         [编辑] [禁用]│   │
+│  │ ☐ 新手保护      技能+10% 绩效-4%          [编辑] [启用]│   │
+│  └─────────────────────────────────────────────────┘   │
+│                                                         │
+│  安全参数                                               │
+│  单维度下限 [0.05]  单维度上限 [0.55]  调节幅度上限 [0.20] │
+│                                                         │
+│  ─────────────────────────────────────────────────────  │
+│  当前生效配置快照：2026-05-16 14:30 by 张运营             │
+│  [ 查看历史版本 ]  [ 回滚 ]                              │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<blockquote>
+<p><strong>实施必要性：★★★★☆（强烈建议）</strong><br>动态权重是&quot;智能&quot;二字的核心体现，让派单从机械公式进化为场景感知。实现成本适中（规则引擎为主，ML 为辅），但产品差异化价值极高。建议 Phase 3 落地。</p>
+</blockquote>
+<hr>
+<h3>4.6 预测性调度引擎详细设计</h3>
+<h4>4.6.1 设计目标</h4>
+<p>从&quot;工单到了再找人&quot;的<strong>被动响应模式</strong>，升级为&quot;工单还没来就已经把人安排好了&quot;的<strong>主动布防模式</strong>。</p>
+<h4>4.6.2 系统架构</h4>
+<pre><code>┌──────────────────────────────────────────────────────────┐
+│                   预测性调度引擎                           │
+├──────────────────────────────────────────────────────────┤
+│                                                          │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────┐  │
+│  │ 数据管道  │  │ 预测引擎  │  │ 缺口分析  │  │ 调度执行 │  │
+│  │          │  │          │  │          │  │         │  │
+│  │·工单ETL  │→│·Prophet  │→│·供需矩阵  │→│·建议生成 │  │
+│  │·天气拉取 │  │·LightGBM │  │·缺口分级  │  │·通知推送 │  │
+│  │·特征工程 │  │·模型集成  │  │·可视化    │  │·效果追踪 │  │
+│  └──────────┘  └──────────┘  └──────────┘  └─────────┘  │
+│                                                          │
+│  数据存储                      调度大屏                   │
+│  ┌──────────┐                 ┌──────────┐              │
+│  │ 预测结果表│                 │ 热力地图  │              │
+│  │ 缺口快照表│                 │ 趋势曲线  │              │
+│  │ 调度建议表│                 │ 告警列表  │              │
+│  └──────────┘                 └──────────┘              │
+└──────────────────────────────────────────────────────────┘
+</code></pre>
+<h4>4.6.3 数据集与特征工程</h4>
+<p><strong>训练数据构建流水线</strong>：</p>
+<pre><code>历史工单表 (2年+)
+      │
+      ▼
+┌─────────────────────────────────────┐
+│ ETL: 按 (日期, 小时, 网格, 技能) 聚合 │
+│ → 每一行 = 某个时空点的某类工单量      │
+└─────────────────┬───────────────────┘
+                  ▼
+┌─────────────────────────────────────┐
+│ 特征拼接                             │
+│ · 时间特征：hour, weekday, is_holiday│
+│ · 天气特征：温度, 降水, 天气类型编码   │
+│ · 区域特征：住宅密度, 平均房龄, POI数 │
+│ · 滞后特征：前1/2/3/7/14/30天同格工单│
+│ · 滚动特征：过去7天移动平均, 周同比    │
+└─────────────────┬───────────────────┘
+                  ▼
+          训练集 (80%) / 验证集 (10%) / 测试集 (10%)
+</code></pre>
+<p><strong>特征重要度评估（XGBoost/LightGBM 输出）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th align="center">排名</th>
+<th>特征</th>
+<th align="center">重要度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td>lag_7d（7天前同格工单量）</td>
+<td align="center">0.22</td>
+<td>周期性强</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>hour_of_day</td>
+<td align="center">0.15</td>
+<td>日内波动显著</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>is_weekend</td>
+<td align="center">0.11</td>
+<td>周末 vs 工作日差异大</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td>temperature_max</td>
+<td align="center">0.09</td>
+<td>极端温度催生维修需求</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>precipitation_amount</td>
+<td align="center">0.07</td>
+<td>暴雨后漏水工单激增</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td>lag_1d（1天前）</td>
+<td align="center">0.06</td>
+<td>短期惯性</td>
+</tr>
+</tbody></table>
+<h4>4.6.4 模型训练与评估</h4>
+<p><strong>双模型集成策略</strong>：</p>
+<pre><code>Prophet（趋势+周期）          LightGBM（多特征回归）
+        │                            │
+        ├── 趋势分量 ──┐              ├── 特征预测值
+        ├── 周期分量 ──┤              │
+        ├── 节假日效应─┤              │
+        │              │              │
+        └──────────────┼──────────────┘
+                       │
+                       ▼
+              加权集成（Ensemble）
+         Pred_final = 0.3×Prophet + 0.7×LightGBM
+</code></pre>
+<p><strong>评估指标</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+<th align="center">目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAE（平均绝对误差）</td>
+<td>`Σ</td>
+<td align="center">actual - pred</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td><code>√(Σ(actual-pred)²/n)</code></td>
+<td align="center">&lt; 5</td>
+</tr>
+<tr>
+<td>MAPE</td>
+<td>`Σ</td>
+<td align="center">(actual-pred)/actual</td>
+</tr>
+<tr>
+<td>方向准确率</td>
+<td>预测涨跌与实际一致的比例</td>
+<td align="center">&gt; 75%</td>
+</tr>
+<tr>
+<td>缺口预警召回率</td>
+<td>实际缺口被提前预警的比例</td>
+<td align="center">&gt; 85%</td>
+</tr>
+</tbody></table>
+<p><strong>模型更新策略</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>更新类型</th>
+<th align="center">频率</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>批量重训练</td>
+<td align="center">每周</td>
+<td>每周日凌晨自动执行</td>
+</tr>
+<tr>
+<td>增量更新</td>
+<td align="center">每日</td>
+<td>每天凌晨用昨日数据微调</td>
+</tr>
+<tr>
+<td>紧急重训练</td>
+<td align="center">手动</td>
+<td>预测误差连续 3 天超过阈值</td>
+</tr>
+</tbody></table>
+<h4>4.6.5 供需缺口计算</h4>
+<pre><code>缺口矩阵 G[t][g][s] 的计算：
+
+  D[t][g][s] = 预测的 t 时段、网格 g、技能 s 的工单需求量
+  S[t][g][s] = t 时段、网格 g、技能 s 的可用服务能力
+
+  服务能力 S = Σ (服务商最大并行数 - 预计在途单数)
+              遍历网格 g 内及周边可覆盖的服务商
+
+  G[t][g][s] = D[t][g][s] - S[t][g][s]
+
+  缺口分级：
+  ┌──────────────────────────────────┐
+  │ G &gt; 0.4×D  →  🔴 严重缺口        │
+  │ 0.2×D &lt; G ≤ 0.4×D → 🟡 预警缺口 │
+  │ G ≤ 0.2×D →  🟢 正常             │
+  └──────────────────────────────────┘
+</code></pre>
+<h4>4.6.6 调度建议生成算法</h4>
+<pre><code>输入：缺口矩阵 G[t][g][s]
+输出：调度建议列表
+
+算法（贪心匹配）：
+
+1. 按缺口严重程度降序排列所有 (t, g, s) 组合
+2. 对每个缺口：
+   a. 搜索邻近网格（由近到远）中同技能类型的过剩服务商
+   b. 计算调度成本 = 移动距离 × 时间冲突度
+   c. 排序取 Top3，生成建议
+3. 过滤不合理的建议：
+   - 移动距离超过 15km 的不建议
+   - 移动后原网格产生新缺口的不建议
+4. 输出建议列表，推送给运营确认
+</code></pre>
+<p><strong>建议示例</strong>：</p>
+<pre><code class="language-json">{
+  &quot;alertId&quot;: &quot;ALT-20260516-001&quot;,
+  &quot;alertLevel&quot;: &quot;RED&quot;,
+  &quot;generatedAt&quot;: &quot;2026-05-16T03:00:00+08:00&quot;,
+  &quot;forecastPeriod&quot;: &quot;2026-05-17 14:00-18:00&quot;,
+  &quot;gap&quot;: {
+    &quot;gridCode&quot;: &quot;GZ-TH-032&quot;,
+    &quot;gridName&quot;: &quot;天河区-体育中心网格&quot;,
+    &quot;skillType&quot;: &quot;空调维修&quot;,
+    &quot;predictedDemand&quot;: 28,
+    &quot;currentCapacity&quot;: 16,
+    &quot;gapRatio&quot;: 0.43
+  },
+  &quot;suggestions&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;action&quot;: &quot;从白云区-同和网格调度 3 名空调维修工&quot;,
+      &quot;distance&quot;: 8.5,
+      &quot;providers&quot;: [&quot;李师傅(ID:1005)&quot;, &quot;赵师傅(ID:1023)&quot;, &quot;钱师傅(ID:1088)&quot;],
+      &quot;risk&quot;: &quot;同和网格自身缺口将升至 15%，仍在可控范围&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;action&quot;: &quot;通知天河区现有 5 名空调维修工延长服务半径至 8km&quot;,
+      &quot;distance&quot;: 0,
+      &quot;risk&quot;: &quot;延长半径可能导致响应时间 +5min&quot;
+    }
+  ]
+}
+</code></pre>
+<h4>4.6.7 调度大屏设计</h4>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│  智能调度大屏                         2026-05-16 15:30:00     │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌─────────────────────────┐  ┌──────────┐  ┌────────────┐  │
+│  │     未来 24h 工单热力图   │  │ 实时统计  │  │ 缺口告警    │  │
+│  │                         │  │          │  │            │  │
+│  │   🟢🟡🟡               │  │在途工单  │  │🔴 天河·空调 │  │
+│  │   🟢🟢🟡               │  │  156 单  │  │   缺口 43%  │  │
+│  │   🟡🔴🔴               │  │          │  │🟡 海珠·水电 │  │
+│  │                         │  │在线服务商│  │   缺口 28%  │  │
+│  │   ← 点击网格查看详情     │  │  89 人   │  │🟡 番禺·木工 │  │
+│  │                         │  │          │  │   缺口 22%  │  │
+│  └─────────────────────────┘  └──────────┘  └────────────┘  │
+│                                                              │
+│  ┌──────────────────────────────────────────────────────┐    │
+│  │  预测 vs 实际 趋势（天河区·空调维修·过去48h+未来24h）   │    │
+│  │                                                      │    │
+│  │  50│                              ╭─ 预测            │    │
+│  │  40│              ╭─╮           ╭─╯  ─ 实际（虚线）    │    │
+│  │  30│    ╭─╮      ╭─╯  ╰─╮     ╭─╯                  │    │
+│  │  20│  ╭─╯  ╰─╮  ╭─╯     ╰─╮ ╭─╯                     │    │
+│  │  10│──╯      ╰──╯        ╰─╯                       │    │
+│  │    └──────────────────────────────────────────────    │    │
+│  │     -48h  -36h  -24h  -12h  现在  +6h  +12h  +18h  +24h│  │
+│  └──────────────────────────────────────────────────────┘    │
+│                                                              │
+│  ┌──────────────────────────────────────────────────────┐    │
+│  │  调度建议队列                              [全部确认]  │    │
+│  │  ┌────────────────────────────────────────────────┐  │    │
+│  │  │ 🔴 ALT-001 | 天河体育中心 | 空调维修 | 缺43%    │  │    │
+│  │  │ → 建议从白云同和调度 3 人 | 距离 8.5km          │  │    │
+│  │  │                               [确认] [忽略]     │  │    │
+│  │  ├────────────────────────────────────────────────┤  │    │
+│  │  │ 🟡 ALT-002 | 海珠赤岗 | 水电维修 | 缺28%       │  │    │
+│  │  │ → 建议延长现有 5 人服务半径至 8km               │  │    │
+│  │  │                               [确认] [忽略]     │  │    │
+│  │  └────────────────────────────────────────────────┘  │    │
+│  └──────────────────────────────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+<h4>4.6.8 冷启动与渐进式上线</h4>
+<table>
+<thead>
+<tr>
+<th align="center">阶段</th>
+<th>数据条件</th>
+<th>能力</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>起步</strong></td>
+<td>&lt; 1 个月数据</td>
+<td>基于简单规则的趋势提示（如&quot;过去 3 天同区域同类型工单增长中&quot;）</td>
+<td>运营周报中的提示文字</td>
+</tr>
+<tr>
+<td align="center"><strong>成长</strong></td>
+<td>1-3 个月数据</td>
+<td>Prophet 单变量时序预测（按区域汇总，不分组到网格和技能）</td>
+<td>区域级日预测</td>
+</tr>
+<tr>
+<td align="center"><strong>成熟</strong></td>
+<td>3-12 个月数据</td>
+<td>LightGBM 多特征预测（网格 × 技能 × 小时粒度）</td>
+<td>精细化预测 + 缺口告警</td>
+</tr>
+<tr>
+<td align="center"><strong>完备</strong></td>
+<td>&gt; 12 个月数据</td>
+<td>TFT 深度模型 + 自动化调度建议 + 反馈闭环</td>
+<td>全自动预测性调度</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>实施必要性：★★★★☆（强烈建议）</strong><br>预测性调度是平台从&quot;数字化&quot;到&quot;智能化&quot;的关键一跃。实现成本较高（数据管道 + 模型训练 + 大屏），但<strong>供给侧的效率提升远大于需求侧的单点优化</strong>。建议在 Phase 2 数据积累完成后（3 个月），按&quot;起步→成长→成熟→完备&quot;四阶段渐进上线，每个阶段都能产生独立价值。</p>
+</blockquote>
+<hr>
+<h2>5. 系统架构</h2>
+<h3>5.1 整体架构</h3>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                      接入层                              │
+│  管理后台 (Vue3)  │  开放API  │  消息队列 (Kafka)        │
+├─────────────────────────────────────────────────────────┤
+│                      服务层                              │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
+│  │ 工单服务  │ │ 派单引擎  │ │ 服务商    │ │ 通知服务   │  │
+│  │          │ │          │ │ 管理服务  │ │           │  │
+│  └──────────┘ └────┬─────┘ └──────────┘ └───────────┘  │
+│                    │                                     │
+│           ┌────────┴────────┐                           │
+│           │  AI 推理服务     │                           │
+│           │  (ML模型 + LLM) │                           │
+│           └─────────────────┘                           │
+├─────────────────────────────────────────────────────────┤
+│                      数据层                              │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
+│  │ MySQL    │ │ Redis    │ │ ES       │ │ 对象存储   │  │
+│  │ (业务数据)│ │ (缓存/锁) │ │ (搜索)   │ │ (日志)    │  │
+│  └──────────┘ └──────────┘ └──────────┘ └───────────┘  │
+├─────────────────────────────────────────────────────────┤
+│                      基础设施                            │
+│  K8s  │  Prometheus  │  ELK  │  地图服务 (高德/百度)    │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>5.2 核心模块</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>职责</th>
+<th>关键技术</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>派单引擎</strong></td>
+<td>多维度评分计算、候选排序、自动派单</td>
+<td>Java/Spring Boot，规则引擎</td>
+</tr>
+<tr>
+<td><strong>AI 推理服务</strong></td>
+<td>ML 模型推理、置信度计算、LLM 调用</td>
+<td>Python/FastAPI，MLflow</td>
+</tr>
+<tr>
+<td><strong>服务商管理</strong></td>
+<td>服务商信息、技能标签、绩效数据维护</td>
+<td>CRUD + 定时统计</td>
+</tr>
+<tr>
+<td><strong>距离计算</strong></td>
+<td>调用地图 API 获取服务距离/预估时间</td>
+<td>高德/百度地图 API</td>
+</tr>
+<tr>
+<td><strong>派单记录</strong></td>
+<td>完整评分明细、AI 修正记录、审计日志</td>
+<td>事件溯源模式</td>
+</tr>
+</tbody></table>
+<h3>5.3 技术选型</h3>
+<table>
+<thead>
+<tr>
+<th>层面</th>
+<th>选型</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后端框架</td>
+<td>Spring Boot 3.x</td>
+<td>团队熟悉，生态成熟</td>
+</tr>
+<tr>
+<td>AI 服务</td>
+<td>Python FastAPI</td>
+<td>ML 生态丰富，独立部署</td>
+</tr>
+<tr>
+<td>规则引擎</td>
+<td>自研 + 表达式解析</td>
+<td>轻量可控，不引入重型框架</td>
+</tr>
+<tr>
+<td>数据库</td>
+<td>MySQL 8.0 + Redis</td>
+<td>成熟稳定，满足规模需求</td>
+</tr>
+<tr>
+<td>消息队列</td>
+<td>Kafka / RocketMQ</td>
+<td>派单事件异步化</td>
+</tr>
+<tr>
+<td>地图服务</td>
+<td>高德地图 API</td>
+<td>国内覆盖好，成本可控</td>
+</tr>
+</tbody></table>
+<h3>5.4 派单引擎内部流程</h3>
+<pre><code>工单消息(Kafka)
+      │
+      ▼
+┌─────────────────┐
+│ 1. 提取技能标签   │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ 2. ES候选检索     │  ← 地区 + 技能过滤（必须 ≥ 1项匹配）
+└────────┬────────┘
+         ▼
+┌─────────────────┐    ┌──────────────┐
+│ 3. 四维评分计算   │───→│ Redis缓存     │  ← 性能分、空闲度实时读取
+└────────┬────────┘    └──────────────┘
+         ▼
+┌─────────────────┐    ┌──────────────┐
+│ 4. AI修正(可选)  │───→│ AI推理服务     │
+└────────┬────────┘    └──────────────┘
+         ▼
+┌─────────────────┐
+│ 5. 排序 + 决策   │  ← 置信度判断：自动派单 / 人工池
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ 6. 派单执行      │  ← 更新工单状态 + 通知服务商 + 记录明细
+└─────────────────┘
+</code></pre>
+<blockquote>
+<p><strong>实施必要性：★★★★☆（强烈建议）</strong><br>架构图能够让技术团队在编码前对齐理解，避免各模块&quot;各自为战&quot;后集成困难。演示场景下有架构图更显专业。小型项目可简化，中大型项目必须有。</p>
+</blockquote>
+<hr>
+<h2>6. 数据模型</h2>
+<h3>6.1 核心实体关系</h3>
+<pre><code>┌──────────┐       ┌──────────────┐       ┌──────────┐
+│  客户    │       │  工单        │       │ 服务商   │
+│  Customer│ 1──N  │  WorkOrder   │ N──1  │ Provider │
+└──────────┘       └──────┬───────┘       └────┬─────┘
+                          │                    │
+                          │ N──M               │ 1──N
+                   ┌──────┴───────┐    ┌──────┴─────────┐
+                   │ 工单技能标签  │    │ 服务商技能标签   │
+                   │ OrderSkill   │    │ ProviderSkill  │
+                   └──────────────┘    └────────────────┘
+                          │                    │
+                          └────────┬───────────┘
+                                   │ 匹配
+                          ┌────────┴────────┐
+                          │ 派单记录         │
+                          │ DispatchRecord  │
+                          │ + 评分明细       │
+                          └─────────────────┘
+</code></pre>
+<h3>6.2 核心表结构</h3>
+<h4>服务商表 <code>t_provider</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>name</td>
+<td>varchar(64)</td>
+<td>服务商名称</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>varchar(20)</td>
+<td>联系电话</td>
+</tr>
+<tr>
+<td>status</td>
+<td>tinyint</td>
+<td>状态：1空闲 2忙碌 3离线</td>
+</tr>
+<tr>
+<td>max_concurrent</td>
+<td>int</td>
+<td>最大并行工单数，默认 5</td>
+</tr>
+<tr>
+<td>current_orders</td>
+<td>int</td>
+<td>当前进行中工单数（冗余，实时更新）</td>
+</tr>
+<tr>
+<td>completion_rate</td>
+<td>decimal(5,4)</td>
+<td>完单率</td>
+</tr>
+<tr>
+<td>avg_rating</td>
+<td>decimal(3,2)</td>
+<td>客户平均评分</td>
+</tr>
+<tr>
+<td>punctuality_rate</td>
+<td>decimal(5,4)</td>
+<td>准时率</td>
+</tr>
+<tr>
+<td>performance_score</td>
+<td>decimal(5,2)</td>
+<td>绩效综合分（每日定时计算）</td>
+</tr>
+<tr>
+<td>lat</td>
+<td>decimal(10,7)</td>
+<td>当前位置纬度</td>
+</tr>
+<tr>
+<td>lng</td>
+<td>decimal(10,7)</td>
+<td>当前位置经度</td>
+</tr>
+<tr>
+<td>service_radius_km</td>
+<td>int</td>
+<td>服务半径（km），默认 50</td>
+</tr>
+<tr>
+<td>created_at / updated_at</td>
+<td>datetime</td>
+<td>时间戳</td>
+</tr>
+</tbody></table>
+<h4>服务商技能表 <code>t_provider_skill</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>provider_id</td>
+<td>bigint</td>
+<td>服务商 ID</td>
+</tr>
+<tr>
+<td>skill_code</td>
+<td>varchar(32)</td>
+<td>技能编码</td>
+</tr>
+<tr>
+<td>skill_name</td>
+<td>varchar(64)</td>
+<td>技能名称</td>
+</tr>
+<tr>
+<td>proficiency</td>
+<td>tinyint</td>
+<td>熟练度：1初级 2中级 3高级</td>
+</tr>
+</tbody></table>
+<h4>工单表 <code>t_work_order</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>order_no</td>
+<td>varchar(32)</td>
+<td>工单编号</td>
+</tr>
+<tr>
+<td>customer_id</td>
+<td>bigint</td>
+<td>客户 ID</td>
+</tr>
+<tr>
+<td>service_address</td>
+<td>varchar(255)</td>
+<td>服务地址</td>
+</tr>
+<tr>
+<td>service_lat</td>
+<td>decimal(10,7)</td>
+<td>服务地址纬度</td>
+</tr>
+<tr>
+<td>service_lng</td>
+<td>decimal(10,7)</td>
+<td>服务地址经度</td>
+</tr>
+<tr>
+<td>status</td>
+<td>tinyint</td>
+<td>状态：待派单/已派单/进行中/已完成/已取消</td>
+</tr>
+<tr>
+<td>urgency</td>
+<td>tinyint</td>
+<td>紧急程度：1普通 2紧急 3特急</td>
+</tr>
+<tr>
+<td>dispatch_mode</td>
+<td>tinyint</td>
+<td>派单方式：1自动 2人工</td>
+</tr>
+<tr>
+<td>provider_id</td>
+<td>bigint</td>
+<td>被派单服务商 ID</td>
+</tr>
+<tr>
+<td>dispatched_at</td>
+<td>datetime</td>
+<td>派单时间</td>
+</tr>
+</tbody></table>
+<h4>工单技能需求表 <code>t_order_skill_requirement</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>order_id</td>
+<td>bigint</td>
+<td>工单 ID</td>
+</tr>
+<tr>
+<td>skill_code</td>
+<td>varchar(32)</td>
+<td>所需技能编码</td>
+</tr>
+<tr>
+<td>skill_name</td>
+<td>varchar(64)</td>
+<td>所需技能名称</td>
+</tr>
+</tbody></table>
+<h4>派单记录表 <code>t_dispatch_record</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>order_id</td>
+<td>bigint</td>
+<td>工单 ID</td>
+</tr>
+<tr>
+<td>provider_id</td>
+<td>bigint</td>
+<td>服务商 ID</td>
+</tr>
+<tr>
+<td>total_score</td>
+<td>decimal(6,2)</td>
+<td>综合总分</td>
+</tr>
+<tr>
+<td>distance_score</td>
+<td>decimal(5,2)</td>
+<td>距离得分</td>
+</tr>
+<tr>
+<td>distance_km</td>
+<td>decimal(5,2)</td>
+<td>实际距离</td>
+</tr>
+<tr>
+<td>performance_score</td>
+<td>decimal(5,2)</td>
+<td>绩效得分</td>
+</tr>
+<tr>
+<td>skill_score</td>
+<td>decimal(5,2)</td>
+<td>技能匹配得分</td>
+</tr>
+<tr>
+<td>matched_skills</td>
+<td>varchar(255)</td>
+<td>匹配的技能列表，JSON</td>
+</tr>
+<tr>
+<td>availability_score</td>
+<td>decimal(5,2)</td>
+<td>空闲度得分</td>
+</tr>
+<tr>
+<td>ai_correction_score</td>
+<td>decimal(5,2)</td>
+<td>AI 修正分（可为 NULL）</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td>decimal(4,3)</td>
+<td>AI 置信度</td>
+</tr>
+<tr>
+<td>rank_position</td>
+<td>int</td>
+<td>候选排名</td>
+</tr>
+<tr>
+<td>is_auto_dispatched</td>
+<td>tinyint</td>
+<td>是否自动派单</td>
+</tr>
+<tr>
+<td>dispatch_detail</td>
+<td>text</td>
+<td>完整评分明细，JSON</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>datetime</td>
+<td>创建时间</td>
+</tr>
+</tbody></table>
+<h4>权重配置表 <code>t_dispatch_weight_config</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>bigint</td>
+<td>主键</td>
+</tr>
+<tr>
+<td>distance_weight</td>
+<td>decimal(3,2)</td>
+<td>距离权重，默认 0.30</td>
+</tr>
+<tr>
+<td>performance_weight</td>
+<td>decimal(3,2)</td>
+<td>绩效权重，默认 0.30</td>
+</tr>
+<tr>
+<td>skill_weight</td>
+<td>decimal(3,2)</td>
+<td>技能权重，默认 0.20</td>
+</tr>
+<tr>
+<td>availability_weight</td>
+<td>decimal(3,2)</td>
+<td>空闲度权重，默认 0.20</td>
+</tr>
+<tr>
+<td>ai_confidence_threshold</td>
+<td>decimal(3,2)</td>
+<td>AI 自动派单置信度阈值，默认 0.85</td>
+</tr>
+<tr>
+<td>max_service_radius_km</td>
+<td>int</td>
+<td>最大服务半径，默认 50</td>
+</tr>
+<tr>
+<td>is_active</td>
+<td>tinyint</td>
+<td>是否生效</td>
+</tr>
+<tr>
+<td>updated_by</td>
+<td>varchar(64)</td>
+<td>修改人</td>
+</tr>
+<tr>
+<td>created_at / updated_at</td>
+<td>datetime</td>
+<td>时间戳</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>实施必要性：★★★★★（必须）</strong><br>数据模型是开发的骨架。表结构直接映射到代码实体和 API 设计。<strong>必须与算法设计同步产出</strong>，否则开发阶段必定返工。演示场景下，至少要有核心表结构。</p>
+</blockquote>
+<hr>
+<h2>7. 接口设计</h2>
+<h3>7.1 接口列表</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th align="center">方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智能派单</td>
+<td align="center">POST</td>
+<td><code>/api/v1/dispatch/auto</code></td>
+<td>对指定工单执行智能派单</td>
+</tr>
+<tr>
+<td>获取候选列表</td>
+<td align="center">GET</td>
+<td><code>/api/v1/dispatch/candidates/{orderId}</code></td>
+<td>获取 Top N 候选服务商及评分明细</td>
+</tr>
+<tr>
+<td>人工派单</td>
+<td align="center">POST</td>
+<td><code>/api/v1/dispatch/manual</code></td>
+<td>调度员从候选中选择并派单</td>
+</tr>
+<tr>
+<td>改派</td>
+<td align="center">POST</td>
+<td><code>/api/v1/dispatch/reassign</code></td>
+<td>已派单工单改派</td>
+</tr>
+<tr>
+<td>权重配置查询</td>
+<td align="center">GET</td>
+<td><code>/api/v1/dispatch/config</code></td>
+<td>获取当前权重配置</td>
+</tr>
+<tr>
+<td>权重配置更新</td>
+<td align="center">PUT</td>
+<td><code>/api/v1/dispatch/config</code></td>
+<td>更新权重配置</td>
+</tr>
+<tr>
+<td>派单记录查询</td>
+<td align="center">GET</td>
+<td><code>/api/v1/dispatch/records</code></td>
+<td>分页查询派单历史</td>
+</tr>
+<tr>
+<td>派单详情</td>
+<td align="center">GET</td>
+<td><code>/api/v1/dispatch/records/{id}</code></td>
+<td>单条派单完整评分明细</td>
+</tr>
+</tbody></table>
+<h3>7.2 核心接口定义</h3>
+<h4>7.2.1 智能派单</h4>
+<pre><code>POST /api/v1/dispatch/auto
+</code></pre>
+<p><strong>请求体</strong>：</p>
+<pre><code class="language-json">{
+  &quot;orderId&quot;: 12345
+}
+</code></pre>
+<p><strong>响应</strong>：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;派单成功&quot;,
+  &quot;data&quot;: {
+    &quot;dispatchId&quot;: 67890,
+    &quot;orderId&quot;: 12345,
+    &quot;provider&quot;: {
+      &quot;id&quot;: 1001,
+      &quot;name&quot;: &quot;张师傅&quot;,
+      &quot;phone&quot;: &quot;138****8888&quot;
+    },
+    &quot;totalScore&quot;: 91.88,
+    &quot;scoreDetail&quot;: {
+      &quot;distanceScore&quot;: 93.60,
+      &quot;distanceKm&quot;: 3.2,
+      &quot;performanceScore&quot;: 95.00,
+      &quot;skillScore&quot;: 100.00,
+      &quot;matchedSkills&quot;: [&quot;水管维修&quot;, &quot;电路检修&quot;, &quot;木工&quot;],
+      &quot;availabilityScore&quot;: 80.00
+    },
+    &quot;aiInfo&quot;: {
+      &quot;correctionScore&quot;: null,
+      &quot;confidence&quot;: 0.92,
+      &quot;autoDispatched&quot;: true,
+      &quot;reason&quot;: &quot;张师傅距客户3.2km，历史水管类完单率98%，当前空闲，推荐分91.9&quot;
+    },
+    &quot;dispatchedAt&quot;: &quot;2026-05-16T15:30:00+08:00&quot;
+  }
+}
+</code></pre>
+<p><strong>异常响应</strong>（候选集为空）：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 20001,
+  &quot;message&quot;: &quot;当前无可匹配的服务商，工单已转入人工调度池&quot;,
+  &quot;data&quot;: null
+}
+</code></pre>
+<p><strong>异常响应</strong>（置信度不足）：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 20002,
+  &quot;message&quot;: &quot;AI 置信度不足（0.72 &lt; 阈值 0.85），已标记为建议人工审核&quot;,
+  &quot;data&quot;: {
+    &quot;orderId&quot;: 12345,
+    &quot;confidence&quot;: 0.72,
+    &quot;candidates&quot;: [...]
+  }
+}
+</code></pre>
+<h4>7.2.2 获取候选列表</h4>
+<pre><code>GET /api/v1/dispatch/candidates/{orderId}?topN=5
+</code></pre>
+<p><strong>响应</strong>：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;orderId&quot;: 12345,
+    &quot;totalCandidates&quot;: 12,
+    &quot;candidates&quot;: [
+      {
+        &quot;rank&quot;: 1,
+        &quot;provider&quot;: { &quot;id&quot;: 1001, &quot;name&quot;: &quot;张师傅&quot; },
+        &quot;totalScore&quot;: 91.88,
+        &quot;scoreDetail&quot;: { ... },
+        &quot;confidence&quot;: 0.92
+      },
+      {
+        &quot;rank&quot;: 2,
+        &quot;provider&quot;: { &quot;id&quot;: 1002, &quot;name&quot;: &quot;李师傅&quot; },
+        &quot;totalScore&quot;: 86.25,
+        &quot;scoreDetail&quot;: { ... },
+        &quot;confidence&quot;: 0.85
+      }
+    ]
+  }
+}
+</code></pre>
+<blockquote>
+<p><strong>实施必要性：★★★★☆（强烈建议）</strong><br>接口定义是前后端协作的契约。演示场景下，核心接口（自动派单 + 候选列表）的请求/响应定义已经足够说明交互方式。完整接口可在详细设计阶段补全。</p>
+</blockquote>
+<hr>
+<h2>8. 非功能性需求</h2>
+<h3>8.1 性能</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="center">目标</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>派单接口响应时间 P99</td>
+<td align="center">&lt; 500ms</td>
+<td>含技能过滤 + 评分 + AI 推理全链路</td>
+</tr>
+<tr>
+<td>评分计算耗时</td>
+<td align="center">&lt; 100ms</td>
+<td>单次 100 候选以内</td>
+</tr>
+<tr>
+<td>AI 推理耗时</td>
+<td align="center">&lt; 200ms</td>
+<td>ML 修正分计算</td>
+</tr>
+<tr>
+<td>并发派单 QPS</td>
+<td align="center">≥ 50</td>
+<td>高峰期支撑</td>
+</tr>
+</tbody></table>
+<p><strong>优化策略</strong>：</p>
+<ul>
+<li>绩效分、空闲度缓存至 Redis（每分钟刷新）</li>
+<li>距离计算：候选集 &gt; 20 时用粗略距离（直线距离 × 1.3），Top 10 后再调地图 API 获取精确距离</li>
+<li>AI 推理服务独立部署，支持水平扩展</li>
+</ul>
+<h3>8.2 可靠性</h3>
+<ul>
+<li><strong>派单幂等性</strong>：同一工单重复请求，返回已有派单结果，不重复派</li>
+<li><strong>AI 服务降级</strong>：AI 服务不可用时，自动降级为纯规则评分，不影响核心派单</li>
+<li><strong>分布式锁</strong>：同一工单的派单操作加 Redis 分布式锁，防止并发派给多人</li>
+<li><strong>事务保证</strong>：派单结果写入 + 工单状态更新在同一事务中</li>
+</ul>
+<h3>8.3 安全</h3>
+<ul>
+<li>API 调用需携带 JWT Token 鉴权</li>
+<li>权重配置修改需管理员角色 + 操作审计日志</li>
+<li>服务商手机号脱敏展示</li>
+<li>派单记录不可删除，仅可标记&quot;作废&quot;</li>
+</ul>
+<h3>8.4 可扩展性</h3>
+<ul>
+<li>评分维度可插拔：新增维度只需实现 <code>ScoreCalculator</code> 接口并注册到配置</li>
+<li>权重动态加载：从数据库/配置中心读取，无需重启</li>
+<li>规则引擎支持热更新</li>
+</ul>
+<pre><code class="language-java">// 评分维度接口（示例）
+public interface ScoreDimension {
+    String name();
+    double calculate(Provider provider, WorkOrder order);
+}
+</code></pre>
+<blockquote>
+<p><strong>实施必要性：★★★☆☆（推荐）</strong><br>非功能需求在演示场景中容易被忽略，但它是区分&quot;原型&quot;和&quot;可交付产品&quot;的关键。建议<strong>至少声明性能目标和降级策略</strong>，体现工程严谨性。</p>
+</blockquote>
+<hr>
+<h2>9. 实施计划与风险</h2>
+<h3>9.1 分阶段交付</h3>
+<table>
+<thead>
+<tr>
+<th align="center">阶段</th>
+<th>内容</th>
+<th align="center">周期</th>
+<th>产出</th>
+<th align="center">参考设计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>Phase 1</strong></td>
+<td>基础数据 + 规则评分引擎</td>
+<td align="center">2 周</td>
+<td>四维度评分上线，支持人工派单</td>
+<td align="center">第 3 章</td>
+</tr>
+<tr>
+<td align="center"><strong>Phase 2</strong></td>
+<td>自动派单 + 管理后台</td>
+<td align="center">2 周</td>
+<td>置信度判断，自动/人工双模式</td>
+<td align="center">第 3/7 章</td>
+</tr>
+<tr>
+<td align="center"><strong>Phase 3</strong></td>
+<td>AI 历史修正因子（ML 模型）</td>
+<td align="center">3 周</td>
+<td>LightGBM 模型训练 + 部署，A/B 测试</td>
+<td align="center">第 4.1 场景一</td>
+</tr>
+<tr>
+<td align="center"><strong>Phase 4</strong></td>
+<td>动态权重引擎</td>
+<td align="center">3 周</td>
+<td>场景自适应权重上线，含规则库 + 管理配置界面</td>
+<td align="center"><strong>第 4.5 节 ← 新增</strong></td>
+</tr>
+<tr>
+<td align="center"><strong>Phase 5</strong></td>
+<td>预测性调度引擎</td>
+<td align="center">3 周</td>
+<td>供需预测 + 缺口告警 + 调度建议 + 大屏</td>
+<td align="center"><strong>第 4.6 节 ← 新增</strong></td>
+</tr>
+<tr>
+<td align="center"><strong>Phase 6</strong></td>
+<td>LLM 解释 + 持续优化</td>
+<td align="center">2 周</td>
+<td>可解释派单理由 + 反馈闭环</td>
+<td align="center">第 4.3 节</td>
+</tr>
+</tbody></table>
+<p><strong>总计：15 周（约 3.5 个月）</strong></p>
+<blockquote>
+<p>注：Phase 4 和 Phase 5 可并行开发（动态权重依赖规则引擎，预测调度依赖数据管道，两者独立）。若团队资源充足，并行后总工期可压缩至 <strong>12 周</strong>。</p>
+</blockquote>
+<h3>9.2 里程碑</h3>
+<pre><code>Week 2  ──◆ Phase 1 完成：规则评分配置可用，人工派单跑通
+Week 4  ──◆ Phase 2 完成：自动派单上线，自动/人工双模式运行
+Week 7  ──◆ Phase 3 完成：AI 修正因子 A/B 测试验证效果
+Week 10 ──◆ Phase 4 完成：动态权重引擎上线，场景自适应派单
+Week 13 ──◆ Phase 5 完成：预测性调度 + 大屏交付
+Week 15 ──◆ Phase 6 完成：LLM 解释 + 反馈闭环，全系统交付
+</code></pre>
+<blockquote>
+<p>若 Phase 4 与 Phase 5 并行开发（两项独立、无依赖），里程碑可压缩为：</p>
+<pre><code>Week 10 ──◆ Phase 4 + Phase 5 并行完成
+Week 12 ──◆ Phase 6 完成，全系统交付
+</code></pre>
+</blockquote>
+<h3>9.3 关键风险与对策</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th align="center">概率</th>
+<th align="center">影响</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>绩效数据质量差（刷单/评价水分）</td>
+<td align="center">中</td>
+<td align="center">高</td>
+<td>引入异常检测，剔除极端值；Phase 3 用 ML 学习真实质量信号</td>
+</tr>
+<tr>
+<td>地图 API 距离计算不准</td>
+<td align="center">中</td>
+<td align="center">中</td>
+<td>保留人工校正入口；Phase 1 先用直线距离 + 系数</td>
+</tr>
+<tr>
+<td>AI 模型冷启动（数据不足）</td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td>Phase 1-2 纯规则先跑，积累数据；设定&quot;数据量门槛&quot;才开启 AI</td>
+</tr>
+<tr>
+<td>服务商位置数据滞后</td>
+<td align="center">低</td>
+<td align="center">中</td>
+<td>要求服务商 App 定期上报位置（≥ 5min/次），积分奖励机制</td>
+</tr>
+<tr>
+<td>运营频繁调整权重导致不稳定</td>
+<td align="center">中</td>
+<td align="center">低</td>
+<td>权重变更有 24h 冷却期；每次变更记录快照便于回滚</td>
+</tr>
+<tr>
+<td><strong>动态权重规则冲突（多规则同时命中叠加异常）</strong></td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td>设单维度上下限 [0.05, 0.55]；规则优先级体系；A/B 实验验证后再全量</td>
+</tr>
+<tr>
+<td><strong>预测模型在极端天气/突发事件下失效</strong></td>
+<td align="center">中</td>
+<td align="center">高</td>
+<td>保留人工标注极端事件的增强训练机制；预测置信度低时自动降级为&quot;仅提示不做自动调度&quot;</td>
+</tr>
+<tr>
+<td><strong>调度建议被运营频繁忽略（狼来了效应）</strong></td>
+<td align="center">中</td>
+<td align="center">中</td>
+<td>统计建议采纳率，低于 40% 时触发规则审查；让运营参与规则调优形成共建</td>
+</tr>
+</tbody></table>
+<h3>9.4 成功度量</h3>
+<p>上线后持续监控以下指标：</p>
+<p><strong>技术指标</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="center">目标</th>
+<th align="center">关联阶段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>派单接口 P99 延迟</td>
+<td align="center">&lt; 500ms</td>
+<td align="center">Phase 1</td>
+</tr>
+<tr>
+<td>AI 服务可用率</td>
+<td align="center">≥ 99.9%</td>
+<td align="center">Phase 3+</td>
+</tr>
+<tr>
+<td>自动派单成功率</td>
+<td align="center">≥ 95%</td>
+<td align="center">Phase 2</td>
+</tr>
+<tr>
+<td>动态权重计算耗时</td>
+<td align="center">&lt; 50ms</td>
+<td align="center">Phase 4</td>
+</tr>
+<tr>
+<td>预测模型批量推理耗时</td>
+<td align="center">&lt; 10min（全量）</td>
+<td align="center">Phase 5</td>
+</tr>
+</tbody></table>
+<p><strong>业务指标</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="center">当前值</th>
+<th align="center">目标值</th>
+<th align="center">关联阶段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平均派单耗时</td>
+<td align="center">3-5 min</td>
+<td align="center">&lt; 10s</td>
+<td align="center">Phase 2</td>
+</tr>
+<tr>
+<td>首次完单率</td>
+<td align="center">~75%</td>
+<td align="center">≥ 90%</td>
+<td align="center">Phase 3+</td>
+</tr>
+<tr>
+<td>服务商利用率方差</td>
+<td align="center">—</td>
+<td align="center">降低 50%</td>
+<td align="center">Phase 1+</td>
+</tr>
+<tr>
+<td>动态权重开启区域完单率提升</td>
+<td align="center">—</td>
+<td align="center">+5% vs 静态权重</td>
+<td align="center">Phase 4</td>
+</tr>
+<tr>
+<td>预测缺口提前响应率</td>
+<td align="center">0%</td>
+<td align="center">≥ 60%</td>
+<td align="center">Phase 5</td>
+</tr>
+</tbody></table>
+<p><strong>AI 指标</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="center">目标</th>
+<th align="center">关联阶段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI 修正推荐采纳率</td>
+<td align="center">≥ 70%</td>
+<td align="center">Phase 3</td>
+</tr>
+<tr>
+<td>ML 修正后完单率提升</td>
+<td align="center">≥ 3% vs 纯规则</td>
+<td align="center">Phase 3</td>
+</tr>
+<tr>
+<td>动态权重场景识别准确率</td>
+<td align="center">≥ 85%</td>
+<td align="center">Phase 4</td>
+</tr>
+<tr>
+<td>工单量预测 MAPE</td>
+<td align="center">&lt; 25%</td>
+<td align="center">Phase 5</td>
+</tr>
+<tr>
+<td>缺口告警召回率</td>
+<td align="center">≥ 85%</td>
+<td align="center">Phase 5</td>
+</tr>
+<tr>
+<td>调度建议采纳率</td>
+<td align="center">≥ 50%</td>
+<td align="center">Phase 5</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>实施必要性：★★★★☆（强烈建议）</strong><br>实施计划是 PRD 从&quot;纸面&quot;到&quot;落地&quot;的桥梁。演示场景下，分阶段策略展示了务实思路——不追求一步到位，而是<strong>先跑通核心链路、再叠加 AI、最后持续优化</strong>。风险表体现工程成熟度。</p>
+</blockquote>
+<hr>
+<h2>附录：派单策略配置示例</h2>
+<pre><code class="language-yaml"># dispatch-config.yml（配置中心）
+dispatch:
+  weights:
+    distance: 0.30
+    performance: 0.30
+    skill_match: 0.20
+    availability: 0.20
+  thresholds:
+    ai_confidence: 0.85        # 低于此值转人工
+    max_service_radius_km: 50  # 超范围不纳入候选
+    max_candidates: 100        # 候选集上限
+    candidate_top_n: 5         # 返回 Top N
+  fallback:
+    ai_degrade_on_timeout: true  # AI 超时降级
+    ai_timeout_ms: 200
+  skill_filter:
+    min_match_count: 1         # 至少匹配 1 项技能
+</code></pre>
+<hr>
+<blockquote>
+<p><strong>文档结束</strong><br>本 PRD 由 AI 辅助生成，适用于演示场景。实际落地需根据业务数据和团队情况进行调整。</p>
+</blockquote>
+
+  </article>
+</div>
+
+</body>
+</html>

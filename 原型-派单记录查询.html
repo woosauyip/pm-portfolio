@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>派单记录查询 — 睿住智能天工平台</title>
+<style>
+  :root{--bg:#f1f5f9;--card:#fff;--text:#1e293b;--text2:#64748b;--border:#e2e8f0;--accent:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--radius:10px;--shadow:0 1px 3px rgba(0,0,0,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg)}
+  .topbar{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+  .topbar .logo{font-size:18px;font-weight:700}
+  .topbar .user{font-size:13px;opacity:.75}
+  .layout{display:flex;height:calc(100vh - 56px)}
+  .sidebar{width:220px;background:#fff;border-right:1px solid var(--border);padding:16px 0;flex-shrink:0}
+  .sidebar a{display:block;padding:10px 24px;color:var(--text2);text-decoration:none;font-size:13px;transition:all .15s}
+  .sidebar a:hover,.sidebar a.active{color:var(--accent);background:#eff6ff;font-weight:600}
+  .sidebar .divider{margin:8px 24px;border-top:1px solid var(--border)}
+  .main{flex:1;overflow-y:auto;padding:24px}
+
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px}
+  .panel-header{padding:16px 20px;border-bottom:1px solid var(--border);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .panel-body{padding:0}
+
+  /* Filters */
+  .filters{display:flex;gap:12px;padding:16px 20px;flex-wrap:wrap;align-items:flex-end}
+  .filter-item{display:flex;flex-direction:column;gap:4px}
+  .filter-item label{font-size:12px;color:var(--text2);font-weight:600}
+  .filter-item input,.filter-item select{padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:#fff}
+  .filter-item input{width:140px}
+  .filter-item select{width:120px}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:10px 12px;font-weight:600;color:var(--text2);background:#f8fafc;border-bottom:2px solid var(--border);font-size:12px;white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:hover td{background:#f8fafc;cursor:pointer}
+  tbody tr.selected td{background:#eff6ff}
+
+  .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600}
+  .badge-blue{background:#eff6ff;color:#2563eb}
+  .badge-green{background:#ecfdf5;color:#059669}
+  .badge-amber{background:#fffbeb;color:#d97706}
+
+  .score-cell{font-weight:600}
+  .score-high{color:var(--green)}
+  .score-mid{color:var(--amber)}
+  .score-low{color:var(--red)}
+
+  .btn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .btn:hover{background:#f8fafc}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{background:#2563eb}
+  .btn-sm{padding:4px 10px;font-size:12px}
+
+  .pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;font-size:13px;color:var(--text2)}
+  .pagination .pages{display:flex;gap:4px}
+  .pagination .pages button{width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:13px}
+  .pagination .pages button.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .pagination .pages button:hover{background:#f1f5f9}
+
+  /* Modal */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;align-items:center;justify-content:center}
+  .modal-overlay.show{display:flex}
+  .modal{background:#fff;border-radius:var(--radius);width:700px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .modal-body{padding:20px}
+  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2)}
+
+  .dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .dim-item{background:#f8fafc;padding:14px;border-radius:8px}
+  .dim-item .dim-lbl{font-size:12px;color:var(--text2);margin-bottom:4px}
+  .dim-item .dim-val{font-size:22px;font-weight:700}
+  .dim-item .dim-sub{font-size:11px;color:var(--text2);margin-top:2px}
+
+  .toast{position:fixed;top:20px;right:20px;z-index:200;background:#059669;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;opacity:0;transform:translateY(-10px);transition:all .3s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">🏠 睿住智能天工平台</div>
+  <div class="user">运营主管：王姐</div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <a href="#">人工调度池</a>
+    <a href="#" class="active">派单记录查询</a>
+    <div class="divider"></div>
+    <a href="#">派单策略配置</a>
+    <a href="#">派单数据看板</a>
+    <a href="#">供需预测大屏</a>
+  </nav>
+
+  <div class="main">
+    <!-- Filters -->
+    <div class="panel">
+      <div class="panel-header">派单记录查询</div>
+      <div class="filters">
+        <div class="filter-item"><label>开始日期</label><input type="date" id="dateFrom" value="2026-05-10"></div>
+        <div class="filter-item"><label>结束日期</label><input type="date" id="dateTo" value="2026-05-17"></div>
+        <div class="filter-item"><label>工单编号</label><input type="text" id="orderNo" placeholder="如 WO-0517"></div>
+        <div class="filter-item"><label>服务商</label><input type="text" id="provider" placeholder="服务商姓名"></div>
+        <div class="filter-item"><label>派单方式</label>
+          <select id="dispatchMode"><option value="">全部</option><option value="auto">自动派单</option><option value="manual">人工派单</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="doSearch()">🔍 查询</button>
+        <button class="btn" onclick="exportTable()">📥 导出 CSV</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="panel">
+      <div class="panel-header">
+        查询结果
+        <span style="font-size:12px;color:var(--text2);font-weight:400;" id="resultCount">共 28 条记录</span>
+      </div>
+      <div class="panel-body">
+        <table>
+          <thead>
+            <tr>
+              <th>工单编号</th><th>服务商</th><th>综合评分</th><th>距离</th><th>绩效</th><th>技能</th><th>空闲</th><th>AI修正</th><th>置信度</th><th>排名</th><th>方式</th><th>派单时间</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="recordTable"></tbody>
+        </table>
+        <div class="pagination">
+          <span id="pageInfo">第 1-15 条，共 28 条</span>
+          <div class="pages">
+            <button class="active">1</button>
+            <button>2</button>
+            <button>→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modalTitle">派单详情</span>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const allRecords = [
+  {orderId:"WO-0517-001",provider:"张师傅",total:91.88,dist:93.6,distKm:3.2,perf:95.0,skill:100,avail:80,aiCorr:null,conf:0.92,rank:1,mode:"auto",time:"2026-05-17 14:30:22",matchedSkills:"水管维修,电路检修,防水处理",orders:1,maxOrders:5,completion:.98,rating:4.9,punctual:.96,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0517-002",provider:"李师傅",total:86.25,dist:88.4,distKm:5.8,perf:88.0,skill:66.7,avail:100,aiCorr:null,conf:0.85,rank:2,mode:"auto",time:"2026-05-17 13:15:08",matchedSkills:"空调维修,电路检修",orders:0,maxOrders:5,completion:.94,rating:4.7,punctual:.91,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0517-003",provider:"赵师傅",total:72.43,dist:45.0,distKm:27.5,perf:85.0,skill:100,avail:60,aiCorr:null,conf:0.62,rank:1,mode:"manual",time:"2026-05-17 11:45:33",matchedSkills:"智能锁安装,弱电布线",orders:2,maxOrders:5,completion:.91,rating:4.5,punctual:.88,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0517-004",provider:"钱师傅",total:88.15,dist:82.0,distKm:9.0,perf:91.0,skill:75.0,avail:100,aiCorr:+2.3,conf:0.91,rank:1,mode:"auto",time:"2026-05-17 10:20:15",matchedSkills:"新风安装,风管铺设",orders:0,maxOrders:5,completion:.95,rating:4.8,punctual:.93,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0517-005",provider:"孙师傅",total:79.56,dist:94.0,distKm:3.0,perf:62.0,skill:66.7,avail:60,aiCorr:-1.8,conf:0.71,rank:2,mode:"manual",time:"2026-05-17 09:55:41",matchedSkills:"燃气具维修,管道检测",orders:2,maxOrders:5,completion:.85,rating:4.1,punctual:.82,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0516-018",provider:"周师傅",total:93.21,dist:96.0,distKm:2.0,perf:94.0,skill:100,avail:80,aiCorr:null,conf:0.94,rank:1,mode:"auto",time:"2026-05-16 16:40:10",matchedSkills:"电路检修,配电箱维修",orders:1,maxOrders:5,completion:.97,rating:4.9,punctual:.95,weights:{dist:0.40,perf:0.15,skill:0.10,avail:0.35}},
+  {orderId:"WO-0516-019",provider:"吴师傅",total:68.34,dist:55.0,distKm:22.5,perf:78.0,skill:50.0,avail:40,aiCorr:null,conf:0.66,rank:1,mode:"manual",time:"2026-05-16 15:10:55",matchedSkills:"木工",orders:4,maxOrders:5,completion:.82,rating:4.2,punctual:.79,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0516-020",provider:"张师傅",total:90.45,dist:91.0,distKm:4.5,perf:95.0,skill:80.0,avail:80,aiCorr:+1.1,conf:0.89,rank:1,mode:"auto",time:"2026-05-16 14:05:37",matchedSkills:"水管维修,电路检修",orders:1,maxOrders:5,completion:.98,rating:4.9,punctual:.96,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0516-021",provider:"李师傅",total:84.67,dist:86.0,distKm:7.0,perf:88.0,skill:75.0,avail:60,aiCorr:null,conf:0.87,rank:2,mode:"auto",time:"2026-05-16 11:30:02",matchedSkills:"空调维修,制冷剂充注",orders:2,maxOrders:5,completion:.94,rating:4.7,punctual:.91,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0516-022",provider:"赵师傅",total:71.20,dist:42.0,distKm:29.0,perf:85.0,skill:100,avail:80,aiCorr:null,conf:0.65,rank:1,mode:"manual",time:"2026-05-16 09:15:48",matchedSkills:"智能锁安装,弱电布线",orders:1,maxOrders:5,completion:.91,rating:4.5,punctual:.88,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0515-010",provider:"钱师傅",total:87.92,dist:83.0,distKm:8.5,perf:91.0,skill:80.0,avail:100,aiCorr:null,conf:0.90,rank:1,mode:"auto",time:"2026-05-15 17:20:33",matchedSkills:"新风安装",orders:0,maxOrders:5,completion:.95,rating:4.8,punctual:.93,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0515-011",provider:"孙师傅",total:74.12,dist:90.0,distKm:5.0,perf:62.0,skill:50.0,avail:60,aiCorr:-0.5,conf:0.68,rank:2,mode:"manual",time:"2026-05-15 16:05:19",matchedSkills:"燃气具维修",orders:3,maxOrders:5,completion:.85,rating:4.1,punctual:.82,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0515-012",provider:"周师傅",total:91.55,dist:95.0,distKm:2.5,perf:94.0,skill:100,avail:60,aiCorr:null,conf:0.93,rank:1,mode:"auto",time:"2026-05-15 14:30:44",matchedSkills:"电路检修,配电箱维修",orders:2,maxOrders:5,completion:.97,rating:4.9,punctual:.95,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0515-013",provider:"吴师傅",total:63.89,dist:40.0,distKm:30.0,perf:78.0,skill:66.7,avail:20,aiCorr:null,conf:0.56,rank:1,mode:"manual",time:"2026-05-15 10:10:11",matchedSkills:"木工,五金安装",orders:4,maxOrders:5,completion:.82,rating:4.2,punctual:.79,weights:{dist:0.30,perf:0.30,skill:0.20,avail:0.20}},
+  {orderId:"WO-0515-014",provider:"张师傅",total:89.33,dist:92.0,distKm:4.0,perf:95.0,skill:66.7,avail:80,aiCorr:null,conf:0.88,rank:1,mode:"auto",time:"2026-05-15 08:45:55",matchedSkills:"水管维修",orders:1,maxOrders:5,completion:.98,rating:4.9,punctual:.96,weights:{dist:0.40,perf:0.15,skill:0.10,avail:0.35}},
+];
+
+function scoreClass(v){return v>=90?'score-high':(v>=70?'score-mid':'score-low');}
+
+function filterRecords(){
+  const df=document.getElementById('dateFrom').value;
+  const dt=document.getElementById('dateTo').value;
+  const on=document.getElementById('orderNo').value.toUpperCase();
+  const pn=document.getElementById('provider').value;
+  const dm=document.getElementById('dispatchMode').value;
+  return allRecords.filter(r=>{
+    const d=r.time.slice(0,10);
+    if(df&&d<df)return false;
+    if(dt&&d>dt)return false;
+    if(on&&!r.orderId.includes(on))return false;
+    if(pn&&!r.provider.includes(pn))return false;
+    if(dm&&r.mode!==dm)return false;
+    return true;
+  });
+}
+
+function renderTable(){
+  const recs=filterRecords();
+  document.getElementById('resultCount').textContent='共 '+recs.length+' 条记录';
+  document.getElementById('recordTable').innerHTML=recs.map((r,i)=>`
+    <tr onclick="showDetail(${i})" style="cursor:pointer;">
+      <td><strong>${r.orderId}</strong></td>
+      <td>${r.provider}</td>
+      <td class="score-cell ${scoreClass(r.total)}">${r.total.toFixed(1)}</td>
+      <td class="score-cell ${scoreClass(r.dist)}">${r.dist.toFixed(1)}<span style="font-size:11px;color:var(--text2);"> (${r.distKm}km)</span></td>
+      <td class="score-cell ${scoreClass(r.perf)}">${r.perf.toFixed(1)}</td>
+      <td class="score-cell ${scoreClass(r.skill)}">${r.skill.toFixed(1)}</td>
+      <td class="score-cell ${scoreClass(r.avail)}">${r.avail.toFixed(1)}</td>
+      <td>${r.aiCorr!=null?(r.aiCorr>0?'<span style="color:var(--green);">+'+r.aiCorr.toFixed(1)+'</span>':'<span style="color:var(--red);">'+r.aiCorr.toFixed(1)+'</span>'):'—'}</td>
+      <td><span class="badge ${r.conf>=0.85?'badge-green':(r.conf>=0.70?'badge-amber':'badge-blue')}">${r.conf.toFixed(2)}</span></td>
+      <td>#${r.rank}</td>
+      <td><span class="badge ${r.mode==='auto'?'badge-green':'badge-blue'}">${r.mode==='auto'?'自动':'人工'}</span></td>
+      <td style="font-size:12px;">${r.time}</td>
+      <td><button class="btn btn-sm" onclick="event.stopPropagation();showDetail(${i})">详情</button></td>
+    </tr>
+  `).join("");
+  document.getElementById('pageInfo').textContent='第 1-'+recs.length+' 条，共 '+recs.length+' 条';
+}
+
+function doSearch(){renderTable();}
+
+function showDetail(idx){
+  const recs=filterRecords();
+  const r=recs[idx];
+  if(!r)return;
+  const w=r.weights;
+  document.getElementById('modalTitle').textContent='派单详情 — '+r.orderId+' → '+r.provider;
+  document.getElementById('modalContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div>
+        <div style="font-size:18px;font-weight:700;">综合评分 ${r.total.toFixed(1)} 分</div>
+        <div style="font-size:12px;color:var(--text2);">派单方式：${r.mode==='auto'?'自动派单':'人工派单'} | 排名：#${r.rank} | AI置信度：${r.conf.toFixed(2)}</div>
+      </div>
+      <span class="badge ${r.conf>=0.85?'badge-green':'badge-amber'}" style="font-size:14px;padding:4px 14px;">${r.conf>=0.85?'自动派单':'人工审核'}</span>
+    </div>
+
+    <div class="dim-grid">
+      <div class="dim-item">
+        <div class="dim-lbl">📏 距离得分 (权重 ${w.dist.toFixed(2)})</div>
+        <div class="dim-val">${r.dist.toFixed(1)}</div>
+        <div class="dim-sub">实际距离 ${r.distKm}km / 加权 = ${(r.dist*w.dist).toFixed(1)}</div>
+      </div>
+      <div class="dim-item">
+        <div class="dim-lbl">⭐ 绩效得分 (权重 ${w.perf.toFixed(2)})</div>
+        <div class="dim-val">${r.perf.toFixed(1)}</div>
+        <div class="dim-sub">完单率 ${(r.completion*100).toFixed(0)}% · 评分 ${r.rating} · 准时率 ${(r.punctual*100).toFixed(0)}% | 加权 = ${(r.perf*w.perf).toFixed(1)}</div>
+      </div>
+      <div class="dim-item">
+        <div class="dim-lbl">🔧 技能匹配得分 (权重 ${w.skill.toFixed(2)})</div>
+        <div class="dim-val">${r.skill.toFixed(1)}</div>
+        <div class="dim-sub">匹配技能：${r.matchedSkills} | 加权 = ${(r.skill*w.skill).toFixed(1)}</div>
+      </div>
+      <div class="dim-item">
+        <div class="dim-lbl">⏳ 空闲度得分 (权重 ${w.avail.toFixed(2)})</div>
+        <div class="dim-val">${r.avail.toFixed(1)}</div>
+        <div class="dim-sub">在途 ${r.orders}/${r.maxOrders} 单 | 加权 = ${(r.avail*w.avail).toFixed(1)}</div>
+      </div>
+    </div>
+
+    ${r.aiCorr!=null?`
+    <div style="padding:14px;background:#eff6ff;border-radius:8px;margin-bottom:12px;font-size:13px;">
+      <strong>🤖 AI 修正:</strong> 修正分 <span style="color:${r.aiCorr>0?'var(--green)':'var(--red)'};font-weight:700;">${r.aiCorr>0?'+':''}${r.aiCorr.toFixed(1)}</span> | 原始评分 ${(r.total-r.aiCorr).toFixed(1)} → 修正后 ${r.total.toFixed(1)}
+    </div>`:''}
+
+    <div style="font-size:12px;color:var(--text2);padding-top:8px;border-top:1px solid var(--border);">
+      权重快照: dist=${w.dist.toFixed(2)} perf=${w.perf.toFixed(2)} skill=${w.skill.toFixed(2)} avail=${w.avail.toFixed(2)} | 派单时间: ${r.time}
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function closeModal(){document.getElementById('detailModal').classList.remove('show');}
+function exportTable(){
+  const recs=filterRecords();
+  const csv='工单编号,服务商,综合评分,距离得分,距离km,绩效,技能,空闲,AI修正,置信度,排名,方式,时间\n'+recs.map(r=>[r.orderId,r.provider,r.total,r.dist,r.distKm,r.perf,r.skill,r.avail,r.aiCorr||'',r.conf,r.rank,r.mode==='auto'?'自动':'人工',r.time].join(',')).join('\n');
+  showToast('✅ 已导出 '+recs.length+' 条记录');
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(()=>t.classList.remove('show'),2500);}
+
+document.getElementById('detailModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睿住智能天工平台 — 智能派单原型</title>
+<style>
+  :root {
+    --bg: #0f1119;
+    --surface: #1a1d2a;
+    --surface2: #222633;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text2: #9ca3b4;
+    --accent: #4f8fff;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .header-badge {
+    font-size: 11px;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .header-right { display: flex; align-items: center; gap: 16px; font-size: var(--text-sm); color: var(--text2); }
+  .header-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+  /* Tab Navigation */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 52px;
+    z-index: 99;
+  }
+  .tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: var(--text2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-family: inherit;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Tab Content */
+  .tab-content { display: none; padding: 20px 24px; }
+  .tab-content.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 15px; font-weight: 600; }
+  .card-subtitle { font-size: var(--text-xs); color: var(--text2); margin-top: 2px; }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-label { font-size: var(--text-xs); color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 28px; font-weight: 700; letter-spacing: -1px; }
+  .stat-change { font-size: var(--text-xs); }
+  .stat-change.up { color: var(--green); }
+  .stat-change.down { color: var(--red); }
+
+  /* Dashboard Grid */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dash-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dash-grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* Heatmap placeholder */
+  .heatmap-placeholder {
+    height: 260px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+  }
+  .heatmap-cell {
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+  .heatmap-cell.green { background: rgba(34,197,94,0.35); }
+  .heatmap-cell.yellow { background: rgba(245,158,11,0.45); }
+  .heatmap-cell.red { background: rgba(239,68,68,0.55); }
+  .heatmap-cell.empty { background: rgba(255,255,255,0.03); }
+
+  /* Alert List */
+  .alert-list { display: flex; flex-direction: column; gap: 10px; }
+  .alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid transparent;
+  }
+  .alert-item.red { border-left-color: var(--red); }
+  .alert-item.yellow { border-left-color: var(--yellow); }
+  .alert-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .alert-dot.red { background: var(--red); }
+  .alert-dot.yellow { background: var(--yellow); }
+  .alert-info { flex: 1; }
+  .alert-title { font-weight: 600; font-size: var(--text-sm); }
+  .alert-desc { font-size: var(--text-xs); color: var(--text2); margin-top: 2px; }
+  .alert-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .alert-badge.red { background: rgba(239,68,68,0.15); color: var(--red); }
+  .alert-badge.yellow { background: rgba(245,158,11,0.15); color: var(--yellow); }
+
+  /* Chart placeholder */
+  .chart-area {
+    height: 220px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow: hidden;
+    padding: 16px;
+  }
+  .chart-svg { width: 100%; height: 100%; }
+  .chart-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .chart-line-dashed { fill: none; stroke: var(--text2); stroke-width: 1.5; stroke-dasharray: 5,4; }
+  .chart-area-fill { fill: url(#grad); opacity: 0.15; }
+  .chart-label { font-size: 10px; fill: var(--text2); }
+  .chart-axis { stroke: var(--border); stroke-width: 0.5; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 500;
+    color: var(--text2);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .rank-badge {
+    display: inline-flex;
+    width: 22px; height: 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .rank-1 { background: rgba(245,158,11,0.2); color: var(--yellow); }
+  .rank-2 { background: rgba(156,163,180,0.15); color: var(--text2); }
+  .rank-3 { background: rgba(180,130,100,0.2); color: #b48264; }
+
+  .provider-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .score-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 60px;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s;
+  }
+  .score-bar-fill.high { background: var(--green); }
+  .score-bar-fill.mid { background: var(--yellow); }
+  .score-bar-fill.low { background: var(--red); }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tag-green { background: rgba(34,197,94,0.12); color: var(--green); }
+  .tag-yellow { background: rgba(245,158,11,0.12); color: var(--yellow); }
+  .tag-red { background: rgba(239,68,68,0.12); color: var(--red); }
+  .tag-blue { background: rgba(79,143,255,0.12); color: var(--accent); }
+
+  .btn {
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-family: inherit;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--border); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3d7be6; }
+  .btn-danger { background: transparent; border-color: var(--red); color: var(--red); }
+  .btn-danger:hover { background: rgba(239,68,68,0.1); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .btn-group { display: flex; gap: 8px; }
+
+  /* Weight Config */
+  .weight-slider-group { display: flex; flex-direction: column; gap: 14px; }
+  .weight-row { display: flex; align-items: center; gap: 12px; }
+  .weight-label { width: 60px; font-size: var(--text-sm); font-weight: 500; flex-shrink: 0; }
+  .weight-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface2);
+    outline: none;
+  }
+  .weight-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+  }
+  .weight-value {
+    width: 48px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .weight-total {
+    text-align: right;
+    font-size: var(--text-sm);
+    color: var(--text2);
+    margin-top: 4px;
+  }
+  .weight-total.error { color: var(--red); }
+
+  /* Rule list */
+  .rule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    font-size: var(--text-sm);
+  }
+  .rule-item .rule-info { display: flex; align-items: center; gap: 10px; }
+  .rule-item .rule-actions { display: flex; gap: 6px; }
+  .toggle {
+    width: 36px; height: 20px;
+    background: var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle.on::after { transform: translateX(16px); }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 520px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 24px;
+  }
+  .modal-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+  /* Section divider */
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  /* Suggestion Queue */
+  .suggestion-item {
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--red);
+    margin-bottom: 8px;
+  }
+  .suggestion-item.warn { border-left-color: var(--yellow); }
+  .suggestion-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .suggestion-title { font-weight: 600; font-size: var(--text-sm); }
+  .suggestion-body { font-size: var(--text-sm); color: var(--text2); }
+  .suggestion-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+  @media (max-width: 1200px) {
+    .dash-grid { grid-template-columns: 1fr; }
+    .dash-grid-3 { grid-template-columns: 1fr 1fr; }
+    .dash-grid-bottom { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo">睿住<span>天工</span></div>
+    <div class="header-badge">智能派单</div>
+  </div>
+  <div class="header-right">
+    <span><span class="header-dot"></span>系统运行中</span>
+    <span>2026-05-16 15:30:00</span>
+    <span>调度员：张运营</span>
+  </div>
+</div>
+
+<!-- Tab Navigation -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('dashboard')">调度大屏</button>
+  <button class="tab-btn" onclick="switchTab('dispatch')">派单候选</button>
+  <button class="tab-btn" onclick="switchTab('config')">权重配置</button>
+  <button class="tab-btn" onclick="switchTab('records')">派单记录</button>
+</div>
+
+<!-- ==================== TAB 1: 调度大屏 ==================== -->
+<div class="tab-content active" id="tab-dashboard">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">在途工单</div>
+      <div class="stat-value">156</div>
+      <div class="stat-change up">↑ 12% vs 昨日</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">在线服务商</div>
+      <div class="stat-value">89</div>
+      <div class="stat-change up">↑ 5人</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">自动派单率</div>
+      <div class="stat-value">94.2<span style="font-size:16px;color:var(--text2)">%</span></div>
+      <div class="stat-change up">↑ 2.1%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">平均派单耗时</div>
+      <div class="stat-value">4.3<span style="font-size:16px;color:var(--text2)">s</span></div>
+      <div class="stat-change down">↓ 0.8s</div>
+    </div>
+  </div>
+
+  <!-- Main grid: Heatmap + Alerts -->
+  <div class="dash-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">未来 24h 工单热力图</div>
+          <div class="card-subtitle">天河区 · 空调维修 · 点击网格查看详情</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm">空调维修</button>
+          <button class="btn btn-sm" style="background:var(--surface2)">水电维修</button>
+          <button class="btn btn-sm" style="background:var(--surface2)">木工安装</button>
+        </div>
+      </div>
+      <div class="heatmap-placeholder">
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">缺口告警</div>
+      </div>
+      <div class="alert-list">
+        <div class="alert-item red">
+          <div class="alert-dot red"></div>
+          <div class="alert-info">
+            <div class="alert-title">天河·体育中心 — 空调维修</div>
+            <div class="alert-desc">预测需求 28 单，当前能力 16 人</div>
+          </div>
+          <div class="alert-badge red">缺口 43%</div>
+        </div>
+        <div class="alert-item yellow">
+          <div class="alert-dot yellow"></div>
+          <div class="alert-info">
+            <div class="alert-title">海珠·赤岗 — 水电维修</div>
+            <div class="alert-desc">预测需求 18 单，当前能力 13 人</div>
+          </div>
+          <div class="alert-badge yellow">缺口 28%</div>
+        </div>
+        <div class="alert-item yellow">
+          <div class="alert-dot yellow"></div>
+          <div class="alert-info">
+            <div class="alert-title">番禺·市桥 — 木工安装</div>
+            <div class="alert-desc">预测需求 14 单，当前能力 11 人</div>
+          </div>
+          <div class="alert-badge yellow">缺口 22%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Row -->
+  <div class="dash-grid-3">
+    <div class="card" style="grid-column: span 2;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">预测 vs 实际趋势</div>
+          <div class="card-subtitle">天河区 · 空调维修 · 过去48h + 未来24h</div>
+        </div>
+      </div>
+      <div class="chart-area">
+        <svg class="chart-svg" viewBox="0 0 700 180">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f8fff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#4f8fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="0" y1="30" x2="700" y2="30" class="chart-axis"/>
+          <line x1="0" y1="67" x2="700" y2="67" class="chart-axis"/>
+          <line x1="0" y1="105" x2="700" y2="105" class="chart-axis"/>
+          <line x1="0" y1="142" x2="700" y2="142" class="chart-axis"/>
+          <!-- X labels -->
+          <text x="90" y="172" class="chart-label">-48h</text>
+          <text x="200" y="172" class="chart-label">-36h</text>
+          <text x="310" y="172" class="chart-label">-24h</text>
+          <text x="420" y="172" class="chart-label">-12h</text>
+          <text x="500" y="172" class="chart-label">现在</text>
+          <text x="560" y="172" class="chart-label">+6h</text>
+          <text x="620" y="172" class="chart-label">+12h</text>
+          <text x="680" y="172" class="chart-label">+18h</text>
+          <!-- Predicted line -->
+          <polyline points="0,120 30,105 60,95 90,85 120,100 150,115 180,110 210,90 240,75 270,65 300,80 330,95 360,110 390,100 420,85 450,70 480,60 510,75 540,90 570,105 600,95 630,80 660,70 690,85" class="chart-line"/>
+          <!-- Actual dashed line up to now -->
+          <polyline points="0,118 30,108 60,92 90,88 120,103 150,112 180,108 210,92 240,78 270,62 300,83 330,93 360,108 390,102 420,87 450,72 480,58 510,74" class="chart-line-dashed"/>
+          <!-- Area fill -->
+          <polygon points="0,120 30,105 60,95 90,85 120,100 150,115 180,110 210,90 240,75 270,65 300,80 330,95 360,110 390,100 420,85 450,70 480,60 510,75 540,90 570,105 600,95 630,80 660,70 690,85 690,180 0,180" class="chart-area-fill"/>
+          <!-- Now line -->
+          <line x1="500" y1="15" x2="500" y2="155" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="495" y="14" fill="#f59e0b" font-size="10" font-weight="600">现在</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">实时派单动态</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-sm);">
+        <div style="padding:8px;background:var(--surface2);border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span><span style="color:var(--green);">●</span> WO-0892 自动派单</span>
+            <span style="color:var(--text2);font-size:12px;">15:29</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:2px;">张师傅 ← 天河区水管维修 · 评分 91.9</div>
+        </div>
+        <div style="padding:8px;background:var(--surface2);border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span><span style="color:var(--green);">●</span> WO-0891 自动派单</span>
+            <span style="color:var(--text2);font-size:12px;">15:28</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:2px;">李师傅 ← 海珠区电路检修 · 评分 86.3</div>
+        </div>
+        <div style="padding:8px;background:var(--surface2);border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span><span style="color:var(--yellow);">●</span> WO-0890 人工处理</span>
+            <span style="color:var(--text2);font-size:12px;">15:25</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:2px;">置信度 0.72 不足，已转入人工调度池</div>
+        </div>
+        <div style="padding:8px;background:var(--surface2);border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span><span style="color:var(--green);">●</span> WO-0889 自动派单</span>
+            <span style="color:var(--text2);font-size:12px;">15:24</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:2px;">王师傅 ← 番禺区木工安装 · 评分 82.7</div>
+        </div>
+        <div style="padding:8px;background:var(--surface2);border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span><span style="color:var(--red);">●</span> WO-0888 转人工</span>
+            <span style="color:var(--text2);font-size:12px;">15:20</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:2px;">候选集为空，无可匹配服务商</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggestion Queue -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">调度建议队列</div>
+        <div class="card-subtitle">基于预测缺口自动生成的调度方案</div>
+      </div>
+      <button class="btn btn-primary btn-sm">全部确认</button>
+    </div>
+    <div class="dash-grid-bottom">
+      <div class="suggestion-item">
+        <div class="suggestion-header">
+          <span class="suggestion-title">ALT-001 · 天河体育中心 · 空调维修</span>
+          <span class="alert-badge red">缺口 43%</span>
+        </div>
+        <div class="suggestion-body">
+          建议从白云区同和网格调度 3 名空调维修工（李师傅 ID:1005、赵师傅 ID:1023、钱师傅 ID:1088），距离 8.5km。风险：同和网格自身缺口将升至 15%，仍可控。
+        </div>
+        <div class="suggestion-actions">
+          <button class="btn btn-primary btn-sm">确认</button>
+          <button class="btn btn-sm">忽略</button>
+        </div>
+      </div>
+      <div class="suggestion-item warn">
+        <div class="suggestion-header">
+          <span class="suggestion-title">ALT-002 · 海珠赤岗 · 水电维修</span>
+          <span class="alert-badge yellow">缺口 28%</span>
+        </div>
+        <div class="suggestion-body">
+          建议通知海珠区现有 5 名水电维修工延长服务半径至 8km。风险：延长半径可能导致响应时间 +5min。
+        </div>
+        <div class="suggestion-actions">
+          <button class="btn btn-primary btn-sm">确认</button>
+          <button class="btn btn-sm">忽略</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: 派单候选 ==================== -->
+<div class="tab-content" id="tab-dispatch">
+
+  <!-- 工单信息 -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-header">
+      <div>
+        <div class="card-title">WO-20260516-0034 · 天河区水管爆裂维修</div>
+        <div class="card-subtitle">
+          <span class="tag tag-red" style="margin-right:6px;">特急</span>
+          服务地址：天河区体育西路128号 | 所需技能：水管维修、电路检修、墙面修复
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="document.getElementById('modal-dispatch').classList.add('show')">自动派单</button>
+        <button class="btn">转人工调度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 权重快照 + 上下文 -->
+  <div class="dash-grid-bottom" style="margin-bottom:14px;">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">当前生效权重</div>
+      <div style="display:flex;gap:16px;">
+        <div style="text-align:center;flex:1;">
+          <div style="font-size:24px;font-weight:700;color:var(--accent);">40%</div>
+          <div style="font-size:12px;color:var(--text2);">距离</div>
+          <div style="font-size:10px;color:#f59e0b;">暴雨+6% 特急+4%</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-size:24px;font-weight:700;">15%</div>
+          <div style="font-size:12px;color:var(--text2);">绩效</div>
+          <div style="font-size:10px;color:#f59e0b;">暴雨-6% 特急-6%</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-size:24px;font-weight:700;">20%</div>
+          <div style="font-size:12px;color:var(--text2);">技能</div>
+          <div style="font-size:10px;color:#f59e0b;">特急+2%</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-size:24px;font-weight:700;">25%</div>
+          <div style="font-size:12px;color:var(--text2);">空闲</div>
+          <div style="font-size:10px;color:#f59e0b;">特急+5%</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text2);">
+        命中规则：R01暴雨+12%距离 | R04特急+6%距离+10%空闲
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">AI 上下文感知</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+        <div><span style="color:var(--text2);">天气：</span>暴雨黄色预警</div>
+        <div><span style="color:var(--text2);">时段：</span>工作日 15:30</div>
+        <div><span style="color:var(--text2);">区域：</span>天河区（市中心）</div>
+        <div><span style="color:var(--text2);">供需比：</span>0.7（偏紧）</div>
+        <div><span style="color:var(--text2);">候选数：</span>12 人</div>
+        <div><span style="color:var(--text2);">AI 置信度：</span><span style="color:var(--green);">0.92</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 候选列表 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Top 5 候选服务商</div>
+      <span style="font-size:12px;color:var(--text2);">共 12 位候选，展示前 5 名</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px;">排名</th>
+            <th>服务商</th>
+            <th>距离</th>
+            <th>绩效分</th>
+            <th>技能匹配</th>
+            <th>空闲度</th>
+            <th>AI修正</th>
+            <th>总分</th>
+            <th>置信度</th>
+            <th style="width:100px;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank-badge rank-1">1</span></td>
+            <td><span class="provider-avatar">张</span>张师傅</td>
+            <td>3.2km <span style="font-size:11px;color:var(--text2);">93.6分</span></td>
+            <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill high" style="width:95%;"></div></div>95.0</div></td>
+            <td><span class="tag tag-green">3/3 全匹配</span> <span style="font-size:12px;color:var(--text2);">100分</span></td>
+            <td>1单·80分</td>
+            <td><span style="color:var(--green);">+1.2</span></td>
+            <td><strong style="font-size:16px;">91.88</strong></td>
+            <td><span class="tag tag-green">0.92</span></td>
+            <td><button class="btn btn-primary btn-sm">派单</button></td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge rank-2">2</span></td>
+            <td><span class="provider-avatar" style="background:var(--purple);">李</span>李师傅</td>
+            <td>5.8km <span style="font-size:11px;color:var(--text2);">88.4分</span></td>
+            <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill high" style="width:88%;"></div></div>88.0</div></td>
+            <td><span class="tag tag-yellow">2/3 部分</span> <span style="font-size:12px;color:var(--text2);">66.7分</span></td>
+            <td>0单·100分</td>
+            <td><span style="color:var(--green);">+0.5</span></td>
+            <td><strong style="font-size:16px;">86.25</strong></td>
+            <td><span class="tag tag-green">0.85</span></td>
+            <td><button class="btn btn-sm">选择</button></td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge rank-3">3</span></td>
+            <td><span class="provider-avatar" style="background:var(--green);">王</span>王师傅</td>
+            <td>1.5km <span style="font-size:11px;color:var(--text2);">97.0分</span></td>
+            <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill mid" style="width:72%;"></div></div>72.0</div></td>
+            <td><span class="tag tag-red">1/3 最低</span> <span style="font-size:12px;color:var(--text2);">33.3分</span></td>
+            <td>3单·40分</td>
+            <td><span style="color:var(--red);">-1.8</span></td>
+            <td><strong style="font-size:16px;">65.76</strong></td>
+            <td><span class="tag tag-yellow">0.78</span></td>
+            <td><button class="btn btn-sm">选择</button></td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">4</span></td>
+            <td><span class="provider-avatar" style="background:#f59e0b;">赵</span>赵师傅</td>
+            <td>8.2km <span style="font-size:11px;color:var(--text2);">83.6分</span></td>
+            <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill high" style="width:91%;"></div></div>91.0</div></td>
+            <td><span class="tag tag-green">3/3 全匹配</span> <span style="font-size:12px;color:var(--text2);">100分</span></td>
+            <td>2单·60分</td>
+            <td>—</td>
+            <td><strong>63.52</strong></td>
+            <td><span class="tag tag-yellow">0.80</span></td>
+            <td><button class="btn btn-sm">选择</button></td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">5</span></td>
+            <td><span class="provider-avatar" style="background:#6b7280;">钱</span>钱师傅</td>
+            <td>12.5km <span style="font-size:11px;color:var(--text2);">75.0分</span></td>
+            <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill high" style="width:85%;"></div></div>85.0</div></td>
+            <td><span class="tag tag-yellow">2/3 部分</span> <span style="font-size:12px;color:var(--text2);">66.7分</span></td>
+            <td>0单·100分</td>
+            <td>—</td>
+            <td><strong>58.63</strong></td>
+            <td><span class="tag tag-green">0.86</span></td>
+            <td><button class="btn btn-sm">选择</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: 权重配置 ==================== -->
+<div class="tab-content" id="tab-config">
+  <div class="dash-grid-bottom">
+    <!-- 基础权重 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">基础权重配置</div>
+          <div class="card-subtitle">拖动滑块调整，总和需为 100%</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm">保存</button>
+          <button class="btn btn-sm">重置</button>
+        </div>
+      </div>
+      <div class="weight-slider-group">
+        <div class="weight-row">
+          <span class="weight-label">距离</span>
+          <input type="range" class="weight-slider" min="5" max="55" value="30" oninput="updateWeights(this, 0)">
+          <span class="weight-value" id="w0">30%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-label">绩效</span>
+          <input type="range" class="weight-slider" min="5" max="55" value="30" oninput="updateWeights(this, 1)">
+          <span class="weight-value" id="w1">30%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-label">技能匹配</span>
+          <input type="range" class="weight-slider" min="5" max="55" value="20" oninput="updateWeights(this, 2)">
+          <span class="weight-value" id="w2">20%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-label">空闲度</span>
+          <input type="range" class="weight-slider" min="5" max="55" value="20" oninput="updateWeights(this, 3)">
+          <span class="weight-value" id="w3">20%</span>
+        </div>
+        <div class="weight-total" id="weightTotal">合计：100%</div>
+      </div>
+    </div>
+
+    <!-- 场景规则 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">场景规则库</div>
+          <div class="card-subtitle">命中条件时自动调整权重</div>
+        </div>
+        <button class="btn btn-sm">+ 新增规则</button>
+      </div>
+      <div style="max-height:260px;overflow-y:auto;">
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            <div>
+              <div style="font-weight:500;">R01 · 暴雨/台风预警</div>
+              <div style="font-size:11px;color:var(--text2);">距离+12% 绩效-6% · 优先级1</div>
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn btn-sm">编辑</button>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            <div>
+              <div style="font-weight:500;">R04 · 工单紧急程度=特急</div>
+              <div style="font-size:11px;color:var(--text2);">距离+6% 绩效-6% 技能+4% 空闲+10% · 优先级1</div>
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn btn-sm">编辑</button>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            <div>
+              <div style="font-weight:500;">R06 · 供需比&lt;0.5（严重缺人）</div>
+              <div style="font-size:11px;color:var(--text2);">绩效+6% 空闲-12% · 优先级1</div>
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn btn-sm">编辑</button>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+            <div>
+              <div style="font-weight:500;">R09 · 新手保护（&lt;100单）</div>
+              <div style="font-size:11px;color:var(--text2);">绩效-4% 技能+10% · 优先级4</div>
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn btn-sm">编辑</button>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            <div>
+              <div style="font-weight:500;">R13 · 郊区/远郊区域</div>
+              <div style="font-size:11px;color:var(--text2);">距离-9% 绩效+6% · 优先级4</div>
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn btn-sm">编辑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 安全参数 + 权重快照 -->
+  <div class="dash-grid-bottom" style="margin-top:14px;">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">安全护栏参数</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">
+        <div>
+          <span style="color:var(--text2);">单维度下限：</span>
+          <input type="number" value="0.05" step="0.01" min="0.01" max="0.20" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;text-align:center;">
+        </div>
+        <div>
+          <span style="color:var(--text2);">单维度上限：</span>
+          <input type="number" value="0.55" step="0.01" min="0.40" max="0.80" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;text-align:center;">
+        </div>
+        <div>
+          <span style="color:var(--text2);">调节幅度上限：</span>
+          <input type="number" value="0.20" step="0.01" min="0.05" max="0.30" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;text-align:center;">
+        </div>
+        <div>
+          <span style="color:var(--text2);">变更冷却期：</span>
+          <input type="number" value="10" step="1" min="0" max="60" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;text-align:center;"> 分钟
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">当前生效配置快照</div>
+      <div style="font-size:13px;color:var(--text2);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span>更新时间</span><span style="color:var(--text);">2026-05-16 14:30</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span>操作人</span><span style="color:var(--text);">张运营</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span>AI置信度阈值</span><span style="color:var(--text);">0.85</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span>最大服务半径</span><span style="color:var(--text);">50km</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span>启用状态</span><span style="color:var(--green);">● 生效中</span>
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:14px;">
+        <button class="btn btn-sm">查看历史版本</button>
+        <button class="btn btn-danger btn-sm">回滚</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: 派单记录 ==================== -->
+<div class="tab-content" id="tab-records">
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-header">
+      <div class="card-title">派单历史记录</div>
+      <div class="btn-group">
+        <input placeholder="搜索工单号/服务商..." style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;width:200px;font-size:13px;">
+        <button class="btn btn-sm">筛选</button>
+        <button class="btn btn-sm">导出</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>工单编号</th>
+            <th>服务商</th>
+            <th>总分</th>
+            <th>距离分</th>
+            <th>绩效分</th>
+            <th>技能分</th>
+            <th>空闲分</th>
+            <th>AI修正</th>
+            <th>置信度</th>
+            <th>方式</th>
+            <th>时间</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WO-0892</td>
+            <td>张师傅</td>
+            <td><strong>91.88</strong></td>
+            <td>93.6</td>
+            <td>95.0</td>
+            <td>100.0</td>
+            <td>80.0</td>
+            <td>+1.2</td>
+            <td><span class="tag tag-green">0.92</span></td>
+            <td><span class="tag tag-blue">自动</span></td>
+            <td style="color:var(--text2);">15:29</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0892')">查看</button></td>
+          </tr>
+          <tr>
+            <td>WO-0891</td>
+            <td>李师傅</td>
+            <td><strong>86.25</strong></td>
+            <td>88.4</td>
+            <td>88.0</td>
+            <td>66.7</td>
+            <td>100.0</td>
+            <td>+0.5</td>
+            <td><span class="tag tag-green">0.85</span></td>
+            <td><span class="tag tag-blue">自动</span></td>
+            <td style="color:var(--text2);">15:28</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0891')">查看</button></td>
+          </tr>
+          <tr>
+            <td>WO-0890</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="tag tag-yellow">0.72</span></td>
+            <td><span class="tag tag-yellow">人工</span></td>
+            <td style="color:var(--text2);">15:25</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0890')">查看</button></td>
+          </tr>
+          <tr>
+            <td>WO-0889</td>
+            <td>王师傅</td>
+            <td><strong>82.70</strong></td>
+            <td>97.0</td>
+            <td>72.0</td>
+            <td>33.3</td>
+            <td>60.0</td>
+            <td>—</td>
+            <td><span class="tag tag-green">0.88</span></td>
+            <td><span class="tag tag-blue">自动</span></td>
+            <td style="color:var(--text2);">15:24</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0889')">查看</button></td>
+          </tr>
+          <tr>
+            <td>WO-0888</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="tag tag-red">无候选</span></td>
+            <td style="color:var(--text2);">15:20</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0888')">查看</button></td>
+          </tr>
+          <tr>
+            <td>WO-0887</td>
+            <td>赵师傅</td>
+            <td><strong>88.42</strong></td>
+            <td>85.0</td>
+            <td>91.0</td>
+            <td>100.0</td>
+            <td>80.0</td>
+            <td>+0.8</td>
+            <td><span class="tag tag-green">0.90</span></td>
+            <td><span class="tag tag-blue">自动</span></td>
+            <td style="color:var(--text2);">15:18</td>
+            <td><button class="btn btn-sm" onclick="openDetail('WO-0887')">查看</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: 自动派单结果 ==================== -->
+<div class="modal-overlay" id="modal-dispatch">
+  <div class="modal">
+    <div class="modal-title">派单结果</div>
+    <div style="text-align:center;padding:16px 0;">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(34,197,94,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="font-size:18px;font-weight:600;margin-bottom:4px;">派单成功</div>
+      <div style="color:var(--text2);font-size:13px;">工单 WO-20260516-0034 已自动派给张师傅</div>
+    </div>
+    <div style="background:var(--surface2);border-radius:8px;padding:14px;margin:12px 0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+        <div><span style="color:var(--text2);">派单ID：</span>DP-0678</div>
+        <div><span style="color:var(--text2);">综合评分：</span><strong>91.88</strong></div>
+        <div><span style="color:var(--text2);">距离得分：</span>93.6（3.2km）</div>
+        <div><span style="color:var(--text2);">绩效得分：</span>95.0</div>
+        <div><span style="color:var(--text2);">技能得分：</span>100.0（3/3全匹配）</div>
+        <div><span style="color:var(--text2);">空闲得分：</span>80.0（1单在途）</div>
+        <div><span style="color:var(--text2);">AI置信度：</span><span style="color:var(--green);">0.92</span></div>
+        <div><span style="color:var(--text2);">派单方式：</span>自动派单</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text2);padding:8px 12px;background:rgba(79,143,255,0.06);border-radius:6px;margin-bottom:8px;">
+      <strong style="color:var(--accent);">AI 派单理由：</strong>
+      张师傅距客户3.2km，历史水管类完单率98%，当前空闲（1单在途），技能全匹配（水管维修/电路检修/墙面修复），推荐分91.9
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="document.getElementById('modal-dispatch').classList.remove('show')">关闭</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-dispatch').classList.remove('show')">确认派单</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: 派单详情 ==================== -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal">
+    <div class="modal-title" id="detail-title">派单详情 — WO-0892</div>
+    <div style="background:var(--surface2);border-radius:8px;padding:14px;margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;" id="detail-body">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--text2);">
+      <strong>评分明细 JSON：</strong>
+      <pre style="background:var(--surface2);padding:10px;border-radius:6px;margin-top:6px;overflow-x:auto;font-size:11px;color:var(--text);">{
+  "distanceScore": 93.60, "distanceKm": 3.2,
+  "performanceScore": 95.00, "skillScore": 100.00,
+  "matchedSkills": ["水管维修","电路检修","墙面修复"],
+  "availabilityScore": 80.00, "aiCorrection": 1.2,
+  "confidence": 0.92, "weights": {"distance":0.40,"performance":0.15,"skill":0.20,"availability":0.25},
+  "rulesMatched": ["R01暴雨","R04特急"]
+}</pre>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="document.getElementById('modal-detail').classList.remove('show')">关闭</button>
+      <button class="btn btn-danger btn-sm">标记作废</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Heatmap generation
+  (function() {
+    const grid = document.getElementById('heatmapGrid');
+    if (!grid) return;
+    const cells = [
+      'green','green','yellow','yellow','green','green','green','green',
+      'green','yellow','yellow','yellow','green','yellow','green','green',
+      'yellow','yellow','red','red','yellow','yellow','green','yellow',
+      'green','yellow','red','red','yellow','green','green','green',
+      'green','green','yellow','yellow','green','green','yellow','green',
+      'green','green','green','green','green','yellow','yellow','green',
+    ];
+    cells.forEach(c => {
+      const cell = document.createElement('div');
+      cell.className = 'heatmap-cell ' + c;
+      grid.appendChild(cell);
+    });
+  })();
+
+  // Tab switching
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+    document.getElementById('tab-' + tabName).classList.add('active');
+  }
+
+  // Weight sliders
+  const sliders = document.querySelectorAll('.weight-slider');
+  const weightValues = ['w0','w1','w2','w3'];
+  function updateWeights(slider, index) {
+    document.getElementById(weightValues[index]).textContent = slider.value + '%';
+    let total = 0;
+    sliders.forEach(s => total += parseInt(s.value));
+    const totalEl = document.getElementById('weightTotal');
+    totalEl.textContent = '合计：' + total + '%';
+    totalEl.className = 'weight-total' + (total !== 100 ? ' error' : '');
+  }
+
+  // Detail modal
+  function openDetail(orderNo) {
+    document.getElementById('detail-title').textContent = '派单详情 — ' + orderNo;
+    const body = document.getElementById('detail-body');
+    const data = {
+      'WO-0892': '<div><span style="color:var(--text2);">服务商：</span>张师傅</div><div><span style="color:var(--text2);">总分：</span><strong>91.88</strong></div><div><span style="color:var(--text2);">距离：</span>3.2km / 93.6分</div><div><span style="color:var(--text2);">绩效：</span>95.0分</div><div><span style="color:var(--text2);">技能：</span>3/3全匹配 / 100分</div><div><span style="color:var(--text2);">空闲：</span>1单在途 / 80分</div><div><span style="color:var(--text2);">AI修正：</span>+1.2</div><div><span style="color:var(--text2);">置信度：</span>0.92 · 自动派单</div>',
+      'WO-0891': '<div><span style="color:var(--text2);">服务商：</span>李师傅</div><div><span style="color:var(--text2);">总分：</span><strong>86.25</strong></div><div><span style="color:var(--text2);">距离：</span>5.8km / 88.4分</div><div><span style="color:var(--text2);">绩效：</span>88.0分</div><div><span style="color:var(--text2);">技能：</span>2/3部分匹配 / 66.7分</div><div><span style="color:var(--text2);">空闲：</span>0单在途 / 100分</div><div><span style="color:var(--text2);">AI修正：</span>+0.5</div><div><span style="color:var(--text2);">置信度：</span>0.85 · 自动派单</div>',
+      'WO-0890': '<div><span style="color:var(--text2);">状态：</span>置信度不足(0.72)，转人工审核</div><div><span style="color:var(--text2);">Top候选：</span>王师傅(65.76) / 赵师傅(63.52)</div><div><span style="color:var(--text2);">原因：</span>无服务商技能全匹配，AI无法确定最优</div>',
+      'WO-0889': '<div><span style="color:var(--text2);">服务商：</span>王师傅</div><div><span style="color:var(--text2);">总分：</span><strong>82.70</strong></div><div><span style="color:var(--text2);">距离：</span>1.5km / 97.0分</div><div><span style="color:var(--text2);">绩效：</span>72.0分</div><div><span style="color:var(--text2);">技能：</span>1/3最低匹配 / 33.3分</div><div><span style="color:var(--text2);">空闲：</span>3单在途 / 40分</div><div><span style="color:var(--text2);">置信度：</span>0.88 · 自动派单</div>',
+      'WO-0888': '<div><span style="color:var(--text2);">状态：</span>候选集为空</div><div><span style="color:var(--text2);">原因：</span>所需技能"智能家居调试"无匹配服务商</div><div><span style="color:var(--text2);">处理：</span>已转入人工调度池，需运营手动搜索或扩展技能匹配范围</div>',
+      'WO-0887': '<div><span style="color:var(--text2);">服务商：</span>赵师傅</div><div><span style="color:var(--text2);">总分：</span><strong>88.42</strong></div><div><span style="color:var(--text2);">距离：</span>6.8km / 85.0分</div><div><span style="color:var(--text2);">绩效：</span>91.0分</div><div><span style="color:var(--text2);">技能：</span>3/3全匹配 / 100分</div><div><span style="color:var(--text2);">空闲：</span>1单在途 / 80分</div><div><span style="color:var(--text2);">AI修正：</span>+0.8</div><div><span style="color:var(--text2);">置信度：</span>0.90 · 自动派单</div>',
+    };
+    body.innerHTML = data[orderNo] || '<div>暂无详情数据</div>';
+    document.getElementById('modal-detail').classList.add('show');
+  }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+  });
+</script>
+
+</body>
+</html>
