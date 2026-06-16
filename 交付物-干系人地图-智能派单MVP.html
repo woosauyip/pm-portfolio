@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>干系人地图与沟通计划 — 天工智能派单 MVP</title>
+<style>
+:root {
+  --primary: #1890FF; --success: #52C41A; --warning: #FAAD14; --error: #FF4D4F;
+  --bg: #f5f7fa; --card-bg: #fff; --text: #262626; --text-secondary: #595959;
+  --border: #e8e8e8; --radius: 8px; --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+.container { max-width:1100px; margin:0 auto; padding:24px 20px; }
+.cover { background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color:#fff; border-radius:12px; padding:48px 40px; margin-bottom:32px; text-align:center; }
+.cover h1 { font-size:32px; margin-bottom:12px; letter-spacing:2px; }
+.cover .meta { display:flex; justify-content:center; gap:32px; margin-top:24px; flex-wrap:wrap; }
+.cover .meta-item { text-align:center; }
+.cover .meta-item .label { font-size:12px; opacity:.7; }
+.cover .meta-item .value { font-size:16px; margin-top:4px; font-weight:600; }
+.cover .badge { display:inline-block; background:var(--error); color:#fff; padding:4px 16px; border-radius:20px; font-size:13px; margin:0 6px; }
+.toc { background:var(--card-bg); border-radius:var(--radius); padding:32px; margin-bottom:32px; box-shadow:var(--shadow); }
+.toc h2 { font-size:20px; margin-bottom:20px; color:var(--primary); border-bottom:2px solid var(--primary); padding-bottom:8px; display:inline-block; }
+.toc ol { columns:2; column-gap:40px; padding-left:20px; }
+.toc li { margin-bottom:8px; break-inside:avoid; }
+.toc a { color:var(--text); text-decoration:none; font-size:14px; }
+.toc a:hover { color:var(--primary); }
+.section { background:var(--card-bg); border-radius:var(--radius); padding:40px; margin-bottom:24px; box-shadow:var(--shadow); }
+.section h2 { font-size:24px; margin-bottom:24px; color:#1a1a2e; border-left:4px solid var(--primary); padding-left:16px; }
+.section h3 { font-size:18px; margin:28px 0 16px; color:#333; }
+.section h4 { font-size:15px; margin:20px 0 12px; color:#555; }
+.section h5 { font-size:14px; margin:16px 0 10px; color:#666; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+th { background:#fafafa; font-weight:600; text-align:left; padding:10px 12px; border:1px solid var(--border); white-space:nowrap; }
+td { padding:10px 12px; border:1px solid var(--border); vertical-align:top; }
+tr:hover td { background:#f5f8ff; }
+.tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; }
+.callout { border-radius:6px; padding:16px 20px; margin:16px 0; font-size:14px; }
+.callout-tip { background:#e6f7ff; border-left:4px solid var(--primary); }
+.callout-warn { background:#fff7e6; border-left:4px solid var(--warning); }
+.callout-danger { background:#fff1f0; border-left:4px solid var(--error); }
+.callout-success { background:#f6ffed; border-left:4px solid var(--success); }
+.callout-method { background:#f9f0ff; border-left:4px solid #722ed1; }
+.mermaid { background:#fafbfc; border-radius:8px; padding:20px; margin:16px 0; text-align:center; overflow-x:auto; }
+code { background:#f5f5f5; padding:2px 6px; border-radius:3px; font-size:13px; color:#d63384; }
+pre { background:#1a1a2e; color:#e0e0e0; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.6; }
+pre code { background:transparent; color:inherit; padding:0; }
+.priority-high { color:var(--error); font-weight:700; }
+.priority-mid { color:var(--warning); font-weight:700; }
+ol, ul { padding-left:24px; margin:8px 0; }
+li { margin:4px 0; }
+a { color:var(--primary); }
+hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
+.empty { text-align:center; color:var(--text-secondary); padding:40px; font-size:16px; }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- COVER -->
+<div class="cover">
+  <h1>干系人地图与沟通计划</h1>
+  <p style="font-size:16px;opacity:.85;margin-bottom:8px;">交付物 4/4 · 智能派单 MVP</p>
+  <div style="margin:12px 0;"><span class="badge">企业自研系统</span> <span class="badge">RACI</span></div>
+  <div class="meta">
+    <div class="meta-item"><div class="label">项目</div><div class="value">天工智能派单 MVP</div></div>
+    <div class="meta-item"><div class="label">公司</div><div class="value">睿住智能</div></div>
+    <div class="meta-item"><div class="label">日期</div><div class="value">2026-06-16</div></div>
+    <div class="meta-item"><div class="label">章节</div><div class="value">5 节</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#ch-一-干系人网格">一、干系人网格</a></li>
+    <li><a href="#ch-二-沟通计划">二、沟通计划</a></li>
+    <li><a href="#ch-三-潜在冲突与应对">三、潜在冲突与应对</a></li>
+    <li><a href="#ch-四-升级路径">四、升级路径</a></li>
+    <li><a href="#ch-五-RACI-矩阵">五、RACI 矩阵</a></li>
+  </ol>
+</div>
+
+<!-- SECTIONS -->
+<div class="section" id="ch-一-干系人网格">
+<h2>一、干系人网格</h2>
+<h3>权力 × 利益矩阵</h3>
+<pre><code>                        HIGH INTEREST
+                             │
+        KEEP SATISFIED       │        MANAGE CLOSELY
+        (高权力, 低利益)       │        (高权力, 高利益)
+                             │
+        管理层 ───────────────┼──────────────── 平台运营负责人
+        技术负责人            │                产品经理
+        服务商管理部          │                后端开发团队
+                             │
+       ──────────────────────┼──────────────────────────
+                             │
+        MONITOR              │        KEEP INFORMED
+        (低权力, 低利益)       │        (低权力, 高利益)
+                             │
+        品牌方                │                平台调度员 ⭐
+        财务部                │                服务商网点负责人
+        即刻学堂团队          │                工程师
+                             │
+                        LOW INTEREST</code></pre>
+<h3>干系人详情</h3>
+<table><tr><th>干系人</th><th>角色</th><th>权力</th><th>利益</th><th>象限</th><th>立场</th><th>核心关切</th></tr>
+<tr><td><strong>平台运营负责人</strong></td><td>需求方 + 决策者</td><td>高</td><td>高</td><td>紧密管理</td><td>🟢 支持</td><td>ROI、派单效率提升、团队人效</td></tr>
+<tr><td><strong>产品经理</strong></td><td>PRD 作者 + 项目推动者</td><td>高</td><td>高</td><td>紧密管理</td><td>🟢 支持</td><td>采纳率达标、项目按时交付</td></tr>
+<tr><td><strong>后端开发团队</strong></td><td>四维引擎开发</td><td>高</td><td>高</td><td>紧密管理</td><td>🟡 中立</td><td>算法复杂度可控、数据源可靠、接口性能</td></tr>
+<tr><td><strong>平台调度员</strong></td><td>日常使用者</td><td>低</td><td>高</td><td>保持知情</td><td>🟡 中立偏怀疑</td><td>推荐结果是否可信、会不会被系统取代</td></tr>
+<tr><td><strong>服务商网点负责人</strong></td><td>APP 端改派使用者</td><td>低</td><td>高</td><td>保持知情</td><td>🟡 中立</td><td>转派效率是否真的有提升</td></tr>
+<tr><td><strong>工程师</strong></td><td>派单结果接收方</td><td>低</td><td>高</td><td>保持知情</td><td>🔴 潜在抵触</td><td>派单是否公平、会不会被系统边缘化</td></tr>
+<tr><td><strong>管理层</strong></td><td>资源审批 + 战略方向</td><td>高</td><td>低</td><td>保持满意</td><td>🟢 支持</td><td>投入产出、对其他模块的带动效应</td></tr>
+<tr><td><strong>技术负责人</strong></td><td>技术方案评审</td><td>高</td><td>低</td><td>保持满意</td><td>🟡 中立</td><td>架构合理性、与现有系统兼容性</td></tr>
+<tr><td><strong>服务商管理部</strong></td><td>服务商关系维护</td><td>高</td><td>低</td><td>保持满意</td><td>🟡 中立</td><td>服务商投诉量、派单争议</td></tr>
+<tr><td><strong>品牌方</strong></td><td>工单发起方</td><td>低</td><td>低</td><td>监控</td><td>🟢 无感</td><td>服务时效是否提升（间接影响）</td></tr>
+<tr><td><strong>财务部</strong></td><td>费用结算</td><td>低</td><td>低</td><td>监控</td><td>🟢 无感</td><td>跨区远程费（本期不涉及）</td></tr>
+<tr><td><strong>即刻学堂团队</strong></td><td>考培数据提供方</td><td>低</td><td>低</td><td>监控</td><td>🟡 中立</td><td>数据同步 SLA 是否增加负担</td></tr>
+</table>
+<hr>
+</div>
+
+<div class="section" id="ch-二-沟通计划">
+<h2>二、沟通计划</h2>
+<h3>紧密管理（高权力 × 高利益）</h3>
+<table><tr><th>干系人</th><th>渠道</th><th>频率</th><th>内容</th><th>负责人</th></tr>
+<tr><td><strong>平台运营负责人</strong></td><td>1v1 周会 + 企业微信群</td><td>每周</td><td>① 试点采纳率和改派率周报 ② 调度员反馈摘要 ③ 下一周决策点（如阈值调整）</td><td>产品经理</td></tr>
+<tr><td><strong>后端开发团队</strong></td><td>每日站会 + 技术评审会</td><td>每日/按需</td><td>① 四维计算逻辑和边界 case 对齐 ② 接口联调进度 ③ 数据源接入问题</td><td>产品经理 + 技术负责人</td></tr>
+<tr><td><strong>产品经理</strong></td><td>（本人）</td><td>—</td><td>统筹所有沟通</td><td>—</td></tr>
+</table>
+<h3>保持满意（高权力 × 低利益）</h3>
+<table><tr><th>干系人</th><th>渠道</th><th>频率</th><th>内容</th><th>负责人</th></tr>
+<tr><td><strong>管理层</strong></td><td>月度汇报 + 企业微信简报</td><td>每月</td><td>① 项目里程碑进度 ② 核心指标（采纳率/改派率/自动覆盖率） ③ 下一阶段资源需求</td><td>产品经理</td></tr>
+<tr><td><strong>技术负责人</strong></td><td>技术评审会 + 即时通讯</td><td>关键节点</td><td>① 技术方案评审（开发前） ② 性能测试结果（上线前） ③ 重大技术风险升级</td><td>后端开发负责人</td></tr>
+<tr><td><strong>服务商管理部</strong></td><td>邮件简报 + 季度沟通会</td><td>试点前后各一次</td><td>① 试点前：派单逻辑说明、对服务商的影响 ② 试点后：服务商反馈汇总、投诉量变化</td><td>产品经理</td></tr>
+</table>
+<h3>保持知情（低权力 × 高利益）</h3>
+<table><tr><th>干系人</th><th>渠道</th><th>频率</th><th>内容</th><th>负责人</th></tr>
+<tr><td><strong>平台调度员</strong></td><td>试点前培训 + 每周反馈会 + 操作手册</td><td>试点期每周，推广后每月</td><td>① 培训：推荐列表操作、得分解读、手动回退 ② 反馈会：听听他们对推荐结果的评价 ③手册：常见问题 FAQ</td><td>产品经理 + 试点区域调度主管</td></tr>
+<tr><td><strong>服务商网点负责人</strong></td><td>APP 内指引 + 线上培训</td><td>试点前 1 天 + 上线后按需</td><td>① APP 改派推荐操作说明 ② 推荐分数的含义解读</td><td>产品经理</td></tr>
+<tr><td><strong>工程师</strong></td><td>APP 推送通知</td><td>试点当天</td><td>① 告知派单方式升级，接单体验不变 ② 派单结果可查看得分依据（透明度）</td><td>服务商管理部</td></tr>
+</table>
+<h3>监控（低权力 × 低利益）</h3>
+<table><tr><th>干系人</th><th>渠道</th><th>频率</th><th>内容</th></tr>
+<tr><td><strong>品牌方</strong></td><td>不主动沟通</td><td>—</td><td>仅在其主动询问服务时效变化时提供简要说明</td></tr>
+<tr><td><strong>财务部</strong></td><td>不主动沟通</td><td>—</td><td>本期不涉及费用逻辑变更</td></tr>
+<tr><td><strong>即刻学堂团队</strong></td><td>按合同 SLA 对接</td><td>按需</td><td>仅当考培数据同步出现延迟或异常时触发沟通</td></tr>
+</table>
+<hr>
+</div>
+
+<div class="section" id="ch-三-潜在冲突与应对">
+<h2>三、潜在冲突与应对</h2>
+<h3>冲突 1：调度员 vs 系统 —— "机器会不会取代我？"</h3>
+<table><tr><th>冲突方</th><th>立场</th></tr>
+<tr><td>平台调度员</td><td>"系统推荐如果越来越准，我是不是就没事干了？公司会不会裁人？"</td></tr>
+<tr><td>管理层</td><td>"这个项目的人效目标是提升 80%——同等工单量下可以少用调度人力。"</td></tr>
+</table>
+<p><strong>冲突本质</strong>：效率提升 ≈ 人力需求减少。调度员的利益与管理层的利益直接冲突。</p>
+<p><strong>缓解策略</strong>：</p>
+<ol>
+<li>试点期定位为"辅助工具"，强调"让系统处理重复判断，人专注异常和复杂场景"</li>
+<li>与管理层对齐：短期内（P1-P2）的目标是"同等人力处理更多工单"（业务增长消化效率红利），而非"相同工单量裁人"</li>
+<li>为调度员设计上升路径——从"逐单操盘手"升级为"异常处理专家 + 策略调优者"</li>
+<li>在培训中强调"系统推荐只是参考，最终决策权在您手里"</li>
+</ol>
+<hr>
+<h3>冲突 2：高绩效工程师 vs 低绩效工程师 —— "富者愈富"</h3>
+<table><tr><th>冲突方</th><th>立场</th></tr>
+<tr><td>高绩效工程师</td><td>"系统给我更多单，我收入增加，这很好。"</td></tr>
+<tr><td>低绩效工程师</td><td>"系统一直不给我单，我怎么有机会证明自己？绩效分永远上不去。"</td></tr>
+</table>
+<p><strong>冲突本质</strong>：绩效维度天然产生"马太效应"——分高的接单多、数据更稳定；分低的接单少、没机会翻身。</p>
+<p><strong>缓解策略</strong>：</p>
+<ol>
+<li>新工程师冷启动保护（取中位数绩效分）已在设计中</li>
+<li>空闲度 20% 权重天然抑制过载——高分工程师一旦负载升高，空闲分下降，综合分被拉低</li>
+<li>P2 异常检测（Tiger-6）监控派单集中度，触发马太效应告警</li>
+<li>建议 P2 引入"最低保障派单"机制——连续 7 天接单低于区域中位数的工程师，在同等条件下优先推荐</li>
+</ol>
+<hr>
+<h3>冲突 3：试点区域 vs 非试点区域 —— "为什么他们先用？"</h3>
+<table><tr><th>冲突方</th><th>立场</th></tr>
+<tr><td>试点区域调度员</td><td>"我们成了小白鼠，多干活（参与反馈会）但没多得。"</td></tr>
+<tr><td>非试点区域调度员</td><td>"他们用上高科技了，我们还手工干，不公平。"</td></tr>
+</table>
+<p><strong>缓解策略</strong>：</p>
+<ol>
+<li>试点期间为参与反馈会的调度员提供加班餐补或调休</li>
+<li>试点调度员参与权重偏好调研，让他们觉得"这个系统是我们一起设计的"</li>
+<li>试点成功后，首批推广区域的培训由试点调度员担任讲师（赋予荣誉感）</li>
+<li>明确时间线——"试点 4 周后扩大到 50% 区域"</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-四-升级路径">
+<h2>四、升级路径</h2>
+<p>当产品经理无法推动决策时，按以下顺序升级：</p>
+<pre><code>产品经理（日常决策）
+    │
+    ├── 资源不足/排期冲突 ──→ 平台运营负责人（协调业务优先级）
+    │
+    ├── 技术方案争议 ──→ 技术负责人（技术评审）
+    │
+    ├── 数据源/跨部门协作阻塞 ──→ 平台运营负责人 → 管理层（跨部门协调）
+    │
+    └── 重大范围变更/项目暂停 ──→ 管理层（战略决策）</code></pre>
+<hr>
+</div>
+
+<div class="section" id="ch-五-RACI-矩阵">
+<h2>五、RACI 矩阵</h2>
+<table><tr><th>决策/活动</th><th>R 执行</th><th>A 审批</th><th>C 咨询</th><th>I 知情</th></tr>
+<tr><td>四维权重配比决策</td><td>产品经理</td><td>平台运营负责人</td><td>资深调度员</td><td>后端开发</td></tr>
+<tr><td>自动派单阈值设定</td><td>产品经理</td><td>平台运营负责人</td><td>后端开发</td><td>调度员</td></tr>
+<tr><td>试点区域选择</td><td>产品经理</td><td>平台运营负责人</td><td>服务商管理部</td><td>管理层</td></tr>
+<tr><td>技术方案评审</td><td>后端开发负责人</td><td>技术负责人</td><td>产品经理</td><td>—</td></tr>
+<tr><td>数据源对接（考培/回访）</td><td>后端开发</td><td>技术负责人</td><td>即刻学堂团队</td><td>产品经理</td></tr>
+<tr><td>调度员培训</td><td>产品经理</td><td>平台运营负责人</td><td>试点调度主管</td><td>全体调度员</td></tr>
+<tr><td>服务商 APP 培训</td><td>产品经理</td><td>服务商管理部</td><td>—</td><td>服务商负责人</td></tr>
+<tr><td>试点期反馈收集</td><td>试点调度主管</td><td>产品经理</td><td>调度员</td><td>平台运营负责人</td></tr>
+<tr><td>全面推广决策</td><td>产品经理</td><td>管理层</td><td>平台运营负责人</td><td>全体干系人</td></tr>
+<tr><td>回滚决策</td><td>平台运营负责人</td><td>管理层</td><td>产品经理</td><td>调度员 + 开发</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户故事 — 天工智能派单 MVP</title>
+<style>
+:root {
+  --primary: #1890FF; --success: #52C41A; --warning: #FAAD14; --error: #FF4D4F;
+  --bg: #f5f7fa; --card-bg: #fff; --text: #262626; --text-secondary: #595959;
+  --border: #e8e8e8; --radius: 8px; --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+.container { max-width:1100px; margin:0 auto; padding:24px 20px; }
+.cover { background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color:#fff; border-radius:12px; padding:48px 40px; margin-bottom:32px; text-align:center; }
+.cover h1 { font-size:32px; margin-bottom:12px; letter-spacing:2px; }
+.cover .meta { display:flex; justify-content:center; gap:32px; margin-top:24px; flex-wrap:wrap; }
+.cover .meta-item { text-align:center; }
+.cover .meta-item .label { font-size:12px; opacity:.7; }
+.cover .meta-item .value { font-size:16px; margin-top:4px; font-weight:600; }
+.cover .badge { display:inline-block; background:var(--error); color:#fff; padding:4px 16px; border-radius:20px; font-size:13px; margin:0 6px; }
+.toc { background:var(--card-bg); border-radius:var(--radius); padding:32px; margin-bottom:32px; box-shadow:var(--shadow); }
+.toc h2 { font-size:20px; margin-bottom:20px; color:var(--primary); border-bottom:2px solid var(--primary); padding-bottom:8px; display:inline-block; }
+.toc ol { columns:2; column-gap:40px; padding-left:20px; }
+.toc li { margin-bottom:8px; break-inside:avoid; }
+.toc a { color:var(--text); text-decoration:none; font-size:14px; }
+.toc a:hover { color:var(--primary); }
+.section { background:var(--card-bg); border-radius:var(--radius); padding:40px; margin-bottom:24px; box-shadow:var(--shadow); }
+.section h2 { font-size:24px; margin-bottom:24px; color:#1a1a2e; border-left:4px solid var(--primary); padding-left:16px; }
+.section h3 { font-size:18px; margin:28px 0 16px; color:#333; }
+.section h4 { font-size:15px; margin:20px 0 12px; color:#555; }
+.section h5 { font-size:14px; margin:16px 0 10px; color:#666; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+th { background:#fafafa; font-weight:600; text-align:left; padding:10px 12px; border:1px solid var(--border); white-space:nowrap; }
+td { padding:10px 12px; border:1px solid var(--border); vertical-align:top; }
+tr:hover td { background:#f5f8ff; }
+.tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; }
+.callout { border-radius:6px; padding:16px 20px; margin:16px 0; font-size:14px; }
+.callout-tip { background:#e6f7ff; border-left:4px solid var(--primary); }
+.callout-warn { background:#fff7e6; border-left:4px solid var(--warning); }
+.callout-danger { background:#fff1f0; border-left:4px solid var(--error); }
+.callout-success { background:#f6ffed; border-left:4px solid var(--success); }
+.callout-method { background:#f9f0ff; border-left:4px solid #722ed1; }
+.mermaid { background:#fafbfc; border-radius:8px; padding:20px; margin:16px 0; text-align:center; overflow-x:auto; }
+code { background:#f5f5f5; padding:2px 6px; border-radius:3px; font-size:13px; color:#d63384; }
+pre { background:#1a1a2e; color:#e0e0e0; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.6; }
+pre code { background:transparent; color:inherit; padding:0; }
+.priority-high { color:var(--error); font-weight:700; }
+.priority-mid { color:var(--warning); font-weight:700; }
+ol, ul { padding-left:24px; margin:8px 0; }
+li { margin:4px 0; }
+a { color:var(--primary); }
+hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
+.empty { text-align:center; color:var(--text-secondary); padding:40px; font-size:16px; }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- COVER -->
+<div class="cover">
+  <h1>用户故事</h1>
+  <p style="font-size:16px;opacity:.85;margin-bottom:8px;">交付物 1/4 · 智能派单 MVP</p>
+  <div style="margin:12px 0;"><span class="badge">企业自研系统</span> <span class="badge">13条故事</span></div>
+  <div class="meta">
+    <div class="meta-item"><div class="label">项目</div><div class="value">天工智能派单 MVP</div></div>
+    <div class="meta-item"><div class="label">公司</div><div class="value">睿住智能</div></div>
+    <div class="meta-item"><div class="label">日期</div><div class="value">2026-06-16</div></div>
+    <div class="meta-item"><div class="label">章节</div><div class="value">14 节</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#ch-故事概览">故事概览</a></li>
+    <li><a href="#ch-US-01-工单进入待指派时自动计算四维评分">US-01：工单进入待指派时自动计算四维评分</a></li>
+    <li><a href="#ch-US-02-新工程师冷启动保护">US-02：新工程师冷启动保护</a></li>
+    <li><a href="#ch-US-03-待指派列表展示推荐工程师">US-03：待指派列表展示推荐工程师</a></li>
+    <li><a href="#ch-US-04-指派弹窗-Top5-推荐卡片视图">US-04：指派弹窗 Top5 推荐卡片视图</a></li>
+    <li><a href="#ch-US-05-得分分解弹窗">US-05：得分分解弹窗</a></li>
+    <li><a href="#ch-US-06-采纳推荐一键派单">US-06：采纳推荐一键派单</a></li>
+    <li><a href="#ch-US-07-高分自动派单-双门控">US-07：高分自动派单（双门控）</a></li>
+    <li><a href="#ch-US-08-自动派单频次保护">US-08：自动派单频次保护</a></li>
+    <li><a href="#ch-US-09-平台管理员配置自动派单阈值">US-09：平台管理员配置自动派单阈值</a></li>
+    <li><a href="#ch-US-10-改派智能推荐">US-10：改派智能推荐</a></li>
+    <li><a href="#ch-US-11-服务商-APP-端转派推荐">US-11：服务商 APP 端转派推荐</a></li>
+    <li><a href="#ch-US-12-四维计算异常时降级为手工派单">US-12：四维计算异常时降级为手工派单</a></li>
+    <li><a href="#ch-US-13-派单并发冲突与边界异常处理">US-13：派单并发冲突与边界异常处理</a></li>
+  </ol>
+</div>
+
+<!-- SECTIONS -->
+<div class="section" id="ch-故事概览">
+<h2>故事概览</h2>
+<table><tr><th>序号</th><th>故事名称</th><th>角色</th><th>所属模块</th><th>规模</th></tr>
+<tr><td>US-01</td><td>工单进入待指派时自动计算四维评分</td><td>平台调度员</td><td>四维计算引擎</td><td>L</td></tr>
+<tr><td>US-02</td><td>新工程师冷启动保护</td><td>系统</td><td>四维计算引擎</td><td>S</td></tr>
+<tr><td>US-03</td><td>待指派列表展示推荐工程师</td><td>平台调度员</td><td>智能推荐列表</td><td>M</td></tr>
+<tr><td>US-04</td><td>指派弹窗 Top5 推荐卡片视图</td><td>平台调度员</td><td>智能推荐列表</td><td>L</td></tr>
+<tr><td>US-05</td><td>得分分解弹窗</td><td>平台调度员</td><td>智能推荐列表</td><td>M</td></tr>
+<tr><td>US-06</td><td>采纳推荐一键派单</td><td>平台调度员</td><td>智能推荐列表</td><td>M</td></tr>
+<tr><td>US-07</td><td>高分自动派单（双门控）</td><td>平台调度员</td><td>条件自动派单</td><td>L</td></tr>
+<tr><td>US-08</td><td>自动派单频次保护</td><td>系统</td><td>条件自动派单</td><td>S</td></tr>
+<tr><td>US-09</td><td>平台管理员配置自动派单阈值</td><td>平台管理员</td><td>条件自动派单</td><td>M</td></tr>
+<tr><td>US-10</td><td>改派智能推荐</td><td>平台调度员</td><td>改派推荐</td><td>M</td></tr>
+<tr><td>US-11</td><td>服务商 APP 端转派推荐</td><td>服务商负责人</td><td>改派推荐</td><td>M</td></tr>
+<tr><td>US-12</td><td>四维计算异常时降级为手工派单</td><td>平台调度员</td><td>异常兜底</td><td>M</td></tr>
+<tr><td>US-13</td><td>派单并发冲突与边界异常处理</td><td>平台调度员</td><td>异常兜底</td><td>M</td></tr>
+</table>
+<hr>
+</div>
+
+<div class="section" id="ch-US-01-工单进入待指派时自动计算四维评分">
+<h2>US-01：工单进入待指派时自动计算四维评分</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 服务单进入"待指派"状态时系统自动计算每个候选工程师的四维得分并生成 Top5 排序，So that 我不再需要人工逐个比对工程师的距离、技能、绩效和忙闲状态。</p>
+<p><strong>关联设计</strong>：四维计算规则表（距离20%/绩效30%/技能30%/空闲20%）</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>计算触发时机：服务单进入"待指派"状态时立即执行，不依赖调度员手动触发</li>
+<li>候选池硬过滤：服务区域同市 + 技能标签至少 1 项匹配 + 接单状态=允许，三步过滤后才进入得分计算</li>
+<li>计算性能要求：单次计算需在 2 秒内完成（候选池上限按 50 人估算）</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>服务单状态变为"待指派"后，系统自动触发四维计算，无需人工操作</li>
+<li>候选工程师池先经过硬性过滤（区域同市 + 技能≥1匹配 + 接单允许），再进入评分计算</li>
+<li>每个候选工程师输出四维得分明细（距离/绩效/技能/空闲）和综合匹配分（0-100 整数）</li>
+<li>计算结果按综合分降序排列，取前 5 名作为推荐列表</li>
+<li>候选池为 0 时，不报错，返回空列表并标注"无匹配工程师"原因</li>
+<li>改派场景（排除原工程师后）可复用同一计算服务</li>
+<li>计算结果写入 DispatchScore 表，包含每个维度的得分和置信度标注</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-02-新工程师冷启动保护">
+<h2>US-02：新工程师冷启动保护</h2>
+<p><strong>描述</strong>：As a 系统，I want 对新工程师（近 30 天完工 < 3 单）的绩效维度取全体工程师中位数，So that 新工程师不会因为数据不足而在绩效维度上被系统性地低估或高估。</p>
+<p><strong>关联设计</strong>：绩效维度计算规则 P5 约束</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>中位数每天重新计算一次（凌晨刷新），不是每次计算时实时查询</li>
+<li>置信度标注为"低置信度"→ 该工单不会触发自动派单，必须走人工确认</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>近 30 天完工量 < 3 单的工程师，绩效得分 = 全平台工程师绩效得分的中位数</li>
+<li>使用中位数替代的工程师，对应 DispatchScore 记录的 confidence 字段标注为"低"</li>
+<li>中位数每天凌晨计算并缓存，不随每次派单计算实时变动</li>
+<li>当全平台工程师总数 < 5 人时，使用默认绩效分 50 分（极端情况兜底）</li>
+<li>绩效数据来源明确标注在得分明细的"计算依据"列中</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-03-待指派列表展示推荐工程师">
+<h2>US-03：待指派列表展示推荐工程师</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 在待指派列表中一眼看到每条工单的推荐工程师和综合分，So that 我不需要点进每条工单就能快速判断哪些工单已有高质量推荐、哪些需要我重点关注。</p>
+<p><strong>关联设计</strong>：待指派列表升级（履约交付 > 服务单管理 > 待指派）</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>新增列放在现有"服务类型"和"服务地址"列之后，保证信息层级合理</li>
+<li>推荐工程师列显示"姓名(服务商简称)·87分"，不展示详情（详情在弹窗中查看）</li>
+<li>新增筛选项放在现有筛选条件区域末尾，折叠在"更多筛选"中</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>待指派列表新增"推荐工程师"列，格式为"姓名(服务商简称)·XX分"</li>
+<li>新增"派单方式"标签列：自动派单（绿色标签）/ 待确认（蓝色标签）/ 无候选（灰色标签）</li>
+<li>新增筛选条件：派单方式（下拉多选：全部/待确认/自动派单/无候选）</li>
+<li>新增筛选条件：综合分范围（数值区间输入框）</li>
+<li>列表默认按"创建时间倒序"排列，支持按综合分排序</li>
+<li>无候选工程师时，"推荐工程师"列显示"—"，派单方式显示"无候选"</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-04-指派弹窗-Top5-推荐卡片视图">
+<h2>US-04：指派弹窗 Top5 推荐卡片视图</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 在指派弹窗中看到 Top5 推荐工程师的精美卡片视图（含排名、综合分、四维条形图、置信度标签），So that 我能直观对比候选人，快速做出高质量决策。</p>
+<p><strong>关联设计</strong>：指派弹窗升级（从平铺列表 → 卡片视图）</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>弹窗默认展示"智能推荐"Tab，保留"手动搜索"Tab 作为兜底</li>
+<li>卡片信息层级：排名序号 + 综合分（最大字体）> 四维条形图 > 置信度标签 > 基本信息</li>
+<li>置信度标签颜色：高=绿色、中=黄色、低=灰色</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>点击待指派列表中的工单行，弹出升级版指派弹窗</li>
+<li>弹窗顶部展示工单信息摘要栏：服务类型、服务地址、技能要求</li>
+<li>默认激活"智能推荐"Tab，展示 Top5 工程师卡片（若候选不足 5 人则展示全部）</li>
+<li>每张卡片包含：排名序号（🥇🥈🥉）、综合分大字体、四维度得分条形图、置信度标签、工程师姓名/服务商/当前负载/历史完工数</li>
+<li>卡片按综合分降序排列，排名 1 的卡片视觉突出（高亮边框）</li>
+<li>"手动搜索"Tab 保留现有指派弹窗的全部交互能力，支持折叠/展开切换</li>
+<li>弹窗打开时若四维计算结果尚未返回，卡片区域展示骨架屏加载态</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-05-得分分解弹窗">
+<h2>US-05：得分分解弹窗</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 点击工程师卡片后看到四维得分明细（每维度得分、权重、加权分、计算依据），So that 我能理解系统为什么给出这个分数，在信心不足时做出更明智的决策。</p>
+<p><strong>关联设计</strong>：得分分解弹窗</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>弹窗以表格形式展示，每行一个维度</li>
+<li>"计算依据"列用自然语言描述，如"同区匹配（工程师服务区域=朝阳区，工单地址=朝阳区）"</li>
+<li>使用中位数替代的维度在"计算依据"中用黄色文字标注"⚠️ 冷启动保护：该维度使用平台中位数"</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>点击工程师卡片（非按钮区域），弹出得分分解弹窗</li>
+<li>弹窗表格包含列：维度、得分、权重、加权分、计算依据</li>
+<li>底部展示综合分汇总行，加粗突出</li>
+<li>"计算依据"列用中文自然语言描述，非技术用户也能理解</li>
+<li>当某维度使用了中位数替代或降级数据时，"计算依据"中显示警告图标和说明文字</li>
+<li>弹窗右上角有关闭按钮，点击遮罩层也可关闭</li>
+<li>得分分解数据来源于 DispatchScore 表的 score_detail JSON 字段</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-06-采纳推荐一键派单">
+<h2>US-06：采纳推荐一键派单</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 在推荐卡片上点击"一键派单"按钮即可完成指派，So that 常规工单的派单操作从 2-3 分钟缩短到 5 秒以内。</p>
+<p><strong>关联设计</strong>：指派弹窗操作按钮</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>一键派单 = 直接指派给 Top1，不展开展示其他候选人，适合高分推荐场景</li>
+<li>"选择派单"按钮（非 Top1 选择）和"手动指派"按钮同时可用，让调度员始终有选择权</li>
+<li>操作完成后弹窗自动关闭，待指派列表刷新</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>在 Top1 推荐卡片上点击"一键派单"，直接将工单指派给该工程师</li>
+<li>派单成功后弹窗自动关闭，待指派列表中的该工单行消失</li>
+<li>若调度员想选择 Top2-5 工程师，点击对应卡片上的"选择派单"按钮完成指派</li>
+<li>派单操作记录写入 DispatchDecision 表，decision_type="人工选择"，selected_rank=实际选择排名</li>
+<li>采纳 Top1 时 selected_rank=1，选择非 Top1 时 selected_rank 为实际排名</li>
+<li>确认派单前弹出二次确认提示"确认将工单{GD编号}指派给{工程师姓名}？"</li>
+<li>"刷新推荐"按钮始终可用，点击后重新计算四维得分并更新卡片内容</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-07-高分自动派单-双门控">
+<h2>US-07：高分自动派单（双门控）</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 综合分 ≥ 85 且置信度为"高"的工单由系统自动指派给 Top1 工程师，So that 我不再需要在高分工单上浪费时间，可以专注于中低分工单的精细判断。</p>
+<p><strong>关联设计</strong>：条件自动派单（双重门控：分数阈值 + 置信度）</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>双门控是安全机制：分数高但置信度低（如新工程师被推荐）绝不自动派，避免"高分低质"</li>
+<li>自动派单后工单状态仍走"待指派→待接单"标准流转，不引入新状态</li>
+<li>自动派单需配置开关（默认关闭），试点初期仅开启推荐展示</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>当综合匹配分 ≥ 配置阈值（默认 85）且置信度="高"时，系统自动将工单指派给 Top1 工程师</li>
+<li>置信度为"中"或"低"的工单，即使综合分达标也不自动派单，转入推荐列表等人工确认</li>
+<li>自动派单的决策日志中 decision_type="自动派单"，operator_id=0</li>
+<li>自动派单成功后，工单状态从"待指派"变更为"待接单"，与人工派单后续流程一致</li>
+<li>平台管理员可在配置页关闭自动派单功能（开关默认关闭）</li>
+<li>自动派单行为在前端有明确标识——待指派列表中"派单方式"列为绿色"自动派单"标签</li>
+<li>自动派单仅针对 P2 阶段开启区域生效，P1 阶段仅展示推荐不自动指派</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-08-自动派单频次保护">
+<h2>US-08：自动派单频次保护</h2>
+<p><strong>描述</strong>：As a 系统，I want 对同一工程师在短时间内限制自动派单频次（5 分钟内 ≤ 3 次），So that 避免系统在短时间内向同一工程师连续大量派单导致过载。</p>
+<p><strong>关联设计</strong>：条件自动派单——频次保护规则</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>频次保护仅针对"自动派单"，人工派单不受此限制（调度员可手动覆盖）</li>
+<li>暂停期 1 小时后自动解除，解除后不影响该工程师的综合评分</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>同一工程师在 5 分钟内被自动派单 ≥ 3 次时，暂停对该工程师的自动派单</li>
+<li>暂停期间，该工程师仍出现在推荐列表中，但综合分旁标注"自动派单暂停中（X分钟后恢复）"</li>
+<li>调度员仍可手动选择该工程师进行指派（不阻塞人工派单）</li>
+<li>暂停持续 1 小时后自动解除，恢复自动派单资格</li>
+<li>频次计数器基于 DispatchDecision 表中近 5 分钟 decision_type="自动派单"的记录实时计算</li>
+<li>暂停和恢复事件记录在系统日志中，供后续分析</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-09-平台管理员配置自动派单阈值">
+<h2>US-09：平台管理员配置自动派单阈值</h2>
+<p><strong>描述</strong>：As a 平台管理员，I want 按区域配置自动派单的分数阈值和开关状态，So that 我能根据各区域的工程师供给情况和业务风险偏好灵活控制自动派单的激进程度。</p>
+<p><strong>关联设计</strong>：阈值配置页（基础资料 > 工单配置 > 自动派单配置）</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>不同区域可设不同阈值——工程师充裕的区域可以设低阈值（如 80），工程师紧张的区域设高阈值（如 90）</li>
+<li>开关是整个功能的"紧急制动"——任何时候发现自动派单质量异常，一键关闭即可回退全人工模式</li>
+<li>配置变更记录操作日志，便于审计和复盘</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>页面路径：基础资料 > 工单配置 > 自动派单配置（新增导航项）</li>
+<li>配置项：适用区域（省/市级联选择，支持"全部"）、自动派单阈值（0-100 整数滑块）、启用状态（开关）</li>
+<li>支持按区域添加多条配置，同一区域的配置唯一（重复添加提示冲突）</li>
+<li>阈值调整实时生效，无需重启服务</li>
+<li>配置变更记录操作人、变更时间、旧值→新值，写入操作日志</li>
+<li>关闭启用状态后，该区域所有工单不再触发自动派单，已自动派单的工单不受影响</li>
+<li>仅平台管理员角色可访问此页面，平台调度员仅可查看（只读）</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-10-改派智能推荐">
+<h2>US-10：改派智能推荐</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 在需要改派时（工程师拒单/超时未接/主动改派），系统自动排除原工程师并重新推荐最优替代，So that 改派不再依赖电话沟通和人工搜索，15-30 分钟的改派流程缩短到 30 秒以内。</p>
+<p><strong>关联设计</strong>：改派智能推荐</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>改派推荐的候选池必须排除原指派工程师（避免循环推荐）</li>
+<li>PC 端改派触发路径：服务单详情 > 更多 > 改派</li>
+<li>改派推荐弹窗布局与指派弹窗一致（复用卡片视图），减少学习成本</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>三种触发路径均能启动改派推荐：工程师 APP 拒单 / 服务商 APP 转派 / 调度员 PC 主动改派</li>
+<li>改派推荐的候选池排除原指派工程师，其余逻辑与新建派单一致（硬过滤 + 四维计算 + Top5 排序）</li>
+<li>改派推荐弹窗布局与指派弹窗一致（复用），顶部增加提示"以下排除了原指派工程师{姓名}"</li>
+<li>调度员在改派推荐中选择新工程师 → 确认 → 工单重新指派完成</li>
+<li>改派操作写入 DispatchDecision 表，decision_type="改派"，记录 old_engineer_id 和 new_engineer_id</li>
+<li>改派后原指派工程师立即收到取消通知</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-11-服务商-APP-端转派推荐">
+<h2>US-11：服务商 APP 端转派推荐</h2>
+<p><strong>描述</strong>：As a 服务商网点负责人，I want 在 APP 端转派工单时看到系统按匹配分排序的工程师列表，So that 我不再需要凭记忆判断哪个工程师最适合接单，减少转派后二次返工。</p>
+<p><strong>关联设计</strong>：服务商 APP 转派增强</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>APP 端展示 Top3（而非 Top5），适配移动端屏幕</li>
+<li>APP 端卡片信息简化：姓名 + 综合分 + 当前负载，不展示完整四维条形图（可点击查看详情）</li>
+<li>此故事可独立于 PC 端派单开发，由 APP 团队单独排期</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>服务商在 APP 工单详情页点击"转派"，展示 Top3 推荐工程师列表</li>
+<li>每个工程师展示：姓名、综合分（大字）、当前负载（进行中工单数）、技能匹配标签</li>
+<li>列表按综合分降序排列</li>
+<li>点击工程师可查看四维得分简要明细（弹窗）</li>
+<li>点击"确认转派"完成改派，回退到工单详情页</li>
+<li>支持下拉展示"手动搜索"入口，输入工程师姓名/手机号搜索，不限于推荐列表</li>
+<li>转派记录写入 DispatchDecision 表，decision_type="改派"</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-12-四维计算异常时降级为手工派单">
+<h2>US-12：四维计算异常时降级为手工派单</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 四维计算接口超时或报错时系统自动回退到现有的手工派单界面，So that 推荐引擎出问题不会阻塞我完成派单，业务连续性不受影响。</p>
+<p><strong>关联设计</strong>：异常兜底——前端级降级</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>降级是前端行为——接口超时或返回错误状态码时，前端隐藏推荐视图、展示现有手工指派界面</li>
+<li>降低感知：调度员看到的是"推荐暂时不可用"的提示 + 完全可用的手工派单界面（与现在一样）</li>
+<li>降级不丢失数据：调度员在降级前已看到但未操作的推荐结果可忽略（下次进入重新计算）</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>四维计算接口响应时间 > 5 秒时，前端自动终止等待，展示降级提示条"智能推荐暂不可用，已切换为手工派单模式"</li>
+<li>接口返回 HTTP 4xx/5xx 错误时，前端立即降级，展示相同提示条</li>
+<li>降级后指派弹窗的"智能推荐"Tab 隐藏或置灰不可点击，"手动搜索"Tab 自动激活</li>
+<li>降级提示条持续显示，包含"点击重试"按钮——点击后重新请求四维计算接口，成功则恢复推荐视图</li>
+<li>降级事件记录前端埋点事件 event_fallback_dispatch，含降级原因（timeout/error）</li>
+<li>降级不影响现有手工派单的任何功能——搜索、筛选、指派按钮均正常可用</li>
+<li>降级恢复后，调度员需手动"刷新推荐"来重新获取推荐结果（不自动触发，避免界面跳动）</li>
+</ol>
+<hr>
+</div>
+
+<div class="section" id="ch-US-13-派单并发冲突与边界异常处理">
+<h2>US-13：派单并发冲突与边界异常处理</h2>
+<p><strong>描述</strong>：As a 平台调度员，I want 系统在并发冲突和边界异常场景下给出清晰提示并保护数据一致性，So that 我不会因为系统行为不确定而对推荐结果产生不信任。</p>
+<p><strong>关联设计</strong>：异常兜底——并发冲突 / 网络中断 / 超时未接单</p>
+<p><strong>对话要点</strong>：</p>
+<ul>
+<li>并发冲突场景：两个调度员同时看到同一推荐结果，先后向同一工程师派单 → 后者提交时校验负载变化</li>
+<li>网络中断场景：调度员点击"确认派单"瞬间网络断开 → 前端暂存操作意图</li>
+<li>超时未接单场景：自动派单后工程师 2 小时内未接 → 自动触发改派</li>
+</ul>
+<p><strong>验收标准</strong>：</p>
+<ol>
+<li>提交派单时后端校验工程师当前负载（进行中工单数），若负载已变化则返回提示"该工程师刚被指派了新工单，推荐列表已更新"，前端刷新推荐列表</li>
+<li>确认派单时网络中断，前端将操作意图（工单号+目标工程师ID）暂存 localStorage，网络恢复后弹出询问"检测到未完成的派单操作，是否继续？"</li>
+<li>网络恢复询问弹窗仅在上次派单状态未确认时出现（通过轮询工单状态判断），避免重复派单</li>
+<li>自动派单后工程师在配置的超时时间内（默认 2 小时）未接单，系统自动将该工单重新标记为"待改派"，触发改派推荐</li>
+<li>自动派单超时转改派时，原指派工程师收到取消通知，工单在调度员视图中有醒目提示"自动派单超时，需重新指派"</li>
+<li>候选池为空时，工单标注"无匹配工程师"原因（如"区域内无具备该技能的工程师"），调度员可手动放宽区域/技能条件搜索</li>
+<li>以上所有异常场景的交互文案需经产品经理确认，确保调度员能准确理解当前状态和下一步操作</li>
+</ol>
+</div>
+
+</div>
+</body>
+</html>

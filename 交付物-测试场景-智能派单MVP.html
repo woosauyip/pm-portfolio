@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测试场景 — 天工智能派单 MVP</title>
+<style>
+:root {
+  --primary: #1890FF; --success: #52C41A; --warning: #FAAD14; --error: #FF4D4F;
+  --bg: #f5f7fa; --card-bg: #fff; --text: #262626; --text-secondary: #595959;
+  --border: #e8e8e8; --radius: 8px; --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+.container { max-width:1100px; margin:0 auto; padding:24px 20px; }
+.cover { background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color:#fff; border-radius:12px; padding:48px 40px; margin-bottom:32px; text-align:center; }
+.cover h1 { font-size:32px; margin-bottom:12px; letter-spacing:2px; }
+.cover .meta { display:flex; justify-content:center; gap:32px; margin-top:24px; flex-wrap:wrap; }
+.cover .meta-item { text-align:center; }
+.cover .meta-item .label { font-size:12px; opacity:.7; }
+.cover .meta-item .value { font-size:16px; margin-top:4px; font-weight:600; }
+.cover .badge { display:inline-block; background:var(--error); color:#fff; padding:4px 16px; border-radius:20px; font-size:13px; margin:0 6px; }
+.toc { background:var(--card-bg); border-radius:var(--radius); padding:32px; margin-bottom:32px; box-shadow:var(--shadow); }
+.toc h2 { font-size:20px; margin-bottom:20px; color:var(--primary); border-bottom:2px solid var(--primary); padding-bottom:8px; display:inline-block; }
+.toc ol { columns:2; column-gap:40px; padding-left:20px; }
+.toc li { margin-bottom:8px; break-inside:avoid; }
+.toc a { color:var(--text); text-decoration:none; font-size:14px; }
+.toc a:hover { color:var(--primary); }
+.section { background:var(--card-bg); border-radius:var(--radius); padding:40px; margin-bottom:24px; box-shadow:var(--shadow); }
+.section h2 { font-size:24px; margin-bottom:24px; color:#1a1a2e; border-left:4px solid var(--primary); padding-left:16px; }
+.section h3 { font-size:18px; margin:28px 0 16px; color:#333; }
+.section h4 { font-size:15px; margin:20px 0 12px; color:#555; }
+.section h5 { font-size:14px; margin:16px 0 10px; color:#666; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+th { background:#fafafa; font-weight:600; text-align:left; padding:10px 12px; border:1px solid var(--border); white-space:nowrap; }
+td { padding:10px 12px; border:1px solid var(--border); vertical-align:top; }
+tr:hover td { background:#f5f8ff; }
+.tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; }
+.callout { border-radius:6px; padding:16px 20px; margin:16px 0; font-size:14px; }
+.callout-tip { background:#e6f7ff; border-left:4px solid var(--primary); }
+.callout-warn { background:#fff7e6; border-left:4px solid var(--warning); }
+.callout-danger { background:#fff1f0; border-left:4px solid var(--error); }
+.callout-success { background:#f6ffed; border-left:4px solid var(--success); }
+.callout-method { background:#f9f0ff; border-left:4px solid #722ed1; }
+.mermaid { background:#fafbfc; border-radius:8px; padding:20px; margin:16px 0; text-align:center; overflow-x:auto; }
+code { background:#f5f5f5; padding:2px 6px; border-radius:3px; font-size:13px; color:#d63384; }
+pre { background:#1a1a2e; color:#e0e0e0; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.6; }
+pre code { background:transparent; color:inherit; padding:0; }
+.priority-high { color:var(--error); font-weight:700; }
+.priority-mid { color:var(--warning); font-weight:700; }
+ol, ul { padding-left:24px; margin:8px 0; }
+li { margin:4px 0; }
+a { color:var(--primary); }
+hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
+.empty { text-align:center; color:var(--text-secondary); padding:40px; font-size:16px; }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- COVER -->
+<div class="cover">
+  <h1>测试场景</h1>
+  <p style="font-size:16px;opacity:.85;margin-bottom:8px;">交付物 2/4 · 智能派单 MVP</p>
+  <div style="margin:12px 0;"><span class="badge">企业自研系统</span> <span class="badge">28个场景</span></div>
+  <div class="meta">
+    <div class="meta-item"><div class="label">项目</div><div class="value">天工智能派单 MVP</div></div>
+    <div class="meta-item"><div class="label">公司</div><div class="value">睿住智能</div></div>
+    <div class="meta-item"><div class="label">日期</div><div class="value">2026-06-16</div></div>
+    <div class="meta-item"><div class="label">章节</div><div class="value">7 节</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#ch-模块一-四维权重计算引擎-US-01-US-02">模块一：四维权重计算引擎（US-01, US-02）</a></li>
+    <li><a href="#ch-模块二-智能推荐列表-Top5-US-03-US-04-US-05-US-06">模块二：智能推荐列表 Top5（US-03, US-04, US-05, US-06）</a></li>
+    <li><a href="#ch-模块三-条件自动派单-US-07-US-08-US-09">模块三：条件自动派单（US-07, US-08, US-09）</a></li>
+    <li><a href="#ch-模块四-改派智能推荐-US-10-US-11">模块四：改派智能推荐（US-10, US-11）</a></li>
+    <li><a href="#ch-模块五-异常兜底-US-12-US-13">模块五：异常兜底（US-12, US-13）</a></li>
+    <li><a href="#ch-覆盖矩阵">覆盖矩阵</a></li>
+    <li><a href="#ch-测试数据要求">测试数据要求</a></li>
+  </ol>
+</div>
+
+<!-- SECTIONS -->
+<div class="section" id="ch-模块一-四维权重计算引擎-US-01-US-02">
+<h2>模块一：四维权重计算引擎（US-01, US-02）</h2>
+<h3>场景 1：标准四维计算——候选池充足</h3>
+<p><strong>测试故事</strong>：US-01 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：服务单已进入"待指派"状态；区域内存在 5 名以上可接单工程师（技能匹配 + 区域同市 + 接单允许）</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建一条服务单，服务类型=智能锁安装，地址=佛山市禅城区祖庙街道</td><td>服务单进入"待指派"状态</td></tr>
+<tr><td>2</td><td>等待四维计算完成（< 2秒）</td><td>DispatchScore 表中生成候选工程师的评分记录，数量 = 通过硬过滤的候选人数</td></tr>
+<tr><td>3</td><td>查询 Top5 排序结果</td><td>Top5 按综合分降序排列，Top1 综合分最高</td></tr>
+<tr><td>4</td><td>查看 Top1 得分明细</td><td>四维得分均在 0-100 范围内，加权分之和 = 综合分（±1 取整误差）</td></tr>
+<tr><td>5</td><td>对比"同街道"与"同区"工程师的距离得分</td><td>同街道工程师距离得分 = 100，同区 = 80，得分符合映射规则</td></tr>
+</table>
+<p><strong>后置条件</strong>：DispatchScore 记录保留，Top5 可用于推荐列表展示</p>
+<hr>
+<h3>场景 2：硬性过滤——技能不匹配的工程师被排除</h3>
+<p><strong>测试故事</strong>：US-01 | <strong>角色</strong>：系统 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：服务单要求"智能锁安装"技能；区域内工程师 A 具备该技能，工程师 B 不具备</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，服务类型=智能锁安装</td><td>进入待指派，触发四维计算</td></tr>
+<tr><td>2</td><td>查询工程师 B 是否出现在候选池</td><td>工程师 B 不出现在候选池中</td></tr>
+<tr><td>3</td><td>查询工程师 A 是否出现</td><td>工程师 A 出现在候选池中</td></tr>
+<tr><td>4</td><td>查询 DispatchScore</td><td>仅包含通过硬过滤的工程师</td></tr>
+</table>
+<p><strong>后置条件</strong>：被过滤的工程师对调度员不可见</p>
+<hr>
+<h3>场景 3：新工程师冷启动保护</h3>
+<p><strong>测试故事</strong>：US-02 | <strong>角色</strong>：系统 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：新工程师 C 近 30 天完工量 = 2（< 3）；全平台绩效中位数 = 72</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单触发四维计算</td><td>工程师 C 的绩效得分 = 72（中位数）</td></tr>
+<tr><td>2</td><td>查看工程师 C 的 DispatchScore 记录</td><td>confidence = "低"</td></tr>
+<tr><td>3</td><td>验证工程师 C 的综合分</td><td>综合分按四维加权正常计算，仅绩效维度使用替代值</td></tr>
+<tr><td>4</td><td>查看得分分解弹窗中绩效维度</td><td>显示 "⚠️ 冷启动保护：该维度使用平台中位数"</td></tr>
+</table>
+<p><strong>后置条件</strong>：标注"低置信度"的工单不会触发自动派单</p>
+<hr>
+<h3>场景 4：候选池为空——无匹配工程师</h3>
+<p><strong>测试故事</strong>：US-01 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：服务单要求"XX 稀缺技能"，区域内无工程师具备该技能</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，技能=XX稀缺技能</td><td>进入待指派，触发四维计算</td></tr>
+<tr><td>2</td><td>查询候选池大小</td><td>0</td></tr>
+<tr><td>3</td><td>在待指派列表中查看该工单</td><td>"推荐工程师"列显示"—"，"派单方式"显示"无候选"（灰色标签）</td></tr>
+<tr><td>4</td><td>点开工单指派弹窗</td><td>提示"当前区域内无匹配工程师"，自动激活"手动搜索"Tab</td></tr>
+<tr><td>5</td><td>查看工单备注</td><td>自动标注"无匹配工程师原因：区域内无具备该技能的工程师"</td></tr>
+</table>
+<p><strong>后置条件</strong>：调度员可手动放宽区域或技能条件后搜索指派</p>
+<hr>
+<h3>场景 5：跨市工程师——同市无人时进入候选</h3>
+<p><strong>测试故事</strong>：US-01 | <strong>角色</strong>：系统 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：服务单地址=佛山市禅城区；同市内无可匹配工程师；邻近广州市有匹配工程师</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，同市无匹配</td><td>系统执行硬过滤，同市返回 0 人</td></tr>
+<tr><td>2</td><td>系统自动放宽区域限制</td><td>跨市工程师进入候选池</td></tr>
+<tr><td>3</td><td>查看跨市工程师的距离得分</td><td>= 20（跨市）</td></tr>
+<tr><td>4</td><td>查看 DispatchScore 中 confidence</td><td>= "中"（跨市派单标注）</td></tr>
+</table>
+<p><strong>后置条件</strong>：跨市工单置信度为"中"，不触发自动派单</p>
+<hr>
+</div>
+
+<div class="section" id="ch-模块二-智能推荐列表-Top5-US-03-US-04-US-05-US-06">
+<h2>模块二：智能推荐列表 Top5（US-03, US-04, US-05, US-06）</h2>
+<h3>场景 6：待指派列表展示推荐信息</h3>
+<p><strong>测试故事</strong>：US-03 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：待指派列表中有 10 条工单，均已计算完成；其中 3 条综合分 ≥ 85 且置信度高（自动派单），5 条有推荐但未达自动阈值（待确认），2 条无候选</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>打开履约交付 > 服务单管理 > 待指派</td><td>列表展示 10 条工单</td></tr>
+<tr><td>2</td><td>查看"推荐工程师"列</td><td>8 条有推荐显示"姓名(网点)·XX分"，2 条无候选显示"—"</td></tr>
+<tr><td>3</td><td>查看"派单方式"标签列</td><td>3 条绿色"自动派单"，5 条蓝色"待确认"，2 条灰色"无候选"</td></tr>
+<tr><td>4</td><td>筛选"派单方式=自动派单"</td><td>列表过滤为 3 条</td></tr>
+<tr><td>5</td><td>筛选"综合分范围 80-100"</td><td>列表仅展示综合分在范围内的工单</td></tr>
+<tr><td>6</td><td>点击"综合分"列头排序</td><td>列表按综合分降序/升序切换</td></tr>
+</table>
+<p><strong>后置条件</strong>：筛选和排序结果正确，不影响其他列表功能</p>
+<hr>
+<h3>场景 7：指派弹窗——Top5 卡片视图展示</h3>
+<p><strong>测试故事</strong>：US-04 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：某工单有 6 名候选工程师，已计算完成</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>在待指派列表点击工单行</td><td>弹出指派弹窗</td></tr>
+<tr><td>2</td><td>查看弹窗顶部</td><td>展示工单信息摘要栏（服务类型、地址、技能要求）</td></tr>
+<tr><td>3</td><td>查看"智能推荐"Tab（默认激活）</td><td>展示 Top5 工程师卡片，按综合分降序排列</td></tr>
+<tr><td>4</td><td>查看 Top1 卡片</td><td>视觉突出（高亮边框），展示🥇+ 综合分大字体</td></tr>
+<tr><td>5</td><td>查看卡片内容</td><td>每张卡片含：排名、综合分、四维条形图、置信度标签、姓名/服务商/负载/历史完工数</td></tr>
+<tr><td>6</td><td>验证第 6 名不展示</td><td>Top5 仅展示 5 张卡片，第 6 名不出现在推荐区</td></tr>
+<tr><td>7</td><td>切换到"手动搜索"Tab</td><td>展示现有手工指派弹窗的搜索+筛选+列表</td></tr>
+</table>
+<p><strong>后置条件</strong>：弹窗可正常关闭，返回待指派列表</p>
+<hr>
+<h3>场景 8：推荐结果加载态</h3>
+<p><strong>测试故事</strong>：US-04 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：创建一条新服务单，四维计算尚未完成</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>服务单刚进入待指派，立即点开指派弹窗</td><td>"智能推荐"Tab 展示骨架屏加载态（卡片占位图 + 闪烁动画）</td></tr>
+<tr><td>2</td><td>等待 2 秒后</td><td>骨架屏消失，Top5 推荐卡片渲染完成</td></tr>
+<tr><td>3</td><td>验证骨架屏与真实卡片尺寸一致</td><td>无布局跳动（CLS < 0.1）</td></tr>
+</table>
+<p><strong>后置条件</strong>：正常展示推荐卡片</p>
+<hr>
+<h3>场景 9：得分分解弹窗——完整维度展示</h3>
+<p><strong>测试故事</strong>：US-05 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：指派弹窗已打开，推荐列表正常展示</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>点击 Top1 工程师卡片（非按钮区）</td><td>弹出得分分解弹窗</td></tr>
+<tr><td>2</td><td>查看弹窗表格</td><td>列：维度 / 得分 / 权重 / 加权分 / 计算依据</td></tr>
+<tr><td>3</td><td>查看距离维度"计算依据"</td><td>显示如"同区匹配（工程师服务区域=禅城区，工单地址=禅城区）"</td></tr>
+<tr><td>4</td><td>查看绩效维度"计算依据"</td><td>显示如"及时率85%×0.4 + 满意度90%×0.35 + (1-0.05)×0.25 = 75"</td></tr>
+<tr><td>5</td><td>查看综合分汇总行</td><td>底部加粗展示综合分 = 各加权分之和</td></tr>
+<tr><td>6</td><td>点击遮罩层</td><td>弹窗关闭</td></tr>
+<tr><td>7</td><td>点击右上角 X</td><td>弹窗关闭</td></tr>
+</table>
+<p><strong>后置条件</strong>：返回指派弹窗推荐列表</p>
+<hr>
+<h3>场景 10：一键派单——采纳 Top1 推荐</h3>
+<p><strong>测试故事</strong>：US-06 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：指派弹窗已打开，Top1 综合分 = 87</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>在 Top1 卡片上点击"一键派单"</td><td>弹出二次确认"确认将工单 GD202606160001 指派给张三？"</td></tr>
+<tr><td>2</td><td>点击"确认"</td><td>弹窗关闭，待指派列表中该工单消失</td></tr>
+<tr><td>3</td><td>查询工单状态</td><td>状态变为"待接单"，assigned_engineer_id = Top1 工程师 ID</td></tr>
+<tr><td>4</td><td>查询 DispatchDecision</td><td>decision_type="人工选择"，selected_rank=1，top1_score=87</td></tr>
+<tr><td>5</td><td>工程师 APP 端检查</td><td>收到新工单推送通知</td></tr>
+</table>
+<p><strong>后置条件</strong>：派单成功，决策日志完整</p>
+<hr>
+<h3>场景 11：选择派单——采纳 Top3 推荐</h3>
+<p><strong>测试故事</strong>：US-06 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：指派弹窗已打开，Top3 综合分 = 78</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>点击 Top3 工程师卡片上的"选择派单"</td><td>弹出二次确认</td></tr>
+<tr><td>2</td><td>点击"确认"</td><td>派单完成</td></tr>
+<tr><td>3</td><td>查询 DispatchDecision</td><td>selected_rank=3，selected_score=78</td></tr>
+</table>
+<p><strong>后置条件</strong>：决策日志记录实际选择排名</p>
+<hr>
+<h3>场景 12：拒绝推荐——手动搜索指派</h3>
+<p><strong>测试故事</strong>：US-06 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：指派弹窗已打开</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>切换到"手动搜索"Tab</td><td>展示现有搜索+筛选+工程师列表</td></tr>
+<tr><td>2</td><td>输入工程师姓名搜索</td><td>匹配结果展示</td></tr>
+<tr><td>3</td><td>选择一名不在 Top5 推荐中的工程师</td><td>确认后成功指派</td></tr>
+<tr><td>4</td><td>查询 DispatchDecision</td><td>decision_type="人工选择"，selected_rank=null（未采纳推荐）</td></tr>
+</table>
+<p><strong>后置条件</strong>：手动指派功能与被推荐功能共存，互不阻塞</p>
+<hr>
+<h3>场景 13：刷新推荐</h3>
+<p><strong>测试故事</strong>：US-06 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：指派弹窗已打开，推荐列表展示中。工程师负载在此期间发生变化</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>查看当前 Top1 工程师的综合分</td><td>记录为 85</td></tr>
+<tr><td>2</td><td>点击"刷新推荐"按钮</td><td>按钮短暂展示 loading 状态</td></tr>
+<tr><td>3</td><td>等待计算完成</td><td>推荐列表更新，可能排名和分数发生变化</td></tr>
+<tr><td>4</td><td>对比刷新前后分数</td><td>若工程师负载变化，空闲度维度得分相应调整</td></tr>
+</table>
+<p><strong>后置条件</strong>：推荐列表展示最新计算结果</p>
+<hr>
+</div>
+
+<div class="section" id="ch-模块三-条件自动派单-US-07-US-08-US-09">
+<h2>模块三：条件自动派单（US-07, US-08, US-09）</h2>
+<h3>场景 14：双门控通过——自动派单成功</h3>
+<p><strong>测试故事</strong>：US-07 | <strong>角色</strong>：系统 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：自动派单开关已开启；阈值 = 85；某工单 Top1 综合分 = 90，置信度 = "高"</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，进入待指派</td><td>四维计算完成</td></tr>
+<tr><td>2</td><td>系统判断综合分 90 ≥ 85 且置信度=高</td><td>两个条件均满足</td></tr>
+<tr><td>3</td><td>系统自动将工单指派给 Top1</td><td>工单状态变为"待接单"</td></tr>
+<tr><td>4</td><td>查询 DispatchDecision</td><td>decision_type="自动派单"，operator_id=0</td></tr>
+<tr><td>5</td><td>待指派列表中查看</td><td>"派单方式"显示绿色"自动派单"标签</td></tr>
+<tr><td>6</td><td>工程师 APP 检查</td><td>收到新工单通知，与人工派单通知一致</td></tr>
+</table>
+<p><strong>后置条件</strong>：无人工介入，自动完成指派</p>
+<hr>
+<h3>场景 15：双门控——分数达标但置信度低，不自动派单</h3>
+<p><strong>测试故事</strong>：US-07 | <strong>角色</strong>：系统 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：自动派单已开启；阈值 = 85；某工单 Top1 综合分 = 88，置信度 = "低"（新工程师冷启动）</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，Top1 综合分 88，置信度低</td><td>四维计算完成</td></tr>
+<tr><td>2</td><td>检查是否触发自动派单</td><td>不触发——置信度门控阻断</td></tr>
+<tr><td>3</td><td>工单状态</td><td>保持"待指派"</td></tr>
+<tr><td>4</td><td>待指派列表"派单方式"</td><td>蓝色"待确认"标签</td></tr>
+</table>
+<p><strong>后置条件</strong>：工单需调度员人工确认后才指派</p>
+<hr>
+<h3>场景 16：双门控——置信度达标但分数不足，不自动派单</h3>
+<p><strong>测试故事</strong>：US-07 | <strong>角色</strong>：系统 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：阈值 = 85；某工单 Top1 综合分 = 82，置信度 = "高"</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>创建服务单，Top1 综合分 82</td><td>四维计算完成</td></tr>
+<tr><td>2</td><td>检查是否触发自动派单</td><td>不触发——分数门控阻断</td></tr>
+<tr><td>3</td><td>工单保持"待指派"，推荐列表正常展示</td></tr>
+</table>
+<p><strong>后置条件</strong>：调度员在推荐列表中看到该工单，可一键派单</p>
+<hr>
+<h3>场景 17：频次保护触发和恢复</h3>
+<p><strong>测试故事</strong>：US-08 | <strong>角色</strong>：系统 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：工程师 D 在近 5 分钟内已被自动派单 3 次</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>第 4 条工单的 Top1 为工程师 D，综合分 91</td><td>不触发自动派单</td></tr>
+<tr><td>2</td><td>查看推荐列表</td><td>工程师 D 综合分旁标注"自动派单暂停中（X分钟后恢复）"</td></tr>
+<tr><td>3</td><td>调度员手动选择工程师 D</td><td>手动指派成功（不受频次保护限制）</td></tr>
+<tr><td>4</td><td>等待 1 小时后</td><td>频次保护自动解除</td></tr>
+<tr><td>5</td><td>新工单 Top1 为工程师 D，综合分 89</td><td>自动派单恢复，正常触发</td></tr>
+</table>
+<p><strong>后置条件</strong>：频次计数器基于近 5 分钟实时数据</p>
+<hr>
+<h3>场景 18：平台管理员配置自动派单阈值</h3>
+<p><strong>测试故事</strong>：US-09 | <strong>角色</strong>：平台管理员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：当前"全部"区域阈值为 85，已启用</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>导航至：基础资料 > 工单配置 > 自动派单配置</td><td>展示配置列表</td></tr>
+<tr><td>2</td><td>新增一条配置：区域=佛山市，阈值=90，启用=是</td><td>保存成功，列表新增一条</td></tr>
+<tr><td>3</td><td>再次新增：区域=佛山市</td><td>提示"该区域已存在配置"，保存失败</td></tr>
+<tr><td>4</td><td>修改"佛山市"阈值为 88</td><td>保存成功，操作日志记录旧值→新值</td></tr>
+<tr><td>5</td><td>关闭"全部"区域的启用开关</td><td>全国自动派单暂停</td></tr>
+<tr><td>6</td><td>验证派单行为</td><td>所有工单不再触发自动派单，仅展示推荐</td></tr>
+</table>
+<p><strong>后置条件</strong>：配置变更实时生效，不可逆影响已派工单</p>
+<hr>
+<h3>场景 19：平台调度员查看配置——只读</h3>
+<p><strong>测试故事</strong>：US-09 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：调度员已登录</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>导航至：基础资料 > 工单配置 > 自动派单配置</td><td>页面可访问</td></tr>
+<tr><td>2</td><td>查看配置列表</td><td>展示所有配置，可查看不可编辑</td></tr>
+<tr><td>3</td><td>检查页面</td><td>无"新增"/"编辑"/"删除"按钮，"启用"开关置灰</td></tr>
+</table>
+<p><strong>后置条件</strong>：调度员无权修改配置</p>
+<hr>
+</div>
+
+<div class="section" id="ch-模块四-改派智能推荐-US-10-US-11">
+<h2>模块四：改派智能推荐（US-10, US-11）</h2>
+<h3>场景 20：工程师拒单——触发改派推荐</h3>
+<p><strong>测试故事</strong>：US-10 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：工单已指派给工程师 E，工程师 E 在 APP 端点击"拒绝接单"</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>工程师 E 在 APP 点击"拒绝接单"，填原因</td><td>工单状态变更为"待改派"</td></tr>
+<tr><td>2</td><td>调度员在 PC 端看到该工单</td><td>工单有醒目提示"工程师已拒单，需重新指派"</td></tr>
+<tr><td>3</td><td>点击"改派"打开改派弹窗</td><td>弹窗顶部提示"以下排除了原指派工程师 E"</td></tr>
+<tr><td>4</td><td>查看推荐列表</td><td>候选池不含工程师 E</td></tr>
+<tr><td>5</td><td>选择新工程师并确认</td><td>改派成功</td></tr>
+</table>
+<p><strong>后置条件</strong>：DispatchDecision 记录 decision_type="改派"，含 old_engineer_id 和 new_engineer_id</p>
+<hr>
+<h3>场景 21：调度员主动改派</h3>
+<p><strong>测试故事</strong>：US-10 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：工单已指派给工程师 F，尚未接单</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>在服务单详情页点击"更多 > 改派"</td><td>弹出改派推荐弹窗</td></tr>
+<tr><td>2</td><td>查看候选池</td><td>不含工程师 F</td></tr>
+<tr><td>3</td><td>选择推荐列表中的新工程师</td><td>确认后改派完成</td></tr>
+<tr><td>4</td><td>工程师 F 的 APP</td><td>收到工单取消通知</td></tr>
+<tr><td>5</td><td>新工程师的 APP</td><td>收到新工单通知</td></tr>
+</table>
+<p><strong>后置条件</strong>：改派操作 ≤ 2 步（选择 + 确认）</p>
+<hr>
+<h3>场景 22：服务商 APP 转派推荐</h3>
+<p><strong>测试故事</strong>：US-11 | <strong>角色</strong>：服务商网点负责人 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：服务商名下有一笔已指派工单，服务商登录 APP</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>APP 工单详情页点击"转派"</td><td>展示 Top3 推荐工程师列表</td></tr>
+<tr><td>2</td><td>查看列表</td><td>每个工程师展示姓名、综合分、当前负载、技能标签</td></tr>
+<tr><td>3</td><td>列表按综合分降序</td><td>最高分排第一位</td></tr>
+<tr><td>4</td><td>点击某工程师卡片</td><td>弹出得分简要明细</td></tr>
+<tr><td>5</td><td>点击"确认转派"</td><td>转派成功，返回工单详情</td></tr>
+<tr><td>6</td><td>下拉页面</td><td>展示"手动搜索"入口，可输入姓名/手机号搜索</td></tr>
+</table>
+<p><strong>后置条件</strong>：DispatchDecision 记录 decision_type="改派"，operator 为服务商负责人 ID</p>
+<hr>
+</div>
+
+<div class="section" id="ch-模块五-异常兜底-US-12-US-13">
+<h2>模块五：异常兜底（US-12, US-13）</h2>
+<h3>场景 23：四维计算接口超时——降级为手工派单</h3>
+<p><strong>测试故事</strong>：US-12 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：四维计算接口设置为延迟 6 秒响应（模拟超时）</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>打开始终待指派的指派弹窗</td><td>展示骨架屏加载态</td></tr>
+<tr><td>2</td><td>等待 5 秒</td><td>前端终止等待</td></tr>
+<tr><td>3</td><td>查看弹窗变化</td><td>展示黄色降级提示条"智能推荐暂不可用，已切换为手工派单模式"</td></tr>
+<tr><td>4</td><td>"智能推荐"Tab</td><td>隐藏或置灰不可点击</td></tr>
+<tr><td>5</td><td>"手动搜索"Tab</td><td>自动激活，搜索/筛选/指派全部正常</td></tr>
+<tr><td>6</td><td>点击降级提示条上的"重试"</td><td>重新请求接口</td></tr>
+<tr><td>7</td><td>验证降级埋点</td><td>event_fallback_dispatch 事件已上报，降级原因=timeout</td></tr>
+</table>
+<p><strong>后置条件</strong>：手工派单功能完整可用，业务不中断</p>
+<hr>
+<h3>场景 24：四维计算接口报错——降级为手工派单</h3>
+<p><strong>测试故事</strong>：US-12 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Critical</p>
+<p><strong>前置条件</strong>：四维计算接口返回 HTTP 500</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>打开始终待指派的指派弹窗</td><td>发起计算请求</td></tr>
+<tr><td>2</td><td>接口返回 500</td><td>前端立即降级</td></tr>
+<tr><td>3</td><td>展示降级提示条</td><td>"智能推荐暂不可用，已切换为手工派单模式"</td></tr>
+<tr><td>4</td><td>"手动搜索"Tab 自动激活</td><td>搜索/筛选/指派全部正常</td></tr>
+<tr><td>5</td><td>验证降级埋点</td><td>event_fallback_dispatch，降级原因=error</td></tr>
+</table>
+<p><strong>后置条件</strong>：无推荐模式不影响工单正常流转</p>
+<hr>
+<h3>场景 25：降级恢复——重试成功后展示推荐</h3>
+<p><strong>测试故事</strong>：US-12 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：接口已降级（超时），之后接口恢复正常</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>在降级状态下点击"重试"</td><td>重新请求四维计算接口</td></tr>
+<tr><td>2</td><td>接口正常返回</td><td>降级提示条消失</td></tr>
+<tr><td>3</td><td>"智能推荐"Tab 恢复可点击</td><td>但不会自动切换（避免界面跳动）</td></tr>
+<tr><td>4</td><td>调度员手动点击"智能推荐"Tab</td><td>展示正常推荐卡片</td></tr>
+<tr><td>5</td><td>或点击"刷新推荐"按钮</td><td>重新计算并展示推荐结果</td></tr>
+</table>
+<p><strong>后置条件</strong>：恢复后推荐引擎正常工作</p>
+<hr>
+<h3>场景 26：并发冲突——两人同时向同一工程师派单</h3>
+<p><strong>测试故事</strong>：US-13 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：工单 A 的 Top1 为工程师 G；工单 B 的 Top1 也为工程师 G。调度员甲打开工单 A 指派弹窗，调度员乙打开工单 B 指派弹窗</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>调度员甲点击"一键派单"（工单 A → 工程师 G）</td><td>派单成功，工程师 G 负载 +1</td></tr>
+<tr><td>2</td><td>调度员乙在 1 秒后点击"一键派单"（工单 B → 工程师 G）</td><td>提交时后端校验负载变化</td></tr>
+<tr><td>3</td><td>后端提示冲突</td><td>返回错误"该工程师刚被指派了新工单，当前负载已变化，推荐列表已更新"</td></tr>
+<tr><td>4</td><td>调度员乙的弹窗</td><td>自动刷新推荐列表，工程师 G 的空闲度得分因负载变化而调整</td></tr>
+<tr><td>5</td><td>调度员乙看到新推荐</td><td>可能 Top1 变化为另一工程师，或工程师 G 排名下降</td></tr>
+</table>
+<p><strong>后置条件</strong>：不会出现同一工程师被同时指派超过其负载上限的情况</p>
+<hr>
+<h3>场景 27：派单时网络中断——操作暂存与恢复</h3>
+<p><strong>测试故事</strong>：US-13 | <strong>角色</strong>：平台调度员 | <strong>优先级</strong>：Medium</p>
+<p><strong>前置条件</strong>：调度员在指派弹窗中点击"一键派单"</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>点击"一键派单"→ 确认</td><td>发送派单请求</td></tr>
+<tr><td>2</td><td>请求发送瞬间断开网络</td><td>前端捕获网络错误</td></tr>
+<tr><td>3</td><td>前端展示提示</td><td>"网络异常，派单操作已暂存，网络恢复后将自动重试"</td></tr>
+<tr><td>4</td><td>操作意图写入 localStorage</td><td>含工单号 + 目标工程师 ID + 时间戳</td></tr>
+<tr><td>5</td><td>网络恢复</td><td>前端弹出询问"检测到未完成的派单操作，是否继续？"</td></tr>
+<tr><td>6</td><td>点击"继续"</td><td>重新发送派单请求，成功后清除暂存</td></tr>
+<tr><td>7</td><td>点击"取消"</td><td>清除暂存，刷新推荐列表</td></tr>
+</table>
+<p><strong>后置条件</strong>：不产生重复派单</p>
+<hr>
+<h3>场景 28：自动派单后工程师超时未接——自动转改派</h3>
+<p><strong>测试故事</strong>：US-13 | <strong>角色</strong>：系统 | <strong>优先级</strong>：High</p>
+<p><strong>前置条件</strong>：工单已自动派单给工程师 H（综合分 91，自动指派）；超时时间 = 2 小时</p>
+<table><tr><th>步骤</th><th>操作</th><th>预期结果</th></tr>
+<tr><td>1</td><td>自动派单完成，时间 T</td><td>工单状态="待接单"，assigned_engineer_id=H</td></tr>
+<tr><td>2</td><td>等待 T+2 小时，工程师 H 未接单</td><td>定时任务检测到超时</td></tr>
+<tr><td>3</td><td>工单状态</td><td>自动变更标记为"待改派"</td></tr>
+<tr><td>4</td><td>工程师 H 的 APP</td><td>收到工单取消通知</td></tr>
+<tr><td>5</td><td>调度员在待指派列表看到该工单</td><td>有醒目提示"自动派单超时，需重新指派"</td></tr>
+<tr><td>6</td><td>系统自动触发改派推荐计算</td><td>改派候选池不含工程师 H</td></tr>
+<tr><td>7</td><td>调度员打开改派弹窗</td><td>展示新推荐列表</td></tr>
+</table>
+<p><strong>后置条件</strong>：超时工单不会永远卡在"待接单"状态</p>
+<hr>
+</div>
+
+<div class="section" id="ch-覆盖矩阵">
+<h2>覆盖矩阵</h2>
+<table><tr><th>用户故事</th><th>正常路径</th><th>边界条件</th><th>异常处理</th><th>并发/权限</th><th>对应场景</th></tr>
+<tr><td>US-01 四维计算</td><td>✅ 场景 1</td><td>✅ 场景 4,5</td><td>—</td><td>—</td><td>1,2,4,5</td></tr>
+<tr><td>US-02 冷启动</td><td>—</td><td>✅ 场景 3</td><td>—</td><td>—</td><td>3</td></tr>
+<tr><td>US-03 待指派列表</td><td>✅ 场景 6</td><td>—</td><td>—</td><td>—</td><td>6</td></tr>
+<tr><td>US-04 指派弹窗</td><td>✅ 场景 7</td><td>✅ 场景 8</td><td>—</td><td>—</td><td>7,8</td></tr>
+<tr><td>US-05 得分分解</td><td>✅ 场景 9</td><td>—</td><td>—</td><td>—</td><td>9</td></tr>
+<tr><td>US-06 一键/选择派单</td><td>✅ 场景 10,11</td><td>✅ 场景 12,13</td><td>—</td><td>—</td><td>10,11,12,13</td></tr>
+<tr><td>US-07 自动派单</td><td>✅ 场景 14</td><td>✅ 场景 15,16</td><td>—</td><td>—</td><td>14,15,16</td></tr>
+<tr><td>US-08 频次保护</td><td>—</td><td>✅ 场景 17</td><td>—</td><td>—</td><td>17</td></tr>
+<tr><td>US-09 阈值配置</td><td>✅ 场景 18</td><td>✅ 场景 19</td><td>—</td><td>✅ 权限</td><td>18,19</td></tr>
+<tr><td>US-10 改派推荐</td><td>✅ 场景 20,21</td><td>—</td><td>—</td><td>—</td><td>20,21</td></tr>
+<tr><td>US-11 APP 转派</td><td>✅ 场景 22</td><td>—</td><td>—</td><td>—</td><td>22</td></tr>
+<tr><td>US-12 接口降级</td><td>—</td><td>—</td><td>✅ 场景 23,24,25</td><td>—</td><td>23,24,25</td></tr>
+<tr><td>US-13 并发/边界</td><td>—</td><td>—</td><td>✅ 场景 26,27,28</td><td>✅ 并发</td><td>26,27,28</td></tr>
+</table>
+<hr>
+</div>
+
+<div class="section" id="ch-测试数据要求">
+<h2>测试数据要求</h2>
+<table><tr><th>数据类型</th><th>内容</th><th>用途</th></tr>
+<tr><td>服务单</td><td>不同服务类型（智能锁/智能窗帘/智能马桶等）、不同区域（同街道/同区/同市/跨市）、不同技能要求</td><td>验证四维计算的距离和技能维度</td></tr>
+<tr><td>工程师</td><td>不同绩效水平（高/中/低）、不同负载（0单/1-2单/3-5单/>5单）、新老工程师、不同技能标签覆盖度</td><td>验证四维计算的全部维度</td></tr>
+<tr><td>服务商</td><td>不同区域分布、不同工程师数量</td><td>验证候选池过滤</td></tr>
+<tr><td>配置</td><td>自动派单阈值（默认85/极端0/极端100）、启用/关闭状态</td><td>验证双门控逻辑</td></tr>
+<tr><td>网络环境</td><td>正常/慢速（3G模拟）/断网/接口500</td><td>验证降级和异常兜底</td></tr>
+<tr><td>并发</td><td>两台设备同时操作、同一工程师收到多单</td><td>验证乐观锁</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>
