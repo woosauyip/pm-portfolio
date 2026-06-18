@@ -54,11 +54,92 @@ li { margin:4px 0; }
 a { color:var(--primary); }
 hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
 .empty { text-align:center; color:var(--text-secondary); padding:40px; font-size:16px; }
-@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
-@media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} .sidebar,.sidebar-toggle{display:none} .main-content{margin-left:0} }
+@media (max-width:1024px){ .sidebar{transform:translateX(-100%);transition:transform .25s} .sidebar.is-open{transform:translateX(0)} .main-content{margin-left:0} .sidebar-toggle{display:flex;align-items:center;justify-content:center} } @media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+
+  /* ===== Sidebar ===== */
+  .sidebar { position:fixed; left:0; top:0; width:260px; height:100vh; background:#fff; border-right:1px solid var(--border); overflow-y:auto; z-index:100; padding:20px 0 40px; box-shadow:1px 0 6px rgba(0,0,0,.04); }
+  .sidebar__brand { padding:0 22px 16px; margin-bottom:12px; border-bottom:1px solid var(--border); font-size:14px; font-weight:700; color:#1a1a2e; display:flex; align-items:center; gap:8px; }
+  .sidebar__nav { list-style:none; padding:0; margin:0; }
+  .sidebar__nav li { margin:0; }
+  .sidebar__nav a { display:block; padding:6px 22px; font-size:13px; color:var(--text-secondary); text-decoration:none; transition:all .12s; border-left:3px solid transparent; }
+  .sidebar__nav a:hover { color:var(--primary); background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav a.is-active { color:var(--primary); font-weight:600; background:#e6f7ff; border-left-color:var(--primary); }
+  .sidebar__nav .sub { padding-left:0; display:none; }
+  .sidebar__nav .sub.is-open { display:block; }
+  .sidebar__nav .sub a { font-size:12px; padding:4px 22px 4px 34px; color:#8c8c8c; border-left-color:transparent; }
+  .sidebar__nav .sub a:hover { color:var(--primary); border-left-color:var(--primary); }
+  .sidebar__nav .sub a.is-active { color:var(--primary); font-weight:500; background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav .toggle { cursor:pointer; position:relative; }
+  .sidebar__nav .toggle::after { content:'▸'; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:10px; color:#bfbfbf; transition:transform .15s; }
+  .sidebar__nav .toggle.is-open::after { transform:translateY(-50%) rotate(90deg); }
+
+  /* ===== Layout ===== */
+  .main-content { margin-left:260px; }
+
+  /* ===== Sidebar Toggle ===== */
+  .sidebar-toggle { display:none; position:fixed; left:10px; top:10px; z-index:200; width:36px; height:36px; border-radius:6px; border:1px solid var(--border); background:#fff; font-size:18px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.08); color:var(--text); }
+
+  /* ===== Hide old TOC ===== */
+  .toc { display:none; }
+
+  /* ===== Scroll padding ===== */
+  .section { scroll-margin-top:20px; }
+  .section h3 { scroll-margin-top:20px; }
 </style>
 </head>
 <body>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar__brand">📋 天工智能派单 MVP PRD</div>
+  <ul class="sidebar__nav">
+    <li><a href="#ch-1-概述">1、概述</a></li>
+    <li><a href="#ch-2-联系人">2、联系人</a></li>
+    <li><a href="#ch-3-背景" class="toggle" data-target="sub-ch-3-背景">3、背景</a>
+      <ul class="sub" id="sub-ch-3-背景">
+        <li><a href="#ch-3-背景" data-sub="0">3.1 为什么要做</a></li>
+        <li><a href="#ch-3-背景" data-sub="1">3.2 为什么现在做</a></li>
+        <li><a href="#ch-3-背景" data-sub="2">3.3 演进路线</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-4-目标" class="toggle" data-target="sub-ch-4-目标">4、目标</a>
+      <ul class="sub" id="sub-ch-4-目标">
+        <li><a href="#ch-4-目标" data-sub="0">4.1 核心目标</a></li>
+        <li><a href="#ch-4-目标" data-sub="1">4.2 关键结果（OKR）</a></li>
+        <li><a href="#ch-4-目标" data-sub="2">4.3 验收标准</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-5-目标用户">5、目标用户</a></li>
+    <li><a href="#ch-6-价值主张" class="toggle" data-target="sub-ch-6-价值主张">6、价值主张</a>
+      <ul class="sub" id="sub-ch-6-价值主张">
+        <li><a href="#ch-6-价值主张" data-sub="0">6.1 用户价值</a></li>
+        <li><a href="#ch-6-价值主张" data-sub="1">6.2 业务价值</a></li>
+        <li><a href="#ch-6-价值主张" data-sub="2">6.3 相比手工派单的差异化优势</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-7-解决方案" class="toggle" data-target="sub-ch-7-解决方案">7、解决方案</a>
+      <ul class="sub" id="sub-ch-7-解决方案">
+        <li><a href="#ch-7-解决方案" data-sub="0">7.1 核心流程</a></li>
+        <li><a href="#ch-7-解决方案" data-sub="1">7.2 核心功能</a></li>
+        <li><a href="#ch-7-解决方案" data-sub="2">7.3 假设条件</a></li>
+        <li><a href="#ch-7-解决方案" data-sub="3">7.4 暂不包含（MVP 外）</a></li>
+        <li><a href="#ch-7-解决方案" data-sub="4">7.5 数据新增</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-8-发布计划" class="toggle" data-target="sub-ch-8-发布计划">8、发布计划</a>
+      <ul class="sub" id="sub-ch-8-发布计划">
+        <li><a href="#ch-8-发布计划" data-sub="0">8.1 MVP 版本节奏</a></li>
+        <li><a href="#ch-8-发布计划" data-sub="1">8.2 回滚方案</a></li>
+        <li><a href="#ch-8-发布计划" data-sub="2">8.3 培训</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-附-待决事项">附：待决事项</a></li>
+  </ul>
+</nav>
+<button class="sidebar-toggle" id="sidebarToggle" title="目录">☰</button>
+<div class="main-content">
+
 <div class="container">
 
 <!-- COVER -->
@@ -369,5 +450,57 @@ flowchart TD
 <script>
 mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{primaryColor:"#E3F2FD",primaryBorderColor:"#1890FF",lineColor:"#595959",secondaryColor:"#FFF3E0",tertiaryColor:"#C8E6C9"},flowchart:{useMaxWidth:true,htmlLabels:true},er:{useMaxWidth:true}});
 </script>
+</div><!-- /main-content -->
+
+<!-- ===== SIDEBAR JS ===== -->
+<script>
+document.querySelectorAll(".sidebar__nav .toggle").forEach(el => {
+  el.addEventListener("click", function(e) {
+    e.preventDefault();
+    const targetId = this.dataset.target;
+    const sub = document.getElementById(targetId);
+    if (sub) {
+      sub.classList.toggle("is-open");
+      this.classList.toggle("is-open");
+    }
+  });
+  const sub = document.getElementById(el.dataset.target);
+  if (sub && sub.querySelector("a.is-active")) {
+    sub.classList.add("is-open");
+    el.classList.add("is-open");
+  }
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll(".sidebar__nav a.is-active").forEach(a => a.classList.remove("is-active"));
+      const section = entry.target.closest(".section");
+      if (section && section.id) {
+        const link = document.querySelector(`.sidebar__nav a[href="#${section.id}"]`);
+        if (link) link.classList.add("is-active");
+      }
+    }
+  });
+}, { rootMargin: "-10% 0px -70% 0px", threshold: 0 });
+
+document.querySelectorAll(".section").forEach(s => observer.observe(s));
+
+const toggleBtn = document.getElementById("sidebarToggle");
+const sidebar = document.getElementById("sidebar");
+if (toggleBtn && sidebar) {
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("is-open");
+  });
+  sidebar.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 1024) {
+        setTimeout(() => sidebar.classList.remove("is-open"), 200);
+      }
+    });
+  });
+}
+</script>
+
 </body>
 </html>
