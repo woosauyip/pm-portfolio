@@ -53,11 +53,87 @@ li { margin:4px 0; }
 a { color:var(--primary); }
 hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
 .empty { text-align:center; color:var(--text-secondary); padding:40px; font-size:16px; }
-@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
-@media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} .sidebar,.sidebar-toggle{display:none} .main-content{margin-left:0} }
+@media (max-width:1024px){ .sidebar{transform:translateX(-100%);transition:transform .25s} .sidebar.is-open{transform:translateX(0)} .main-content{margin-left:0} .sidebar-toggle{display:flex;align-items:center;justify-content:center} } @media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+
+  /* ===== Sidebar ===== */
+  .sidebar { position:fixed; left:0; top:0; width:260px; height:100vh; background:#fff; border-right:1px solid var(--border); overflow-y:auto; z-index:100; padding:20px 0 40px; box-shadow:1px 0 6px rgba(0,0,0,.04); }
+  .sidebar__brand { padding:0 22px 6px; font-size:14px; font-weight:700; color:#1a1a2e; line-height:1.4; }
+  .sidebar__subtitle { padding:0 22px 10px; margin-bottom:12px; border-bottom:1px solid var(--border); font-size:11px; color:var(--text-secondary); }
+  .sidebar__nav { list-style:none; padding:0; margin:0; }
+  .sidebar__nav li { margin:0; }
+  .sidebar__nav a { display:block; padding:6px 22px; font-size:13px; color:var(--text-secondary); text-decoration:none; transition:all .12s; border-left:3px solid transparent; }
+  .sidebar__nav a:hover { color:var(--primary); background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav a.is-active { color:var(--primary); font-weight:600; background:#e6f7ff; border-left-color:var(--primary); }
+  .sidebar__nav .sub { padding-left:0; display:none; }
+  .sidebar__nav .sub.is-open { display:block; }
+  .sidebar__nav .sub a { font-size:12px; padding:4px 22px 4px 34px; color:#8c8c8c; border-left-color:transparent; }
+  .sidebar__nav .sub a:hover { color:var(--primary); border-left-color:var(--primary); }
+  .sidebar__nav .sub a.is-active { color:var(--primary); font-weight:500; background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav .toggle { cursor:pointer; position:relative; }
+  .sidebar__nav .toggle::after { content:'▸'; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:10px; color:#bfbfbf; transition:transform .15s; }
+  .sidebar__nav .toggle.is-open::after { transform:translateY(-50%) rotate(90deg); }
+
+  /* ===== Layout ===== */
+  .main-content { margin-left:260px; }
+
+  /* ===== Sidebar Toggle ===== */
+  .sidebar-toggle { display:none; position:fixed; left:10px; top:10px; z-index:200; width:36px; height:36px; border-radius:6px; border:1px solid var(--border); background:#fff; font-size:18px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.08); color:var(--text); }
+
+  /* ===== Hide old TOC ===== */
+  .toc { display:none; }
+
+  /* ===== Scroll padding ===== */
+  .section { scroll-margin-top:20px; }
+  .section h3 { scroll-margin-top:20px; }
 </style>
 </head>
 <body>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar__brand">📋 风险预判报告</div>
+  <div class="sidebar__subtitle">交付物 3/4 · 智能派单 MVP</div>
+  <ul class="sidebar__nav">
+    <li><a href="#ch-情景设定">情景设定</a></li>
+    <li><a href="#ch-风险总览">风险总览</a></li>
+    <li><a href="#ch-阻塞级-Tigers" class="toggle" data-target="sub-ch-阻塞级-Tigers">🐯 阻塞级 Tigers</a>
+      <ul class="sub" id="sub-ch-阻塞级-Tigers">
+        <li><a href="#ch-阻塞级-Tigers" data-sub="0">Tiger-2：技能标签和区域数据质量差——GIGO</a></li>
+        <li><a href="#ch-阻塞级-Tigers" data-sub="1">Tiger-3：绩效数据取数失败——第四维度空洞化</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-快速跟进级-Tigers" class="toggle" data-target="sub-ch-快速跟进级-Tigers">🐯 快速跟进级 Tigers</a>
+      <ul class="sub" id="sub-ch-快速跟进级-Tigers">
+        <li><a href="#ch-快速跟进级-Tigers" data-sub="0">Tiger-4：试点区域选择失误——试点成功但不能推广</a></li>
+        <li><a href="#ch-快速跟进级-Tigers" data-sub="1">Tiger-5：没有调度员的早期参与——闭门造车</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-观察级-Tigers" class="toggle" data-target="sub-ch-观察级-Tigers">🐯 观察级 Tigers</a>
+      <ul class="sub" id="sub-ch-观察级-Tigers">
+        <li><a href="#ch-观察级-Tigers" data-sub="0">Tiger-6：派单公平性争议——工程师抗议</a></li>
+        <li><a href="#ch-观察级-Tigers" data-sub="1">Tiger-7：改派场景的推荐偏差——排除逻辑 bug</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-Paper-Tigers-纸老虎" class="toggle" data-target="sub-ch-Paper-Tigers-纸老虎">📄 Paper Tigers（纸老虎）</a>
+      <ul class="sub" id="sub-ch-Paper-Tigers-纸老虎">
+        <li><a href="#ch-Paper-Tigers-纸老虎" data-sub="0">Paper-1：四维计算性能撑不住——高并发下超时</a></li>
+        <li><a href="#ch-Paper-Tigers-纸老虎" data-sub="1">Paper-2：AI 能力不在 MVP 内，业务方不满</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-Elephants-房间里的大象" class="toggle" data-target="sub-ch-Elephants-房间里的大象">🐘 Elephants（房间里的大象）</a>
+      <ul class="sub" id="sub-ch-Elephants-房间里的大象">
+        <li><a href="#ch-Elephants-房间里的大象" data-sub="0">Elephant-1：调度员的隐性知识可能比四维权重更准</a></li>
+        <li><a href="#ch-Elephants-房间里的大象" data-sub="1">Elephant-2：服务商可能反向操纵评分</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-Go-No-Go-检查清单">Go / No-Go 检查清单</a></li>
+    <li><a href="#ch-结论">结论</a></li>
+  </ul>
+</nav>
+<button class="sidebar-toggle" id="sidebarToggle" title="目录">☰</button>
+<div class="main-content">
+
 <div class="container">
 
 <!-- COVER -->
@@ -297,5 +373,61 @@ hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
 </div>
 
 </div>
+</div><!-- /main-content -->
+
+<!-- ===== SIDEBAR JS ===== -->
+<script>
+// Toggle sub-menus
+document.querySelectorAll(".sidebar__nav .toggle").forEach(el => {
+  el.addEventListener("click", function(e) {
+    e.preventDefault();
+    const targetId = this.dataset.target;
+    const sub = document.getElementById(targetId);
+    if (sub) {
+      sub.classList.toggle("is-open");
+      this.classList.toggle("is-open");
+    }
+  });
+  // Auto-open if any sub-link is active
+  const sub = document.getElementById(el.dataset.target);
+  if (sub && sub.querySelector("a.is-active")) {
+    sub.classList.add("is-open");
+    el.classList.add("is-open");
+  }
+});
+
+// Active section tracking via IntersectionObserver
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll(".sidebar__nav a.is-active").forEach(a => a.classList.remove("is-active"));
+      const section = entry.target.closest(".section");
+      if (section && section.id) {
+        const link = document.querySelector(`.sidebar__nav a[href="#${section.id}"]`);
+        if (link) link.classList.add("is-active");
+      }
+    }
+  });
+}, { rootMargin: "-10% 0px -70% 0px", threshold: 0 });
+
+document.querySelectorAll(".section").forEach(s => observer.observe(s));
+
+// Mobile sidebar toggle
+const toggleBtn = document.getElementById("sidebarToggle");
+const sidebar = document.getElementById("sidebar");
+if (toggleBtn && sidebar) {
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("is-open");
+  });
+  sidebar.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 1024) {
+        setTimeout(() => sidebar.classList.remove("is-open"), 200);
+      }
+    });
+  });
+}
+</script>
+
 </body>
 </html>

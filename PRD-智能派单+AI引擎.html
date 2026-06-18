@@ -54,11 +54,134 @@ li { margin:4px 0; }
 a { color:var(--primary); }
 hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
 .blockquote { border-left:4px solid var(--primary); background:#f0f7ff; padding:12px 16px; margin:12px 0; border-radius:0 6px 6px 0; font-size:14px; }
-@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media print { body{background:#fff} .section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid} .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact} .sidebar,.sidebar-toggle{display:none} .main-content{margin-left:0} }
 @media (max-width:768px){ .container{padding:12px} .cover{padding:32px 20px} .cover h1{font-size:24px} .section{padding:20px} .toc ol{columns:1} }
+
+  /* ===== Sidebar ===== */
+  .sidebar { position:fixed; left:0; top:0; width:260px; height:100vh; background:#fff; border-right:1px solid var(--border); overflow-y:auto; z-index:100; padding:20px 0 40px; box-shadow:1px 0 6px rgba(0,0,0,.04); }
+  .sidebar__brand { padding:0 22px 16px; margin-bottom:12px; border-bottom:1px solid var(--border); font-size:14px; font-weight:700; color:#1a1a2e; display:flex; align-items:center; gap:8px; }
+  .sidebar__nav { list-style:none; padding:0; margin:0; }
+  .sidebar__nav li { margin:0; }
+  .sidebar__nav a { display:block; padding:6px 22px; font-size:13px; color:var(--text-secondary); text-decoration:none; transition:all .12s; border-left:3px solid transparent; }
+  .sidebar__nav a:hover { color:var(--primary); background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav a.is-active { color:var(--primary); font-weight:600; background:#e6f7ff; border-left-color:var(--primary); }
+  .sidebar__nav .sub { padding-left:0; display:none; }
+  .sidebar__nav .sub.is-open { display:block; }
+  .sidebar__nav .sub a { font-size:12px; padding:4px 22px 4px 34px; color:#8c8c8c; border-left-color:transparent; }
+  .sidebar__nav .sub a:hover { color:var(--primary); border-left-color:var(--primary); }
+  .sidebar__nav .sub a.is-active { color:var(--primary); font-weight:500; background:#f0f5ff; border-left-color:var(--primary); }
+  .sidebar__nav .toggle { cursor:pointer; position:relative; }
+  .sidebar__nav .toggle::after { content:'▸'; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:10px; color:#bfbfbf; transition:transform .15s; }
+  .sidebar__nav .toggle.is-open::after { transform:translateY(-50%) rotate(90deg); }
+
+  /* ===== Layout ===== */
+  .main-content { margin-left:260px; }
+
+  /* ===== Sidebar Toggle ===== */
+  .sidebar-toggle { display:none; position:fixed; left:10px; top:10px; z-index:200; width:36px; height:36px; border-radius:6px; border:1px solid var(--border); background:#fff; font-size:18px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.08); color:var(--text); }
+
+  /* ===== Hide old TOC ===== */
+  .toc { display:none; }
+
+  /* ===== Scroll padding ===== */
+  .section { scroll-margin-top:20px; }
+  .section h3 { scroll-margin-top:20px; }
 </style>
 </head>
 <body>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar__brand">📋 天工智能派单+AI引擎 PRD</div>
+  <ul class="sidebar__nav">
+    <li><a href="#ch-1-项目背景" class="toggle" data-target="sub-ch-1-项目背景">1、项目背景</a>
+      <ul class="sub" id="sub-ch-1-项目背景">
+        <li><a href="#1-1-业务现状">1.1 业务现状</a></li>
+        <li><a href="#1-2-面临问题">1.2 面临问题</a></li>
+        <li><a href="#1-3-解决思路">1.3 解决思路</a></li>
+        <li><a href="#1-4-决策依据">1.4 决策依据</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-2-需求基本情况" class="toggle" data-target="sub-ch-2-需求基本情况">2、需求基本情况</a>
+      <ul class="sub" id="sub-ch-2-需求基本情况">
+        <li><a href="#核心场景描述">核心场景描述</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-3-业务分析与系统调研" class="toggle" data-target="sub-ch-3-业务分析与系统调研">3、业务分析与系统调研</a>
+      <ul class="sub" id="sub-ch-3-业务分析与系统调研">
+        <li><a href="#3-1-同类系统调研">3.1 同类系统调研</a></li>
+        <li><a href="#3-2-业务痛点优先级">3.2 业务痛点优先级</a></li>
+        <li><a href="#3-3-投入产出初步评估">3.3 投入产出初步评估</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-4-项目收益目标" class="toggle" data-target="sub-ch-4-项目收益目标">4、项目收益目标</a>
+      <ul class="sub" id="sub-ch-4-项目收益目标">
+        <li><a href="#4-1-项目目标">4.1 项目目标</a></li>
+        <li><a href="#4-2-验收标准">4.2 验收标准</a></li>
+        <li><a href="#4-3-成功标准">4.3 成功标准</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-5-项目方案概述" class="toggle" data-target="sub-ch-5-项目方案概述">5、项目方案概述</a>
+      <ul class="sub" id="sub-ch-5-项目方案概述">
+        <li><a href="#5-1-核心功能概述">5.1 核心功能概述</a></li>
+        <li><a href="#5-2-方案概述">5.2 方案概述</a></li>
+        <li><a href="#5-3-MVP-范围-P1-推荐辅助-P2-条件自动">5.3 MVP 范围（P1 推荐辅助 + P2 条件自动）</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-6-项目范围" class="toggle" data-target="sub-ch-6-项目范围">6、项目范围</a>
+      <ul class="sub" id="sub-ch-6-项目范围">
+        <li><a href="#6-1-涉及系统">6.1 涉及系统</a></li>
+        <li><a href="#6-2-影响范围">6.2 影响范围</a></li>
+        <li><a href="#6-3-不在本期范围内">6.3 不在本期范围内</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-7-项目风险" class="toggle" data-target="sub-ch-7-项目风险">7、项目风险</a>
+      <ul class="sub" id="sub-ch-7-项目风险">
+        <li><a href="#7-1-前提假设">7.1 前提假设</a></li>
+        <li><a href="#7-2-约束条件">7.2 约束条件</a></li>
+        <li><a href="#7-3-风险清单">7.3 风险清单</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-8-术语和缩略语">8、术语和缩略语</a></li>
+    <li><a href="#ch-9-参考文献和引用文档">9、参考文献和引用文档</a></li>
+    <li><a href="#ch-10-功能需求" class="toggle" data-target="sub-ch-10-功能需求">10、功能需求</a>
+      <ul class="sub" id="sub-ch-10-功能需求">
+        <li><a href="#10-1-产品框架概述">10.1 产品框架概述</a></li>
+        <li><a href="#10-2-产品需求详解">10.2 产品需求详解</a></li>
+        <li><a href="#10-3-异常情况处理方案">10.3 异常情况处理方案</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-11-数据埋点" class="toggle" data-target="sub-ch-11-数据埋点">11、数据埋点</a>
+      <ul class="sub" id="sub-ch-11-数据埋点">
+        <li><a href="#11-1-埋点策略">11.1 埋点策略</a></li>
+        <li><a href="#11-2-页面埋点">11.2 页面埋点</a></li>
+        <li><a href="#11-3-行为埋点">11.3 行为埋点</a></li>
+        <li><a href="#11-4-业务指标埋点">11.4 业务指标埋点</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-12-角色和权限" class="toggle" data-target="sub-ch-12-角色和权限">12、角色和权限</a>
+      <ul class="sub" id="sub-ch-12-角色和权限">
+        <li><a href="#12-1-角色定义">12.1 角色定义</a></li>
+        <li><a href="#12-2-功能权限矩阵">12.2 功能权限矩阵</a></li>
+        <li><a href="#12-3-数据权限设计">12.3 数据权限设计</a></li>
+        <li><a href="#12-4-管理功能">12.4 管理功能</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-13-运营计划" class="toggle" data-target="sub-ch-13-运营计划">13、运营计划</a>
+      <ul class="sub" id="sub-ch-13-运营计划">
+        <li><a href="#13-1-上线发布计划">13.1 上线发布计划</a></li>
+        <li><a href="#13-2-培训计划">13.2 培训计划</a></li>
+        <li><a href="#13-3-推广与采纳">13.3 推广与采纳</a></li>
+        <li><a href="#13-4-运营流程建设">13.4 运营流程建设</a></li>
+        <li><a href="#13-5-数据准备">13.5 数据准备</a></li>
+      </ul>
+    </li>
+    <li><a href="#ch-14-待决事项">14、待决事项</a></li>
+  </ul>
+</nav>
+<button class="sidebar-toggle" id="sidebarToggle" title="目录">☰</button>
+<div class="main-content">
+
 <div class="container">
 
 <!-- COVER -->
@@ -1073,6 +1196,76 @@ mermaid.initialize({
   flowchart: { useMaxWidth: true, htmlLabels: true },
   er: { useMaxWidth: true }
 });
+</script>
+
+</div><!-- /main-content -->
+
+<!-- ===== SIDEBAR JS ===== -->
+<script>
+// Toggle sub-menus
+document.querySelectorAll(".sidebar__nav .toggle").forEach(el => {
+  el.addEventListener("click", function(e) {
+    e.preventDefault();
+    const targetId = this.dataset.target;
+    const sub = document.getElementById(targetId);
+    if (sub) {
+      sub.classList.toggle("is-open");
+      this.classList.toggle("is-open");
+    }
+  });
+  // Auto-open if any sub-link is active
+  const sub = document.getElementById(el.dataset.target);
+  if (sub && sub.querySelector("a.is-active")) {
+    sub.classList.add("is-open");
+    el.classList.add("is-open");
+  }
+});
+
+// Active section tracking via IntersectionObserver
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id || (entry.target.querySelector("h3") && entry.target.querySelector("h3").id);
+      // Clear all active states
+      document.querySelectorAll(".sidebar__nav a.is-active").forEach(a => a.classList.remove("is-active"));
+      // Set active on matching sidebar link
+      const targetId = entry.target.closest(".section") ? entry.target.closest(".section").id : entry.target.id;
+      if (targetId) {
+        const link = document.querySelector(`.sidebar__nav a[href="#${targetId}"]`);
+        if (link && !link.classList.contains("toggle")) {
+          link.classList.add("is-active");
+        } else if (link && link.classList.contains("toggle")) {
+          link.classList.add("is-active");
+        }
+      }
+      // Also highlight h3 links
+      const h3 = entry.target.querySelector("h3");
+      if (h3 && h3.id) {
+        const h3link = document.querySelector(`.sidebar__nav a[href="#${h3.id}"]`);
+        if (h3link) h3link.classList.add("is-active");
+      }
+    }
+  });
+}, { rootMargin: "-10% 0px -70% 0px", threshold: 0 });
+
+document.querySelectorAll(".section").forEach(s => observer.observe(s));
+
+// Mobile sidebar toggle
+const toggleBtn = document.getElementById("sidebarToggle");
+const sidebar = document.getElementById("sidebar");
+if (toggleBtn && sidebar) {
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("is-open");
+  });
+  // Close sidebar when clicking a link (mobile)
+  sidebar.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 1024) {
+        setTimeout(() => sidebar.classList.remove("is-open"), 200);
+      }
+    });
+  });
+}
 </script>
 
 </body>
